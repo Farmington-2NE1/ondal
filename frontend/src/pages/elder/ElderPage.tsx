@@ -11,6 +11,7 @@ import { useSeniorRequest, type SeniorRequest } from '../../components/request/u
 import { Screen } from '../../components/Screen'
 import { useSpeak } from '../../hooks/useSpeak'
 import type { RequestDetail, Requester } from '../../types'
+import { ElderReview } from './ElderReview'
 import { FamilyRequests } from './FamilyRequests'
 import { FirstLogin } from './FirstLogin'
 import { Guide, isGuideHidden } from './Guide'
@@ -126,8 +127,16 @@ function Progress({ data, request, offline, onChanged }: ProgressProps) {
   )
 }
 
-/** 끝났거나 취소된 요청을 확인할 때까지 보여 준다. 평가 화면(B 담당)이 생기면 done일 때 여기에 넣는다. */
+/** 끝났거나 취소된 요청을 확인할 때까지 보여 준다. 끝난 요청은 온달을 평가하게 한다. */
 function Closed({ request, onClose }: { request: RequestDetail; onClose: () => void }) {
+  return request.status === 'done' ? (
+    <ElderReview request={request} onDone={onClose} />
+  ) : (
+    <Canceled request={request} onClose={onClose} />
+  )
+}
+
+function Canceled({ request, onClose }: { request: RequestDetail; onClose: () => void }) {
   const message = progressText(request)
   const reason = request.cancel_reason === 'no_show' ? '온달이 오지 않아 취소했어요.' : ''
   useSpeak(`${message} ${reason}`)
