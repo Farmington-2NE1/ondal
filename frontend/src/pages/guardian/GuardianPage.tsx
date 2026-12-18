@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { listConnections, updateConnection } from '../../api/people'
+import { listFamilyConnections, updateFamilyConnection } from '../../api/people'
 import { useUser } from '../../auth/SessionProvider'
 import { BigButton } from '../../components/BigButton'
 import { ElderCare } from '../../components/care/ElderCare'
@@ -28,7 +28,7 @@ export function GuardianPage() {
     data: connections,
     error,
     refresh,
-  } = useLive(user.id, (signal) => listConnections({ signal }))
+  } = useLive(user.id, (signal) => listFamilyConnections({ signal }))
   const [openId, setOpenId] = useState<string | null>(null)
   const [connecting, setConnecting] = useState(false)
 
@@ -113,7 +113,7 @@ function Disconnect({ connection, refresh }: DisconnectProps) {
         disabled={pending}
         onClick={() =>
           run(async () => {
-            await updateConnection(connection.id, 'revoke')
+            await updateFamilyConnection(connection.id, 'revoke')
             await refresh()
           })
         }

@@ -1,12 +1,13 @@
 import type {
   AvailabilitySlot,
   Block,
+  ConnectionStatus,
   Consent,
   FamilyConnection,
   Ondal,
   Senior,
 } from '../types'
-import { callApi, type CallOptions } from './client'
+import { callApi, toQuery, type CallOptions } from './client'
 
 /** 사람 정보 API(B 소유) */
 
@@ -22,7 +23,7 @@ export function getElder(seniorId: string, options?: CallOptions): Promise<Senio
 /** SENIOR-UPDATE. 어르신 본인이나 등록 센터만 고칠 수 있다. 전화번호는 바꿀 수 없다. */
 export function updateElderInfo(
   seniorId: string,
-  input: Pick<Senior, 'name' | 'location'> & { birth_year: number },
+  input: Partial<Pick<Senior, 'name' | 'birth_year' | 'location'>>,
 ): Promise<Senior> {
   return callApi(at('/seniors', seniorId), { method: 'PATCH', body: input })
 }
@@ -70,8 +71,10 @@ export function saveAvailability(
 // ── 가족 연결 ───────────────────────────────────────────────
 
 /** FAMILY-LIST. 승인 전에는 senior가 가린 정보(SeniorSummary)다. */
-export function listConnections(options?: CallOptions): Promise<FamilyConnection[]> {
-  return callApi('/family/connections', options)
+export function listFamilyConnections(
+  { status, ...options }: CallOptions & { status?: ConnectionStatus } = {},
+): Promise<FamilyConnection[]> {
+  return callApi(`/family/connections${toQuery({ status })}`, options)
 }
 
 /** FAMILY-CREATE. 어르신이 승인하기 전까지 pending이다. */
@@ -83,7 +86,7 @@ export function requestConnection(input: {
 }
 
 /** FAMILY-UPDATE. approve·reject는 어르신 본인만, revoke는 승인된 당사자만 할 수 있다. */
-export function updateConnection(
+export function updateFamilyConnection(
   connectionId: string,
   action: 'approve' | 'reject' | 'revoke',
 ): Promise<FamilyConnection> {
