@@ -1,13 +1,72 @@
 [
   {
-    "id": "e01",
-    "name": "박순자",
+    "id": "U001",
+    "name": "김바다",
     "role": "elder",
     "phone": "01000000001",
-    "address": "행운동 은행나무길 12",
-    "lat": 37.4815,
-    "lng": 126.9565,
-    "birthYear": 1948,
+    "address": "온누리동 샘터로 53",
+    "lat": 37.553041,
+    "lng": 127.004048,
+    "birthYear": 1956,
+    "emergency": null,
+    "registeredBy": "c01",
+    "consent": {
+      "at": "2026-12-01T09:00:00+09:00",
+      "notify": true
+    },
+    "joinHelperId": null
+  },
+  {
+    "id": "U002",
+    "name": "홍아라",
+    "role": "elder",
+    "phone": "01000000002",
+    "address": "온누리동 느티나무길 66",
+    "lat": 37.565653,
+    "lng": 126.999016,
+    "birthYear": 1957,
+    "emergency": {
+      "name": "안여울",
+      "relation": "성년후견인",
+      "phone": "01000000102"
+    },
+    "registeredBy": null,
+    "consent": {
+      "at": "2026-12-01T09:00:00+09:00",
+      "notify": true
+    },
+    "joinHelperId": null
+  },
+  {
+    "id": "U003",
+    "name": "윤초롱",
+    "role": "elder",
+    "phone": "01000000003",
+    "address": "온누리동 샘터로 6",
+    "lat": 37.549166,
+    "lng": 127.002987,
+    "birthYear": 1944,
+    "emergency": {
+      "name": "송나무",
+      "relation": "자녀",
+      "phone": "01000000103"
+    },
+    "registeredBy": null,
+    "consent": {
+      "at": "2026-12-01T09:00:00+09:00",
+      "notify": true
+    },
+    "joinHelperId": null
+  },
+  {
+    "id": "U004",
+    "name": "박단비",
+    "role": "elder",
+    "phone": "01000000004",
+    "address": "온누리동 온누리2길 51",
+    "lat": 37.551656,
+    "lng": 126.991477,
+    "birthYear": 1949,
     "emergency": null,
     "registeredBy": null,
     "consent": {
@@ -17,16 +76,163 @@
     "joinHelperId": null
   },
   {
-    "id": "e02",
-    "name": "김영수",
+    "id": "U005",
+    "name": "안봄비",
     "role": "elder",
-    "phone": "01000000002",
-    "address": "낙성대동 솔밭길 7",
-    "lat": 37.4775,
-    "lng": 126.9655,
+    "phone": "01000000005",
+    "address": "온누리동 온누리2길 86",
+    "lat": 37.561423,
+    "lng": 126.990301,
     "birthYear": 1945,
-    "emergency": null,
+    "emergency": {
+      "name": "이가람",
+      "relation": "자녀",
+      "phone": "01000000105"
+    },
     "registeredBy": null,
+    "consent": {
+      "at": "2026-12-01T09:00:00+09:00",
+      "notify": true
+    },
+    "joinHelperId": null
+  },
+  {
+    "id": "U006",
+    "name": "홍보름",
+    "role": "elder",
+    "phone": "01000000006",
+    "address": "온누리동 온누리1길 84",
+    "lat": 37.554324,
+    "lng": 126.998223,
+    "birthYear": 1943,
+    "emergency": null,
+    "registeredBy": "c01",
+    "consent": {
+      "at": "2026-12-01T09:00:00+09:00",
+      "notify": true
+    },
+    "joinHelperId": null
+  },
+  {
+    "id": "U007",
+    "name": "김솔잎",
+    "role": "elder",
+    "phone": "01000000007",
+    "address": "온누리동 온누리2길 88",
+    "lat": 37.565289,
+    "lng": 126.993224,
+    "birthYear": 1939,
+    "emergency": {
+      "name": "최별찬",
+      "relation": "자녀",
+      "phone": "01000000107"
+    },
+    "registeredBy": null,
+    "consent": {
+      "at": "2026-12-01T09:00:00+09:00",
+      "notify": true
+    },
+    "joinHelperId": null
+  },
+  {
+    "id": "U008",
+    "name": "송새벽",
+    "role": "elder",
+    "phone": "01000000008",
+    "address": "온누리동 샘터로 3",
+    "lat": 37.560452,
+    "lng": 126.993428,
+    "birthYear": 1946,
+    "emergency": {
+      "name": "조솔잎",
+      "relation": "자녀",
+      "phone": "01000000108"
+    },
+    "registeredBy": null,
+    "consent": {
+      "at": "2026-12-01T09:00:00+09:00",
+      "notify": true
+    },
+    "joinHelperId": null
+  },
+  {
+    "id": "U009",
+    "name": "최초롱",
+    "role": "elder",
+    "phone": "01000000009",
+    "address": "온누리동 달맞이길 39",
+    "lat": 37.552849,
+    "lng": 126.992886,
+    "birthYear": 1941,
+    "emergency": {
+      "name": "홍다온",
+      "relation": "자녀",
+      "phone": "01000000109"
+    },
+    "registeredBy": null,
+    "consent": {
+      "at": "2026-12-01T09:00:00+09:00",
+      "notify": true
+    },
+    "joinHelperId": null
+  },
+  {
+    "id": "U010",
+    "name": "박들꽃",
+    "role": "elder",
+    "phone": "01000000010",
+    "address": "온누리동 달맞이길 9",
+    "lat": 37.556115,
+    "lng": 127.007371,
+    "birthYear": 1958,
+    "emergency": {
+      "name": "권아라",
+      "relation": "배우자",
+      "phone": "01000000110"
+    },
+    "registeredBy": null,
+    "consent": {
+      "at": "2026-12-01T09:00:00+09:00",
+      "notify": true
+    },
+    "joinHelperId": null
+  },
+  {
+    "id": "U011",
+    "name": "홍가람",
+    "role": "elder",
+    "phone": "01000000011",
+    "address": "온누리동 햇살로 15",
+    "lat": 37.565537,
+    "lng": 126.99362,
+    "birthYear": 1938,
+    "emergency": {
+      "name": "홍노을",
+      "relation": "자녀",
+      "phone": "01000000111"
+    },
+    "registeredBy": null,
+    "consent": {
+      "at": "2026-12-01T09:00:00+09:00",
+      "notify": true
+    },
+    "joinHelperId": null
+  },
+  {
+    "id": "U012",
+    "name": "송해솔",
+    "role": "elder",
+    "phone": "01000000012",
+    "address": "온누리동 느티나무길 83",
+    "lat": 37.554734,
+    "lng": 127.001516,
+    "birthYear": 1940,
+    "emergency": {
+      "name": "장시내",
+      "relation": "자녀",
+      "phone": "01000000112"
+    },
+    "registeredBy": "c01",
     "consent": {
       "at": "2026-12-01T09:00:00+09:00",
       "notify": true

@@ -20,7 +20,7 @@ export interface Db {
 }
 
 // 데이터 모양을 바꾸면 뒤의 숫자를 올린다.
-const STORAGE_KEY = 'ondal.db.6'
+const STORAGE_KEY = 'ondal.db.7'
 
 const seed = { elders, ondals, guardians, centers, requests, blocks: [] } as unknown as Db
 

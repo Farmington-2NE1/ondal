@@ -1,122 +1,287 @@
 [
   {
-    "id": "o01",
-    "name": "김하늘",
+    "id": "H001",
+    "name": "홍미르",
     "role": "ondal",
-    "phone": "01000000101",
-    "intro": "어르신 걸음에 맞춰 천천히 걸어요.",
+    "phone": "01000000201",
+    "intro": "대학생 온달이에요. 월·수·금 오후에 활동해요.",
     "skills": [
-      "hospital",
-      "office",
-      "companion"
+      "office"
     ],
     "hasCar": false,
     "available": true,
-    "ondalIndex": 92,
-    "helpCount": 48,
-    "ratingAvg": 4.8,
-    "ratingCount": 40,
-    "lat": 37.4835,
-    "lng": 126.9585
+    "ondalIndex": 66.5,
+    "helpCount": 7,
+    "ratingAvg": 4.7,
+    "ratingCount": 7,
+    "lat": 37.573407,
+    "lng": 126.988427
   },
   {
-    "id": "o02",
-    "name": "이준호",
+    "id": "H002",
+    "name": "한보름",
     "role": "ondal",
-    "phone": "01000000102",
-    "intro": "차로 편하게 모실게요.",
+    "phone": "01000000202",
+    "intro": "활동 노인 온달이에요. 평일 오전에 활동해요.",
+    "skills": [
+      "office"
+    ],
+    "hasCar": true,
+    "available": true,
+    "ondalIndex": 62.4,
+    "helpCount": 20,
+    "ratingAvg": 4.7,
+    "ratingCount": 20,
+    "lat": 37.563736,
+    "lng": 126.992666
+  },
+  {
+    "id": "H003",
+    "name": "안노을",
+    "role": "ondal",
+    "phone": "01000000203",
+    "intro": "성인 일반 온달이에요. 평일 종일 활동해요.",
     "skills": [
       "hospital",
-      "ride",
+      "office",
       "shopping"
     ],
     "hasCar": true,
     "available": true,
-    "ondalIndex": 88,
-    "helpCount": 61,
-    "ratingAvg": 4.7,
-    "ratingCount": 52,
-    "lat": 37.479,
-    "lng": 126.962
+    "ondalIndex": 56.2,
+    "helpCount": 24,
+    "ratingAvg": 4.3,
+    "ratingCount": 24,
+    "lat": 37.565735,
+    "lng": 127.009911
   },
   {
-    "id": "o03",
-    "name": "정다은",
+    "id": "H004",
+    "name": "정한결",
     "role": "ondal",
-    "phone": "01000000103",
-    "intro": "휴대폰은 저에게 물어보세요.",
+    "phone": "01000000204",
+    "intro": "성인 일반 온달이에요. 주말 오후에 활동해요.",
     "skills": [
-      "device",
-      "firstVisit",
-      "companion"
-    ],
-    "hasCar": false,
-    "available": true,
-    "ondalIndex": 85,
-    "helpCount": 23,
-    "ratingAvg": 4.9,
-    "ratingCount": 20,
-    "lat": 37.4822,
-    "lng": 126.953
-  },
-  {
-    "id": "o04",
-    "name": "최민수",
-    "role": "ondal",
-    "phone": "01000000104",
-    "intro": "전구 교체, 무거운 짐 모두 맡겨 주세요.",
-    "skills": [
-      "housework",
-      "shopping",
-      "ride"
+      "hospital"
     ],
     "hasCar": true,
     "available": true,
-    "ondalIndex": 81,
-    "helpCount": 35,
-    "ratingAvg": 4.6,
-    "ratingCount": 31,
-    "lat": 37.476,
-    "lng": 126.956
+    "ondalIndex": 64.9,
+    "helpCount": 6,
+    "ratingAvg": 4.4,
+    "ratingCount": 6,
+    "lat": 37.573656,
+    "lng": 126.993579
   },
   {
-    "id": "o05",
-    "name": "한지우",
+    "id": "H005",
+    "name": "이온유",
     "role": "ondal",
-    "phone": "01000000105",
-    "intro": "이야기 나누는 걸 좋아해요.",
+    "phone": "01000000205",
+    "intro": "활동 노인 온달이에요. 주말 종일 활동해요.",
     "skills": [
-      "companion",
       "office",
-      "shopping",
-      "firstVisit"
+      "hospital"
+    ],
+    "hasCar": true,
+    "available": true,
+    "ondalIndex": 61.2,
+    "helpCount": 6,
+    "ratingAvg": 4.7,
+    "ratingCount": 6,
+    "lat": 37.541,
+    "lng": 127.001517
+  },
+  {
+    "id": "H006",
+    "name": "홍들꽃",
+    "role": "ondal",
+    "phone": "01000000206",
+    "intro": "성인 일반 온달이에요. 화·목 종일 활동해요.",
+    "skills": [
+      "office",
+      "hospital"
     ],
     "hasCar": false,
     "available": true,
-    "ondalIndex": 78,
-    "helpCount": 12,
-    "ratingAvg": 4.5,
-    "ratingCount": 10,
-    "lat": 37.485,
-    "lng": 126.961
+    "ondalIndex": 50,
+    "helpCount": 0,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "lat": 37.557936,
+    "lng": 127.00684
   },
   {
-    "id": "o06",
-    "name": "오세영",
+    "id": "H007",
+    "name": "윤하늘",
     "role": "ondal",
-    "phone": "01000000106",
-    "intro": "장보기와 집안일을 도와드려요.",
+    "phone": "01000000207",
+    "intro": "대학생 온달이에요. 화·목 종일 활동해요.",
+    "skills": [
+      "office",
+      "shopping",
+      "hospital"
+    ],
+    "hasCar": false,
+    "available": true,
+    "ondalIndex": 50,
+    "helpCount": 0,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "lat": 37.572571,
+    "lng": 126.999629
+  },
+  {
+    "id": "H008",
+    "name": "송가을",
+    "role": "ondal",
+    "phone": "01000000208",
+    "intro": "청소년 온달이에요. 주말 오전에 활동해요.",
+    "skills": [
+      "office",
+      "shopping"
+    ],
+    "hasCar": false,
+    "available": true,
+    "ondalIndex": 71.6,
+    "helpCount": 13,
+    "ratingAvg": 5,
+    "ratingCount": 13,
+    "lat": 37.572534,
+    "lng": 127.002013
+  },
+  {
+    "id": "H009",
+    "name": "권해솔",
+    "role": "ondal",
+    "phone": "01000000209",
+    "intro": "대학생 온달이에요. 평일 종일 활동해요.",
+    "skills": [
+      "office",
+      "hospital",
+      "shopping"
+    ],
+    "hasCar": false,
+    "available": true,
+    "ondalIndex": 93.3,
+    "helpCount": 15,
+    "ratingAvg": 4.4,
+    "ratingCount": 15,
+    "lat": 37.561321,
+    "lng": 126.999747
+  },
+  {
+    "id": "H010",
+    "name": "최봄비",
+    "role": "ondal",
+    "phone": "01000000210",
+    "intro": "대학생 온달이에요. 주말 종일 활동해요.",
+    "skills": [
+      "hospital",
+      "shopping"
+    ],
+    "hasCar": false,
+    "available": true,
+    "ondalIndex": 77.3,
+    "helpCount": 16,
+    "ratingAvg": 4.1,
+    "ratingCount": 16,
+    "lat": 37.572582,
+    "lng": 127.005196
+  },
+  {
+    "id": "H011",
+    "name": "박슬기",
+    "role": "ondal",
+    "phone": "01000000211",
+    "intro": "청소년 온달이에요. 화·목 오전에 활동해요.",
+    "skills": [
+      "shopping"
+    ],
+    "hasCar": false,
+    "available": true,
+    "ondalIndex": 65.2,
+    "helpCount": 14,
+    "ratingAvg": 4.2,
+    "ratingCount": 14,
+    "lat": 37.561951,
+    "lng": 126.993189
+  },
+  {
+    "id": "H012",
+    "name": "윤들꽃",
+    "role": "ondal",
+    "phone": "01000000212",
+    "intro": "성인 일반 온달이에요. 평일 오전에 활동해요.",
+    "skills": [
+      "hospital",
+      "shopping",
+      "office"
+    ],
+    "hasCar": true,
+    "available": true,
+    "ondalIndex": 58.6,
+    "helpCount": 1,
+    "ratingAvg": 4.9,
+    "ratingCount": 1,
+    "lat": 37.555372,
+    "lng": 127.00331
+  },
+  {
+    "id": "H013",
+    "name": "권솔잎",
+    "role": "ondal",
+    "phone": "01000000213",
+    "intro": "대학생 온달이에요. 월·수·금 오전에 활동해요.",
     "skills": [
       "shopping",
-      "housework"
+      "hospital"
     ],
     "hasCar": false,
     "available": false,
-    "ondalIndex": 90,
-    "helpCount": 70,
-    "ratingAvg": 4.8,
-    "ratingCount": 66,
-    "lat": 37.481,
-    "lng": 126.957
+    "ondalIndex": 50,
+    "helpCount": 0,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "lat": 37.560892,
+    "lng": 126.999063
+  },
+  {
+    "id": "H014",
+    "name": "오별찬",
+    "role": "ondal",
+    "phone": "01000000214",
+    "intro": "활동 노인 온달이에요. 월·수·금 오전에 활동해요.",
+    "skills": [
+      "office",
+      "hospital"
+    ],
+    "hasCar": false,
+    "available": false,
+    "ondalIndex": 50,
+    "helpCount": 0,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "lat": 37.565423,
+    "lng": 126.984878
+  },
+  {
+    "id": "H015",
+    "name": "최들꽃",
+    "role": "ondal",
+    "phone": "01000000215",
+    "intro": "활동 노인 온달이에요. 화·목 오전에 활동해요.",
+    "skills": [
+      "shopping",
+      "office"
+    ],
+    "hasCar": false,
+    "available": false,
+    "ondalIndex": 50,
+    "helpCount": 0,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "lat": 37.570509,
+    "lng": 127.010469
   }
 ]
