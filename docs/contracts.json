@@ -1,0 +1,3212 @@
+{
+  "version": "integration-2026-12-18-v2",
+  "approval": "latest_user_confirmed_stack_voice_eta; remaining_decisions_in_decision_log",
+  "roles": [
+    "elder",
+    "ondal",
+    "guardian",
+    "center"
+  ],
+  "categories": [
+    "hospital",
+    "shopping",
+    "device",
+    "welfare_center",
+    "housework",
+    "companion",
+    "vehicle",
+    "first_visit"
+  ],
+  "statuses": [
+    "waiting",
+    "accepted",
+    "moving",
+    "arrived",
+    "done",
+    "canceled"
+  ],
+  "poll_ms": 2000,
+  "requesters": [
+    "elder",
+    "guardian",
+    "center",
+    "applicant"
+  ],
+  "ondal_types": [
+    "adult",
+    "university_student",
+    "teenager",
+    "active_senior"
+  ],
+  "connection_statuses": [
+    "pending",
+    "approved",
+    "rejected",
+    "expired",
+    "revoked"
+  ],
+  "conditions": [
+    "normal",
+    "caution",
+    "danger"
+  ],
+  "ai_fields": [
+    "category",
+    "datetime",
+    "place",
+    "need_car",
+    "need_wheelchair",
+    "notes",
+    "missing_fields",
+    "followup_question",
+    "confirm_text",
+    "warnings",
+    "is_unsupported",
+    "reject_reason"
+  ],
+  "transitions": [
+    {
+      "from": "waiting",
+      "to": "accepted",
+      "actor": "assigned_ondal",
+      "action": "accept"
+    },
+    {
+      "from": "accepted",
+      "to": "moving",
+      "actor": "assigned_ondal",
+      "action": "depart"
+    },
+    {
+      "from": "moving",
+      "to": "arrived",
+      "actor": "assigned_ondal",
+      "action": "arrive"
+    },
+    {
+      "from": "arrived",
+      "to": "done",
+      "actor": "assigned_ondal",
+      "action": "checkout"
+    },
+    {
+      "from": "waiting",
+      "to": "canceled",
+      "actor": "request_manager",
+      "action": "cancel"
+    },
+    {
+      "from": "accepted",
+      "to": "canceled",
+      "actor": "request_manager",
+      "action": "confirmed_no_show"
+    },
+    {
+      "from": "moving",
+      "to": "canceled",
+      "actor": "request_manager",
+      "action": "confirmed_no_show"
+    }
+  ],
+  "examples": {
+    "ai": {
+      "category": "hospital",
+      "datetime": "2026-12-19T10:00:00+09:00",
+      "place": "샘플의원 정문",
+      "need_car": false,
+      "need_wheelchair": false,
+      "notes": "천천히 동행해 주세요.",
+      "missing_fields": [],
+      "followup_question": null,
+      "confirm_text": "내일 오전 10시 샘플의원 정문에서 병원 동행을 부탁드릴까요? 차량과 휠체어는 필요하지 않아요.",
+      "warnings": [],
+      "is_unsupported": false,
+      "reject_reason": null
+    },
+    "user": {
+      "id": "11111111-1111-4111-8111-111111111111",
+      "role": "elder",
+      "profile_id": "22222222-2222-4222-8222-222222222222",
+      "name": "샘플어르신01",
+      "phone": "01000000001",
+      "consent_required": false
+    },
+    "senior": {
+      "id": "22222222-2222-4222-8222-222222222222",
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "name": "샘플어르신01",
+      "birth_year": 1950,
+      "contact_phone": "01000000001",
+      "location": {
+        "dong_code": "demo-haengun",
+        "address": "샘플동 시연길 1",
+        "lat": 37.4815,
+        "lng": 126.9565,
+        "coordinate_source": "demo",
+        "mode": "in_person"
+      },
+      "disability": null,
+      "emergency_contact": null,
+      "signup_path": "direct",
+      "registered_center_id": null,
+      "join_helper_id": null,
+      "consented_at": "2026-12-18T17:00:00+09:00"
+    },
+    "ondal": {
+      "id": "33333333-3333-4333-8333-333333333333",
+      "user_id": "99999999-9999-4999-8999-999999999999",
+      "name": "샘플온달01",
+      "ondal_type": "adult",
+      "birth_year": 1995,
+      "skills": [
+        "hospital",
+        "companion"
+      ],
+      "has_car": false,
+      "wheelchair_capable": false,
+      "active": true,
+      "approval_status": "approved",
+      "verification_level": "demo_verified",
+      "photo_url": null,
+      "intro": "시연용 소개",
+      "ondal_index": 80.0,
+      "help_count": 10,
+      "rating_avg": 4.5,
+      "rating_count": 10,
+      "location": {
+        "dong_code": "demo-haengun",
+        "address": "샘플동 시연길 1",
+        "lat": 37.4815,
+        "lng": 126.9565,
+        "coordinate_source": "demo",
+        "mode": "in_person"
+      },
+      "category_experience": {
+        "hospital": 8,
+        "companion": 2
+      }
+    },
+    "request": {
+      "id": "44444444-4444-4444-8444-444444444444",
+      "senior_id": "22222222-2222-4222-8222-222222222222",
+      "ondal_id": null,
+      "requested_by": "elder",
+      "created_by_user_id": "11111111-1111-4111-8111-111111111111",
+      "category": "hospital",
+      "scheduled_at": "2026-12-19T10:00:00+09:00",
+      "duration_minutes": 60,
+      "meeting": {
+        "dong_code": "demo-haengun",
+        "address": "샘플동 시연길 1",
+        "lat": 37.4815,
+        "lng": 126.9565,
+        "coordinate_source": "demo",
+        "mode": "in_person"
+      },
+      "need_car": false,
+      "need_wheelchair": false,
+      "notes": "천천히 동행해 주세요.",
+      "extra_category": null,
+      "status": "waiting",
+      "version": 1,
+      "created_at": "2026-12-18T17:05:00+09:00",
+      "selected_at": null,
+      "eta_at": null,
+      "times": {
+        "waiting": "2026-12-18T17:05:00+09:00"
+      },
+      "arrived_place": null,
+      "condition": null,
+      "memo": "",
+      "cancel_reason": null,
+      "draft_id": "88888888-8888-4888-8888-888888888888",
+      "senior": {
+        "id": "22222222-2222-4222-8222-222222222222",
+        "user_id": "11111111-1111-4111-8111-111111111111",
+        "name": "샘플어르신01",
+        "birth_year": 1950,
+        "contact_phone": "01000000001",
+        "location": {
+          "dong_code": "demo-haengun",
+          "address": "샘플동 시연길 1",
+          "lat": 37.4815,
+          "lng": 126.9565,
+          "coordinate_source": "demo",
+          "mode": "in_person"
+        },
+        "disability": null,
+        "emergency_contact": null,
+        "signup_path": "direct",
+        "registered_center_id": null,
+        "join_helper_id": null,
+        "consented_at": "2026-12-18T17:00:00+09:00"
+      },
+      "ondal": null
+    },
+    "status": {
+      "request_id": "44444444-4444-4444-8444-444444444444",
+      "status": "waiting",
+      "version": 1,
+      "ondal_id": null,
+      "eta_at": null,
+      "times": {
+        "waiting": "2026-12-18T17:05:00+09:00"
+      },
+      "timeout_warning": false,
+      "need_reselect": true,
+      "no_show_warning": false,
+      "cancel_reason": null
+    },
+    "recommendation": {
+      "ondal": {
+        "id": "33333333-3333-4333-8333-333333333333",
+        "name": "샘플온달01",
+        "ondal_type": "adult",
+        "skills": [
+          "hospital",
+          "companion"
+        ],
+        "has_car": false,
+        "wheelchair_capable": false,
+        "approval_status": "approved",
+        "verification_level": "demo_verified",
+        "photo_url": null,
+        "intro": "시연용 소개",
+        "ondal_index": 80.0,
+        "help_count": 10,
+        "rating_avg": 4.5,
+        "rating_count": 10,
+        "category_experience": {
+          "hospital": 8,
+          "companion": 2
+        }
+      },
+      "distance_km": 0.5,
+      "score": 75.67,
+      "reasons": [
+        "500m 거리",
+        "동일 도움 경험 8회"
+      ],
+      "badges": [
+        "시연 검증"
+      ],
+      "recommended_at": "2026-12-18T17:05:01+09:00"
+    },
+    "connection": {
+      "id": "66666666-6666-4666-8666-666666666666",
+      "guardian_user_id": "aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa",
+      "senior_id": "22222222-2222-4222-8222-222222222222",
+      "relation": "자녀",
+      "status": "pending",
+      "expires_at": "2026-12-19T17:00:00+09:00"
+    },
+    "post": {
+      "id": "77777777-7777-4777-8777-777777777777",
+      "request_id": "44444444-4444-4444-8444-444444444444",
+      "status": "open",
+      "category": "hospital",
+      "scheduled_at": "2026-12-19T10:00:00+09:00",
+      "duration_minutes": 60,
+      "dong_code": "demo-haengun",
+      "distance_km": 0.5,
+      "need_car": false,
+      "need_wheelchair": false,
+      "application_count": 0
+    },
+    "metrics": {
+      "draft": {
+        "average_ms": null,
+        "count": 0
+      },
+      "accept": {
+        "average_ms": null,
+        "count": 0
+      },
+      "recommend": {
+        "average_ms": null,
+        "count": 0
+      },
+      "done": 0,
+      "canceled": 0,
+      "ongoing": 0,
+      "completion_rate": null,
+      "data_source": "measured"
+    },
+    "register": {
+      "signup_ticket": "<signup_ticket>",
+      "role": "elder",
+      "consent": {
+        "privacy": true,
+        "matching_share": true,
+        "location_activity": false,
+        "notify": false,
+        "version": "demo-v1"
+      },
+      "profile": {
+        "name": "샘플어르신01",
+        "birth_year": 1950,
+        "location": {
+          "dong_code": "demo-haengun",
+          "address": "샘플동 시연길 1",
+          "lat": 37.4815,
+          "lng": 126.9565,
+          "coordinate_source": "demo",
+          "mode": "in_person"
+        },
+        "disability": null,
+        "guardian_phone": null,
+        "relation": null
+      }
+    },
+    "request_create": {
+      "client_request_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+      "senior_id": "22222222-2222-4222-8222-222222222222",
+      "requested_by": "elder",
+      "draft_id": "88888888-8888-4888-8888-888888888888",
+      "category": "hospital",
+      "scheduled_at": "2026-12-19T10:00:00+09:00",
+      "duration_minutes": 60,
+      "meeting": {
+        "dong_code": "demo-haengun",
+        "address": "샘플동 시연길 1",
+        "lat": 37.4815,
+        "lng": 126.9565,
+        "coordinate_source": "demo",
+        "mode": "in_person"
+      },
+      "need_car": false,
+      "need_wheelchair": false,
+      "notes": "천천히 동행해 주세요.",
+      "extra_category": null
+    },
+    "visit_create": {
+      "applicant": {
+        "name": "샘플신청자",
+        "phone": "01000000901",
+        "relation": "이웃"
+      },
+      "senior": {
+        "name": "샘플어르신11",
+        "phone": "01000000911",
+        "location": {
+          "dong_code": "demo-haengun",
+          "address": "샘플동 시연길 1",
+          "lat": 37.4815,
+          "lng": 126.9565,
+          "coordinate_source": "demo",
+          "mode": "in_person"
+        }
+      },
+      "scheduled_at": "2026-12-19T10:00:00+09:00",
+      "duration_minutes": 60,
+      "extra_category": "device",
+      "notes": ""
+    },
+    "consent": {
+      "privacy": true,
+      "matching_share": true,
+      "location_activity": false,
+      "notify": false,
+      "version": "demo-v1"
+    }
+  },
+  "endpoints": [
+    {
+      "id": "SYS-HEALTH",
+      "method": "GET",
+      "path": "/api/health",
+      "name": "서버 준비 상태",
+      "actor": "공개",
+      "request": null,
+      "response": {
+        "status": "ok",
+        "schema_version": 1,
+        "demo_mode": true
+      },
+      "params": "없음",
+      "frontend": "신규 api/client",
+      "features": "BE-SYS-001",
+      "errors": {
+        "400": "VALIDATION_ERROR",
+        "401": "UNAUTHENTICATED",
+        "403": "FORBIDDEN",
+        "404": "NOT_FOUND",
+        "409": "STATE_CONFLICT"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G0",
+      "source_priority": "P0"
+    },
+    {
+      "id": "AUTH-CODE",
+      "method": "POST",
+      "path": "/api/auth/code",
+      "name": "모의 인증번호 준비",
+      "actor": "공개",
+      "request": {
+        "phone": "01000000001"
+      },
+      "response": {
+        "challenge_id": "<challenge_uuid>",
+        "expires_in": 180,
+        "retry_after": 30,
+        "demo_code": "0000"
+      },
+      "params": "body phone",
+      "frontend": "api/auth.sendCode",
+      "features": "COM-AUTH-001",
+      "errors": {
+        "400": "INVALID_PHONE",
+        "429": "RATE_LIMITED"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G0",
+      "source_priority": "P0"
+    },
+    {
+      "id": "AUTH-LOGIN",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "name": "기존 로그인 또는 가입 티켓",
+      "actor": "공개",
+      "request": {
+        "role": "elder",
+        "phone": "01000000001",
+        "code": "0000",
+        "challenge_id": "<challenge_uuid>"
+      },
+      "response": {
+        "result": "authenticated",
+        "access_token": "<session_token>",
+        "token_type": "bearer",
+        "expires_at": "2026-12-19T05:00:00+09:00",
+        "user": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "role": "elder",
+          "profile_id": "22222222-2222-4222-8222-222222222222",
+          "name": "샘플어르신01",
+          "phone": "01000000001",
+          "consent_required": false
+        }
+      },
+      "params": "body; 새번호 응답은 result=signup_required,signup_ticket,role,expires_in=600 (token/user 없음)",
+      "frontend": "api/auth.login; SessionProvider.login",
+      "features": "BE-AUTH-001 COM-AUTH-002",
+      "errors": {
+        "400": "CHALLENGE_EXPIRED",
+        "401": "INVALID_CODE",
+        "409": "ROLE_MISMATCH",
+        "429": "CODE_ATTEMPTS_EXCEEDED"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G0",
+      "source_priority": "P0"
+    },
+    {
+      "id": "AUTH-REGISTER",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "name": "역할별 직접 가입",
+      "actor": "signup_ticket",
+      "request": {
+        "signup_ticket": "<signup_ticket>",
+        "role": "elder",
+        "consent": {
+          "privacy": true,
+          "matching_share": true,
+          "location_activity": false,
+          "notify": false,
+          "version": "demo-v1"
+        },
+        "profile": {
+          "name": "샘플어르신01",
+          "birth_year": 1950,
+          "location": {
+            "dong_code": "demo-haengun",
+            "address": "샘플동 시연길 1",
+            "lat": 37.4815,
+            "lng": 126.9565,
+            "coordinate_source": "demo",
+            "mode": "in_person"
+          },
+          "disability": null,
+          "guardian_phone": null,
+          "relation": null
+        }
+      },
+      "response": {
+        "result": "authenticated",
+        "access_token": "<session_token>",
+        "token_type": "bearer",
+        "expires_at": "2026-12-19T05:00:00+09:00",
+        "user": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "role": "elder",
+          "profile_id": "22222222-2222-4222-8222-222222222222",
+          "name": "샘플어르신01",
+          "phone": "01000000001",
+          "consent_required": false
+        }
+      },
+      "params": "role별 profile는 아래 계약; center 공개가입 금지",
+      "frontend": "신규 signup API; JoinPage는 JOIN-SUBMIT 사용",
+      "features": "BE-AUTH-002 BE-USR-003 SIGNUP-DIRECT-ELDER SIGNUP-DIRECT-ONDAL SIGNUP-DIRECT-GUARD",
+      "errors": {
+        "400": "CONSENT_REQUIRED",
+        "401": "INVALID_SIGNUP_TICKET",
+        "403": "CENTER_SIGNUP_FORBIDDEN",
+        "409": "PHONE_ALREADY_EXISTS"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G2",
+      "source_priority": "P0"
+    },
+    {
+      "id": "AUTH-ME",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "name": "세션 복원",
+      "actor": "Bearer",
+      "request": null,
+      "response": {
+        "id": "11111111-1111-4111-8111-111111111111",
+        "role": "elder",
+        "profile_id": "22222222-2222-4222-8222-222222222222",
+        "name": "샘플어르신01",
+        "phone": "01000000001",
+        "consent_required": false
+      },
+      "params": "없음",
+      "frontend": "SessionProvider.loadUser 대체",
+      "features": "COM-AUTH-002",
+      "errors": {
+        "400": "VALIDATION_ERROR",
+        "401": "UNAUTHENTICATED",
+        "403": "FORBIDDEN",
+        "404": "NOT_FOUND",
+        "409": "STATE_CONFLICT"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G0",
+      "source_priority": "P0"
+    },
+    {
+      "id": "AUTH-LOGOUT",
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "name": "세션 폐기",
+      "actor": "Bearer",
+      "request": {},
+      "response": {
+        "deleted": true
+      },
+      "params": "없음",
+      "frontend": "SessionProvider.logout",
+      "features": "COM-AUTH-005",
+      "errors": {
+        "400": "VALIDATION_ERROR",
+        "401": "UNAUTHENTICATED",
+        "403": "FORBIDDEN",
+        "404": "NOT_FOUND",
+        "409": "STATE_CONFLICT"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G0",
+      "source_priority": "P0"
+    },
+    {
+      "id": "USER-CONSENT",
+      "method": "PATCH",
+      "path": "/api/users/{user_id}/consent",
+      "name": "첫 로그인 동의 저장",
+      "actor": "본인 Bearer",
+      "request": {
+        "consent": {
+          "privacy": true,
+          "matching_share": true,
+          "location_activity": false,
+          "notify": false,
+          "version": "demo-v1"
+        }
+      },
+      "response": {
+        "consented_at": "2026-12-18T17:00:00+09:00",
+        "consent_required": false
+      },
+      "params": "path user_id UUID",
+      "frontend": "api/people.saveConsent",
+      "features": "BE-AUTH-003 COM-AUTH-003 SIGNUP-PROXY-002",
+      "errors": {
+        "400": "VALIDATION_ERROR",
+        "401": "UNAUTHENTICATED",
+        "403": "FORBIDDEN",
+        "404": "NOT_FOUND",
+        "409": "STATE_CONFLICT"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G2",
+      "source_priority": "P0"
+    },
+    {
+      "id": "META-DEMO",
+      "method": "GET",
+      "path": "/api/meta/demo",
+      "name": "시연 계정·역할·카테고리",
+      "actor": "demo 공개",
+      "request": null,
+      "response": {
+        "accounts": [
+          {
+            "name": "샘플어르신01",
+            "phone": "01000000001",
+            "role": "elder"
+          }
+        ],
+        "categories": [
+          "hospital",
+          "shopping",
+          "device",
+          "welfare_center",
+          "housework",
+          "companion",
+          "vehicle",
+          "first_visit"
+        ],
+        "poll_ms": 2000,
+        "dongs": [
+          {
+            "code": "demo-haengun",
+            "name": "샘플동",
+            "lat": 37.4815,
+            "lng": 126.9565,
+            "coordinate_source": "demo"
+          }
+        ]
+      },
+      "params": "카테고리·시연 계정·동/대표좌표를 한 번 조회하고 캐시. 외부 지오코딩 아님.",
+      "frontend": "api/auth.listDemoAccounts; CategoryPicker",
+      "features": "BE-SYS-002 ADM-MAP-001",
+      "errors": {
+        "400": "VALIDATION_ERROR",
+        "401": "UNAUTHENTICATED",
+        "403": "FORBIDDEN",
+        "404": "NOT_FOUND",
+        "409": "STATE_CONFLICT"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G0",
+      "source_priority": "P0"
+    },
+    {
+      "id": "META-RESET",
+      "method": "POST",
+      "path": "/api/meta/reset-demo",
+      "name": "시연 초기화",
+      "actor": "demo+로컬관리센터 Bearer",
+      "request": {
+        "confirm": true
+      },
+      "response": {
+        "reset": true,
+        "counts": {
+          "seniors": 10,
+          "ondals": 20,
+          "requests": 200
+        },
+        "sessions_revoked": true
+      },
+      "params": "APP_ENV=demo+ALLOW_DEMO_RESET=true+루프백 접속; 전세션폐기",
+      "frontend": "api/auth.resetDemo",
+      "features": "BE-SYS-003",
+      "errors": {
+        "403": "DEMO_RESET_FORBIDDEN",
+        "400": "CONFIRM_REQUIRED",
+        "500": "RESET_FAILED"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G4",
+      "source_priority": "P0"
+    },
+    {
+      "id": "SENIOR-CREATE",
+      "method": "POST",
+      "path": "/api/seniors",
+      "name": "센터 대리 등록",
+      "actor": "center Bearer",
+      "request": {
+        "name": "샘플어르신11",
+        "birth_year": 1950,
+        "phone": null,
+        "location": {
+          "dong_code": "demo-haengun",
+          "address": "샘플동 시연길 1",
+          "lat": 37.4815,
+          "lng": 126.9565,
+          "coordinate_source": "demo",
+          "mode": "in_person"
+        },
+        "emergency_contact": {
+          "name": "샘플가족",
+          "phone": "01000000901",
+          "relation": "자녀"
+        },
+        "id_checked": true
+      },
+      "response": {
+        "senior": {
+          "id": "22222222-2222-4222-8222-222222222222",
+          "user_id": null,
+          "name": "샘플어르신01",
+          "birth_year": 1950,
+          "contact_phone": "01000000001",
+          "location": {
+            "dong_code": "demo-haengun",
+            "address": "샘플동 시연길 1",
+            "lat": 37.4815,
+            "lng": 126.9565,
+            "coordinate_source": "demo",
+            "mode": "in_person"
+          },
+          "disability": null,
+          "emergency_contact": null,
+          "signup_path": "proxy",
+          "registered_center_id": null,
+          "join_helper_id": null,
+          "consented_at": null
+        },
+        "connection_status": "pending"
+      },
+      "params": "등록센터는세션에서; 중복반환은같은센터권한일때만,타인정보반환금지",
+      "frontend": "api/center.registerElder",
+      "features": "BE-USR-001 SIGNUP-PROXY-001 ADM-REG-001",
+      "errors": {
+        "400": "EMERGENCY_CONTACT_REQUIRED",
+        "409": "DUPLICATE_SENIOR",
+        "403": "FORBIDDEN"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G2",
+      "source_priority": "P0"
+    },
+    {
+      "id": "SENIOR-DETAIL",
+      "method": "GET",
+      "path": "/api/seniors/{senior_id}",
+      "name": "어르신 정보",
+      "actor": "본인/승인보호자/등록센터",
+      "request": null,
+      "response": {
+        "id": "22222222-2222-4222-8222-222222222222",
+        "user_id": "11111111-1111-4111-8111-111111111111",
+        "name": "샘플어르신01",
+        "birth_year": 1950,
+        "contact_phone": "01000000001",
+        "location": {
+          "dong_code": "demo-haengun",
+          "address": "샘플동 시연길 1",
+          "lat": 37.4815,
+          "lng": 126.9565,
+          "coordinate_source": "demo",
+          "mode": "in_person"
+        },
+        "disability": null,
+        "emergency_contact": null,
+        "signup_path": "direct",
+        "registered_center_id": null,
+        "join_helper_id": null,
+        "consented_at": "2026-12-18T17:00:00+09:00"
+      },
+      "params": "path senior_id",
+      "frontend": "api/people.getElder",
+      "features": "ELD-HOME-001 SIGNUP-PROXY-002",
+      "errors": {
+        "400": "VALIDATION_ERROR",
+        "401": "UNAUTHENTICATED",
+        "403": "FORBIDDEN",
+        "404": "NOT_FOUND",
+        "409": "STATE_CONFLICT"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G1",
+      "source_priority": "P0"
+    },
+    {
+      "id": "SENIOR-UPDATE",
+      "method": "PATCH",
+      "path": "/api/seniors/{senior_id}",
+      "name": "본인 정보 정정",
+      "actor": "본인 또는 등록센터 Bearer",
+      "request": {
+        "name": "샘플어르신01",
+        "birth_year": 1950,
+        "location": {
+          "dong_code": "demo-haengun",
+          "address": "샘플동 시연길 1",
+          "lat": 37.4815,
+          "lng": 126.9565,
+          "coordinate_source": "demo",
+          "mode": "in_person"
+        }
+      },
+      "response": {
+        "id": "22222222-2222-4222-8222-222222222222",
+        "user_id": "11111111-1111-4111-8111-111111111111",
+        "name": "샘플어르신01",
+        "birth_year": 1950,
+        "contact_phone": "01000000001",
+        "location": {
+          "dong_code": "demo-haengun",
+          "address": "샘플동 시연길 1",
+          "lat": 37.4815,
+          "lng": 126.9565,
+          "coordinate_source": "demo",
+          "mode": "in_person"
+        },
+        "disability": null,
+        "emergency_contact": null,
+        "signup_path": "direct",
+        "registered_center_id": null,
+        "join_helper_id": null,
+        "consented_at": "2026-12-18T17:00:00+09:00"
+      },
+      "params": "phone·user_id·signup_path 변경금지; 가입토큰은JOIN-SUBMIT로",
+      "frontend": "api/people.updateElderInfo; EditInfo",
+      "features": "SIGNUP-PROXY-002 SIGNUP-VISIT-002",
+      "errors": {
+        "400": "VALIDATION_ERROR",
+        "401": "UNAUTHENTICATED",
+        "403": "FORBIDDEN",
+        "404": "NOT_FOUND",
+        "409": "STATE_CONFLICT"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G2",
+      "source_priority": "P0"
+    },
+    {
+      "id": "SENIOR-ACTIVE",
+      "method": "GET",
+      "path": "/api/seniors/{senior_id}/active-request",
+      "name": "진행 요청",
+      "actor": "본인/승인보호자/등록센터",
+      "request": null,
+      "response": {
+        "id": "44444444-4444-4444-8444-444444444444",
+        "senior_id": "22222222-2222-4222-8222-222222222222",
+        "ondal_id": null,
+        "requested_by": "elder",
+        "created_by_user_id": "11111111-1111-4111-8111-111111111111",
+        "category": "hospital",
+        "scheduled_at": "2026-12-19T10:00:00+09:00",
+        "duration_minutes": 60,
+        "meeting": {
+          "dong_code": "demo-haengun",
+          "address": "샘플동 시연길 1",
+          "lat": 37.4815,
+          "lng": 126.9565,
+          "coordinate_source": "demo",
+          "mode": "in_person"
+        },
+        "need_car": false,
+        "need_wheelchair": false,
+        "notes": "천천히 동행해 주세요.",
+        "extra_category": null,
+        "status": "waiting",
+        "version": 1,
+        "created_at": "2026-12-18T17:05:00+09:00",
+        "selected_at": null,
+        "eta_at": null,
+        "times": {
+          "waiting": "2026-12-18T17:05:00+09:00"
+        },
+        "arrived_place": null,
+        "condition": null,
+        "memo": "",
+        "cancel_reason": null,
+        "draft_id": "88888888-8888-4888-8888-888888888888",
+        "senior": {
+          "id": "22222222-2222-4222-8222-222222222222",
+          "user_id": "11111111-1111-4111-8111-111111111111",
+          "name": "샘플어르신01",
+          "birth_year": 1950,
+          "contact_phone": "01000000001",
+          "location": {
+            "dong_code": "demo-haengun",
+            "address": "샘플동 시연길 1",
+            "lat": 37.4815,
+            "lng": 126.9565,
+            "coordinate_source": "demo",
+            "mode": "in_person"
+          },
+          "disability": null,
+          "emergency_contact": null,
+          "signup_path": "direct",
+          "registered_center_id": null,
+          "join_helper_id": null,
+          "consented_at": "2026-12-18T17:00:00+09:00"
+        },
+        "ondal": null
+      },
+      "params": "없으면data=null",
+      "frontend": "ElderPage 현재선택 최적화 가능",
+      "features": "BE-USR-002 ELD-HOME-001",
+      "errors": {
+        "400": "VALIDATION_ERROR",
+        "401": "UNAUTHENTICATED",
+        "403": "FORBIDDEN",
+        "404": "NOT_FOUND",
+        "409": "STATE_CONFLICT"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G1",
+      "source_priority": "P0"
+    },
+    {
+      "id": "SENIOR-REQUESTS",
+      "method": "GET",
+      "path": "/api/seniors/{senior_id}/requests",
+      "name": "요청·평가 이력",
+      "actor": "본인/승인보호자/등록센터",
+      "request": null,
+      "response": [
+        {
+          "id": "44444444-4444-4444-8444-444444444444",
+          "senior_id": "22222222-2222-4222-8222-222222222222",
+          "ondal_id": null,
+          "requested_by": "elder",
+          "created_by_user_id": "11111111-1111-4111-8111-111111111111",
+          "category": "hospital",
+          "scheduled_at": "2026-12-19T10:00:00+09:00",
+          "duration_minutes": 60,
+          "meeting": {
+            "dong_code": "demo-haengun",
+            "address": "샘플동 시연길 1",
+            "lat": 37.4815,
+            "lng": 126.9565,
+            "coordinate_source": "demo",
+            "mode": "in_person"
+          },
+          "need_car": false,
+          "need_wheelchair": false,
+          "notes": "천천히 동행해 주세요.",
+          "extra_category": null,
+          "status": "waiting",
+          "version": 1,
+          "created_at": "2026-12-18T17:05:00+09:00",
+          "selected_at": null,
+          "eta_at": null,
+          "times": {
+            "waiting": "2026-12-18T17:05:00+09:00"
+          },
+          "arrived_place": null,
+          "condition": null,
+          "memo": "",
+          "cancel_reason": null,
+          "draft_id": "88888888-8888-4888-8888-888888888888",
+          "senior": {
+            "id": "22222222-2222-4222-8222-222222222222",
+            "user_id": "11111111-1111-4111-8111-111111111111",
+            "name": "샘플어르신01",
+            "birth_year": 1950,
+            "contact_phone": "01000000001",
+            "location": {
+              "dong_code": "demo-haengun",
+              "address": "샘플동 시연길 1",
+              "lat": 37.4815,
+              "lng": 126.9565,
+              "coordinate_source": "demo",
+              "mode": "in_person"
+            },
+            "disability": null,
+            "emergency_contact": null,
+            "signup_path": "direct",
+            "registered_center_id": null,
+            "join_helper_id": null,
+            "consented_at": "2026-12-18T17:00:00+09:00"
+          },
+          "ondal": null
+        }
+      ],
+      "params": "query limit int1~100 default20, cursor UUID optional; created_at DESC,id tie",
+      "frontend": "api/requests.listElderRequests",
+      "features": "FAM-HOME-001 ELD-RAT-001",
+      "errors": {
+        "400": "VALIDATION_ERROR",
+        "401": "UNAUTHENTICATED",
+        "403": "FORBIDDEN",
+        "404": "NOT_FOUND",
+        "409": "STATE_CONFLICT"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G1",
+      "source_priority": "P0"
+    },
+    {
+      "id": "CENTER-SENIORS",
+      "method": "GET",
+      "path": "/api/centers/{center_id}/seniors",
+      "name": "등록 어르신 목록",
+      "actor": "해당 center Bearer",
+      "request": null,
+      "response": [
+        {
+          "id": "22222222-2222-4222-8222-222222222222",
+          "user_id": "11111111-1111-4111-8111-111111111111",
+          "name": "샘플어르신01",
+          "birth_year": 1950,
+          "contact_phone": "01000000001",
+          "location": {
+            "dong_code": "demo-haengun",
+            "address": "샘플동 시연길 1",
+            "lat": 37.4815,
+            "lng": 126.9565,
+            "coordinate_source": "demo",
+            "mode": "in_person"
+          },
+          "disability": null,
+          "emergency_contact": null,
+          "signup_path": "direct",
+          "registered_center_id": null,
+          "join_helper_id": null,
+          "consented_at": "2026-12-18T17:00:00+09:00"
+        }
+      ],
+      "params": "path center_id, limit/cursor 동일",
+      "frontend": "api/center.listRegisteredElders",
+      "features": "ADM-REG-001",
+      "errors": {
+        "400": "VALIDATION_ERROR",
+        "401": "UNAUTHENTICATED",
+        "403": "FORBIDDEN",
+        "404": "NOT_FOUND",
+        "409": "STATE_CONFLICT"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G2",
+      "source_priority": "P0"
+    },
+    {
+      "id": "ONDAL-PROFILE",
+      "method": "GET",
+      "path": "/api/ondals/{ondal_id}/profile",
+      "name": "온달 프로필",
+      "actor": "본인;매칭권한자는제한카드",
+      "request": null,
+      "response": {
+        "id": "33333333-3333-4333-8333-333333333333",
+        "user_id": "99999999-9999-4999-8999-999999999999",
+        "name": "샘플온달01",
+        "ondal_type": "adult",
+        "birth_year": 1995,
+        "skills": [
+          "hospital",
+          "companion"
+        ],
+        "has_car": false,
+        "wheelchair_capable": false,
+        "active": true,
+        "approval_status": "approved",
+        "verification_level": "demo_verified",
+        "photo_url": null,
+        "intro": "시연용 소개",
+        "ondal_index": 80.0,
+        "help_count": 10,
+        "rating_avg": 4.5,
+        "rating_count": 10,
+        "location": {
+          "dong_code": "demo-haengun",
+          "address": "샘플동 시연길 1",
+          "lat": 37.4815,
+          "lng": 126.9565,
+          "coordinate_source": "demo",
+          "mode": "in_person"
+        },
+        "category_experience": {
+          "hospital": 8,
+          "companion": 2
+        }
+      },
+      "params": "profile 상세수정은본인만; phone 비공개",
+      "frontend": "api/people.getOndal",
+      "features": "BE-OND-002 OND-PRF-001",
+      "errors": {
+        "400": "VALIDATION_ERROR",
+        "401": "UNAUTHENTICATED",
+        "403": "FORBIDDEN",
+        "404": "NOT_FOUND",
+        "409": "STATE_CONFLICT"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G1",
+      "source_priority": "P0"
+    },
+    {
+      "id": "ONDAL-AVAILABILITY",
+      "method": "PATCH",
+      "path": "/api/ondals/{ondal_id}/availability",
+      "name": "활동 조건 저장",
+      "actor": "본인 ondal Bearer",
+      "request": {
+        "active": true,
+        "dong_codes": [
+          "demo-haengun"
+        ],
+        "slots": [
+          {
+            "weekday": 0,
+            "start_time": "09:00",
+            "end_time": "18:00"
+          }
+        ],
+        "has_car": false,
+        "wheelchair_capable": false
+      },
+      "response": {
+        "ondal": {
+          "id": "33333333-3333-4333-8333-333333333333",
+          "user_id": "99999999-9999-4999-8999-999999999999",
+          "name": "샘플온달01",
+          "ondal_type": "adult",
+          "birth_year": 1995,
+          "skills": [
+            "hospital",
+            "companion"
+          ],
+          "has_car": false,
+          "wheelchair_capable": false,
+          "active": true,
+          "approval_status": "approved",
+          "verification_level": "demo_verified",
+          "photo_url": null,
+          "intro": "시연용 소개",
+          "ondal_index": 80.0,
+          "help_count": 10,
+          "rating_avg": 4.5,
+          "rating_count": 10,
+          "location": {
+            "dong_code": "demo-haengun",
+            "address": "샘플동 시연길 1",
+            "lat": 37.4815,
+            "lng": 126.9565,
+            "coordinate_source": "demo",
+            "mode": "in_person"
+          },
+          "category_experience": {
+            "hospital": 8,
+            "companion": 2
+          }
+        },
+        "slots": [
+          {
+            "weekday": 0,
+            "start_time": "09:00",
+            "end_time": "18:00"
+          }
+        ],
+        "conflicts": []
+      },
+      "params": "전체슬롯교체; 진행활동과불일치하면409 conflicts명시",
+      "frontend": "신규 profile 수정",
+      "features": "BE-OND-003 OND-PRF-002",
+      "errors": {
+        "400": "INVALID_AVAILABILITY",
+        "403": "FORBIDDEN",
+        "409": "ACTIVE_REQUEST_CONFLICT"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G3",
+      "source_priority": "P0"
+    },
+    {
+      "id": "ONDAL-REQUESTS",
+      "method": "GET",
+      "path": "/api/ondals/{ondal_id}/requests",
+      "name": "지정 요청 목록",
+      "actor": "본인 ondal Bearer",
+      "request": null,
+      "response": [
+        {
+          "id": "44444444-4444-4444-8444-444444444444",
+          "senior_id": "22222222-2222-4222-8222-222222222222",
+          "ondal_id": null,
+          "requested_by": "elder",
+          "created_by_user_id": null,
+          "category": "hospital",
+          "scheduled_at": "2026-12-19T10:00:00+09:00",
+          "duration_minutes": 60,
+          "meeting": {
+            "dong_code": "demo-haengun",
+            "address": "샘플동 시연길 1",
+            "lat": 37.4815,
+            "lng": 126.9565,
+            "coordinate_source": "demo",
+            "mode": "in_person"
+          },
+          "need_car": false,
+          "need_wheelchair": false,
+          "notes": "천천히 동행해 주세요.",
+          "extra_category": null,
+          "status": "waiting",
+          "version": 1,
+          "created_at": "2026-12-18T17:05:00+09:00",
+          "selected_at": null,
+          "eta_at": null,
+          "times": {
+            "waiting": "2026-12-18T17:05:00+09:00"
+          },
+          "arrived_place": null,
+          "condition": null,
+          "memo": "",
+          "cancel_reason": null,
+          "draft_id": "88888888-8888-4888-8888-888888888888",
+          "senior": {
+            "id": "22222222-2222-4222-8222-222222222222",
+            "display_name": "샘○어르신"
+          },
+          "ondal": null
+        }
+      ],
+      "params": "status optional Status,limit/cursor; 응답은단계별민감정보제거",
+      "frontend": "api/requests.listOndalRequests",
+      "features": "BE-OND-001 OND-HOME-001",
+      "errors": {
+        "400": "VALIDATION_ERROR",
+        "401": "UNAUTHENTICATED",
+        "403": "FORBIDDEN",
+        "404": "NOT_FOUND",
+        "409": "STATE_CONFLICT"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G1",
+      "source_priority": "P0"
+    },
+    {
+      "id": "FAMILY-CREATE",
+      "method": "POST",
+      "path": "/api/family/connections",
+      "name": "보호자 연결 요청",
+      "actor": "guardian Bearer",
+      "request": {
+        "senior_phone": "01000000001",
+        "relation": "자녀"
+      },
+      "response": {
+        "id": "66666666-6666-4666-8666-666666666666",
+        "guardian_user_id": "aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa",
+        "senior_id": "22222222-2222-4222-8222-222222222222",
+        "relation": "자녀",
+        "status": "pending",
+        "expires_at": "2026-12-19T17:00:00+09:00"
+      },
+      "params": "guardian_id body없음;기존값전달시본인일치검사",
+      "frontend": "신규 guardian API",
+      "features": "BE-FAM-002 SIGNUP-DIRECT-GUARD",
+      "errors": {
+        "404": "SENIOR_NOT_FOUND",
+        "409": "CONNECTION_EXISTS",
+        "403": "FORBIDDEN"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G2",
+      "source_priority": "P0"
+    },
+    {
+      "id": "FAMILY-UPDATE",
+      "method": "PATCH",
+      "path": "/api/family/connections/{connection_id}",
+      "name": "승인·거절·해제",
+      "actor": "어르신본인 승인/거절;승인당사자해제",
+      "request": {
+        "action": "approve"
+      },
+      "response": {
+        "id": "66666666-6666-4666-8666-666666666666",
+        "guardian_user_id": "aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa",
+        "senior_id": "22222222-2222-4222-8222-222222222222",
+        "relation": "자녀",
+        "status": "approved",
+        "expires_at": "2026-12-19T17:00:00+09:00"
+      },
+      "params": "action approve/reject/revoke; approve/reject는pending·미만료",
+      "frontend": "신규 ElderPage 연결카드",
+      "features": "BE-FAM-003 ELD-FAM-001",
+      "errors": {
+        "403": "FORBIDDEN",
+        "404": "NOT_FOUND",
+        "409": "CONNECTION_EXPIRED"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G2",
+      "source_priority": "P0"
+    },
+    {
+      "id": "FAMILY-LIST",
+      "method": "GET",
+      "path": "/api/family/connections",
+      "name": "본인 관련 연결 조회",
+      "actor": "elder/guardian Bearer",
+      "request": null,
+      "response": [
+        {
+          "id": "66666666-6666-4666-8666-666666666666",
+          "guardian_user_id": "aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa",
+          "senior_id": "22222222-2222-4222-8222-222222222222",
+          "relation": "자녀",
+          "status": "pending",
+          "expires_at": "2026-12-19T17:00:00+09:00",
+          "senior": {
+            "id": "22222222-2222-4222-8222-222222222222",
+            "display_name": "샘○어르신"
+          }
+        }
+      ],
+      "params": "query status optional pending/approved/...;guardian는승인전senior상세제거",
+      "frontend": "api/people.listLinkedElders 어댑터가 approved senior배열추출",
+      "features": "BE-FAM-004 FAM-HOME-001 ELD-FAM-001",
+      "errors": {
+        "400": "VALIDATION_ERROR",
+        "401": "UNAUTHENTICATED",
+        "403": "FORBIDDEN",
+        "404": "NOT_FOUND",
+        "409": "STATE_CONFLICT"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G2",
+      "source_priority": "P0"
+    },
+    {
+      "id": "AI-PARSE",
+      "method": "POST",
+      "path": "/api/ai/parse-request",
+      "name": "요청 분석",
+      "actor": "본인/승인보호자/등록센터 Bearer",
+      "request": {
+        "raw_text": "내일 오전10시 샘플의원에 같이 가 주세요",
+        "senior_id": "22222222-2222-4222-8222-222222222222",
+        "client_draft_id": "88888888-8888-4888-8888-888888888888"
+      },
+      "response": {
+        "category": "hospital",
+        "datetime": "2026-12-19T10:00:00+09:00",
+        "place": "샘플의원 정문",
+        "need_car": false,
+        "need_wheelchair": false,
+        "notes": "천천히 동행해 주세요.",
+        "missing_fields": [],
+        "followup_question": null,
+        "confirm_text": "내일 오전 10시 샘플의원 정문에서 병원 동행을 부탁드릴까요? 차량과 휠체어는 필요하지 않아요.",
+        "warnings": [],
+        "is_unsupported": false,
+        "reject_reason": null
+      },
+      "params": "현재시각/사용자기본정보는서버주입;data는정확히12필드;meta.draft_id/model_mode 추가",
+      "frontend": "api/requests.draftFromSpeech",
+      "features": "BE-AI-001 AI-02 ELD-REQ-002",
+      "errors": {
+        "400": "INVALID_TEXT",
+        "403": "FORBIDDEN",
+        "503": "AI_TIMEOUT_OR_INVALID_OUTPUT"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G1",
+      "source_priority": "P0"
+    },
+    {
+      "id": "AI-CLARIFY",
+      "method": "POST",
+      "path": "/api/ai/clarify-request",
+      "name": "요청 보완",
+      "actor": "AI-PARSE와동일권한",
+      "request": {
+        "draft_id": "88888888-8888-4888-8888-888888888888",
+        "prev_request": {
+          "category": "hospital",
+          "datetime": "2026-12-19T10:00:00+09:00",
+          "place": "샘플의원 정문",
+          "need_car": false,
+          "need_wheelchair": false,
+          "notes": "천천히 동행해 주세요.",
+          "missing_fields": [],
+          "followup_question": null,
+          "confirm_text": "내일 오전 10시 샘플의원 정문에서 병원 동행을 부탁드릴까요? 차량과 휠체어는 필요하지 않아요.",
+          "warnings": [],
+          "is_unsupported": false,
+          "reject_reason": null
+        },
+        "reply_text": "차는 필요 없어요"
+      },
+      "response": {
+        "category": "hospital",
+        "datetime": "2026-12-19T10:00:00+09:00",
+        "place": "샘플의원 정문",
+        "need_car": false,
+        "need_wheelchair": false,
+        "notes": "천천히 동행해 주세요.",
+        "missing_fields": [],
+        "followup_question": null,
+        "confirm_text": "내일 오전 10시 샘플의원 정문에서 병원 동행을 부탁드릴까요? 차량과 휠체어는 필요하지 않아요.",
+        "warnings": [],
+        "is_unsupported": false,
+        "reject_reason": null
+      },
+      "params": "서버저장draft와prev_request일치검사;revision은meta;3회넘으면입력대체",
+      "frontend": "신규 clarify API; NewRequest",
+      "features": "BE-AI-002 AI-03 ELD-REQ-005",
+      "errors": {
+        "400": "INVALID_PREVIOUS_DRAFT",
+        "409": "DRAFT_REVISION_CONFLICT",
+        "503": "AI_TIMEOUT_OR_INVALID_OUTPUT"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G1",
+      "source_priority": "P0"
+    },
+    {
+      "id": "REQUEST-CREATE",
+      "method": "POST",
+      "path": "/api/requests",
+      "name": "본인·보호자·센터 요청 확정",
+      "actor": "본인/승인보호자/등록센터 Bearer",
+      "request": {
+        "client_request_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "senior_id": "22222222-2222-4222-8222-222222222222",
+        "requested_by": "elder",
+        "draft_id": "88888888-8888-4888-8888-888888888888",
+        "category": "hospital",
+        "scheduled_at": "2026-12-19T10:00:00+09:00",
+        "duration_minutes": 60,
+        "meeting": {
+          "dong_code": "demo-haengun",
+          "address": "샘플동 시연길 1",
+          "lat": 37.4815,
+          "lng": 126.9565,
+          "coordinate_source": "demo",
+          "mode": "in_person"
+        },
+        "need_car": false,
+        "need_wheelchair": false,
+        "notes": "천천히 동행해 주세요.",
+        "extra_category": null
+      },
+      "response": {
+        "request": {
+          "id": "44444444-4444-4444-8444-444444444444",
+          "senior_id": "22222222-2222-4222-8222-222222222222",
+          "ondal_id": null,
+          "requested_by": "elder",
+          "created_by_user_id": "11111111-1111-4111-8111-111111111111",
+          "category": "hospital",
+          "scheduled_at": "2026-12-19T10:00:00+09:00",
+          "duration_minutes": 60,
+          "meeting": {
+            "dong_code": "demo-haengun",
+            "address": "샘플동 시연길 1",
+            "lat": 37.4815,
+            "lng": 126.9565,
+            "coordinate_source": "demo",
+            "mode": "in_person"
+          },
+          "need_car": false,
+          "need_wheelchair": false,
+          "notes": "천천히 동행해 주세요.",
+          "extra_category": null,
+          "status": "waiting",
+          "version": 1,
+          "created_at": "2026-12-18T17:05:00+09:00",
+          "selected_at": null,
+          "eta_at": null,
+          "times": {
+            "waiting": "2026-12-18T17:05:00+09:00"
+          },
+          "arrived_place": null,
+          "condition": null,
+          "memo": "",
+          "cancel_reason": null,
+          "draft_id": "88888888-8888-4888-8888-888888888888",
+          "senior": {
+            "id": "22222222-2222-4222-8222-222222222222",
+            "user_id": "11111111-1111-4111-8111-111111111111",
+            "name": "샘플어르신01",
+            "birth_year": 1950,
+            "contact_phone": "01000000001",
+            "location": {
+              "dong_code": "demo-haengun",
+              "address": "샘플동 시연길 1",
+              "lat": 37.4815,
+              "lng": 126.9565,
+              "coordinate_source": "demo",
+              "mode": "in_person"
+            },
+            "disability": null,
+            "emergency_contact": null,
+            "signup_path": "direct",
+            "registered_center_id": null,
+            "join_helper_id": null,
+            "consented_at": "2026-12-18T17:00:00+09:00"
+          },
+          "ondal": null
+        },
+        "share_url": "/share/<share_token>"
+      },
+      "params": "방문applicant는VISIT-CREATE;client_request_id 재전송은동일내용기존결과,다른내용409",
+      "frontend": "api/requests.createRequest",
+      "features": "BE-REQ-001 ELD-CFM-002 FAM-REQ-001 ADM-REQ-001",
+      "errors": {
+        "400": "MISSING_FIELDS_OR_UNSUPPORTED",
+        "403": "FORBIDDEN",
+        "409": "ACTIVE_REQUEST_EXISTS"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G1",
+      "source_priority": "P0"
+    },
+    {
+      "id": "REQUEST-DETAIL",
+      "method": "GET",
+      "path": "/api/requests/{request_id}",
+      "name": "요청 상세",
+      "actor": "관리권자/지정온달/해당X-Visit-Token",
+      "request": null,
+      "response": {
+        "id": "44444444-4444-4444-8444-444444444444",
+        "senior_id": "22222222-2222-4222-8222-222222222222",
+        "ondal_id": null,
+        "requested_by": "elder",
+        "created_by_user_id": "11111111-1111-4111-8111-111111111111",
+        "category": "hospital",
+        "scheduled_at": "2026-12-19T10:00:00+09:00",
+        "duration_minutes": 60,
+        "meeting": {
+          "dong_code": "demo-haengun",
+          "address": "샘플동 시연길 1",
+          "lat": 37.4815,
+          "lng": 126.9565,
+          "coordinate_source": "demo",
+          "mode": "in_person"
+        },
+        "need_car": false,
+        "need_wheelchair": false,
+        "notes": "천천히 동행해 주세요.",
+        "extra_category": null,
+        "status": "waiting",
+        "version": 1,
+        "created_at": "2026-12-18T17:05:00+09:00",
+        "selected_at": null,
+        "eta_at": null,
+        "times": {
+          "waiting": "2026-12-18T17:05:00+09:00"
+        },
+        "arrived_place": null,
+        "condition": null,
+        "memo": "",
+        "cancel_reason": null,
+        "draft_id": "88888888-8888-4888-8888-888888888888",
+        "senior": {
+          "id": "22222222-2222-4222-8222-222222222222",
+          "user_id": "11111111-1111-4111-8111-111111111111",
+          "name": "샘플어르신01",
+          "birth_year": 1950,
+          "contact_phone": "01000000001",
+          "location": {
+            "dong_code": "demo-haengun",
+            "address": "샘플동 시연길 1",
+            "lat": 37.4815,
+            "lng": 126.9565,
+            "coordinate_source": "demo",
+            "mode": "in_person"
+          },
+          "disability": null,
+          "emergency_contact": null,
+          "signup_path": "direct",
+          "registered_center_id": null,
+          "join_helper_id": null,
+          "consented_at": "2026-12-18T17:00:00+09:00"
+        },
+        "ondal": null
+      },
+      "params": "path request_id;공개share토큰사용불가;DTO권한별필드제거",
+      "frontend": "toDetail의서버대체; 신규 getRequest",
+      "features": "OND-REQ-001",
+      "errors": {
+        "400": "VALIDATION_ERROR",
+        "401": "UNAUTHENTICATED",
+        "403": "FORBIDDEN",
+        "404": "NOT_FOUND",
+        "409": "STATE_CONFLICT"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G1",
+      "source_priority": "P0"
+    },
+    {
+      "id": "REQUEST-STATUS",
+      "method": "GET",
+      "path": "/api/requests/{request_id}/status",
+      "name": "상태·ETA·시간초과",
+      "actor": "REQUEST-DETAIL 동일",
+      "request": null,
+      "response": {
+        "request_id": "44444444-4444-4444-8444-444444444444",
+        "status": "waiting",
+        "version": 1,
+        "ondal_id": null,
+        "eta_at": null,
+        "times": {
+          "waiting": "2026-12-18T17:05:00+09:00"
+        },
+        "timeout_warning": false,
+        "need_reselect": true,
+        "no_show_warning": false,
+        "cancel_reason": null
+      },
+      "params": "2초poll;10분지정해제preflight·경고계산·server_time",
+      "frontend": "useLive; api/requests 조회계열",
+      "features": "BE-STS-001 ELD-STS-001 FAM-HOME-001",
+      "errors": {
+        "400": "VALIDATION_ERROR",
+        "401": "UNAUTHENTICATED",
+        "403": "FORBIDDEN",
+        "404": "NOT_FOUND",
+        "409": "STATE_CONFLICT"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G1",
+      "source_priority": "P0"
+    },
+    {
+      "id": "REQUEST-RECOMMEND",
+      "method": "GET",
+      "path": "/api/requests/{request_id}/recommendations",
+      "name": "최대3명 추천",
+      "actor": "본인/승인보호자/등록센터/관리토큰",
+      "request": null,
+      "response": [
+        {
+          "ondal": {
+            "id": "33333333-3333-4333-8333-333333333333",
+            "name": "샘플온달01",
+            "ondal_type": "adult",
+            "skills": [
+              "hospital",
+              "companion"
+            ],
+            "has_car": false,
+            "wheelchair_capable": false,
+            "approval_status": "approved",
+            "verification_level": "demo_verified",
+            "photo_url": null,
+            "intro": "시연용 소개",
+            "ondal_index": 80.0,
+            "help_count": 10,
+            "rating_avg": 4.5,
+            "rating_count": 10,
+            "category_experience": {
+              "hospital": 8,
+              "companion": 2
+            }
+          },
+          "distance_km": 0.5,
+          "score": 75.67,
+          "reasons": [
+            "500m 거리",
+            "동일 도움 경험 8회"
+          ],
+          "badges": [
+            "시연 검증"
+          ],
+          "recommended_at": "2026-12-18T17:05:01+09:00"
+        }
+      ],
+      "params": "waiting에서만;없으면[];개인연락처제외",
+      "frontend": "api/requests.listRecommendations",
+      "features": "BE-MAT-001 ELD-MAT-001",
+      "errors": {
+        "400": "VALIDATION_ERROR",
+        "401": "UNAUTHENTICATED",
+        "403": "FORBIDDEN",
+        "404": "NOT_FOUND",
+        "409": "STATE_CONFLICT"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G1",
+      "source_priority": "P0"
+    },
+    {
+      "id": "REQUEST-SELECT",
+      "method": "POST",
+      "path": "/api/requests/{request_id}/select",
+      "name": "후보·역공고 지원자 지정",
+      "actor": "요청관리권자",
+      "request": {
+        "ondal_id": "33333333-3333-4333-8333-333333333333",
+        "source": "recommendation",
+        "expected_version": 1
+      },
+      "response": {
+        "request_id": "44444444-4444-4444-8444-444444444444",
+        "status": "waiting",
+        "version": 2,
+        "ondal_id": "33333333-3333-4333-8333-333333333333",
+        "eta_at": null,
+        "times": {
+          "waiting": "2026-12-18T17:05:00+09:00"
+        },
+        "timeout_warning": false,
+        "need_reselect": false,
+        "no_show_warning": false,
+        "cancel_reason": null
+      },
+      "params": "source recommendation/recruitment;후자는활성지원확인·공고마감",
+      "frontend": "api/requests.assignOndal",
+      "features": "BE-MAT-002 ELD-MAT-002 ELD-MAT-003",
+      "errors": {
+        "400": "CANDIDATE_INELIGIBLE",
+        "403": "FORBIDDEN",
+        "409": "STATE_OR_VERSION_CONFLICT"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G1",
+      "source_priority": "P0"
+    },
+    {
+      "id": "REQUEST-REJECT",
+      "method": "POST",
+      "path": "/api/requests/{request_id}/reject",
+      "name": "거절·무응답 해제",
+      "actor": "declined=지정온달;timeout=관리권자/시스템",
+      "request": {
+        "reason": "declined",
+        "expected_version": 1
+      },
+      "response": {
+        "request_id": "44444444-4444-4444-8444-444444444444",
+        "status": "waiting",
+        "version": 2,
+        "ondal_id": null,
+        "eta_at": null,
+        "times": {
+          "waiting": "2026-12-18T17:05:00+09:00"
+        },
+        "timeout_warning": false,
+        "need_reselect": true,
+        "no_show_warning": false,
+        "cancel_reason": null,
+        "excluded_ondal_ids": [
+          "33333333-3333-4333-8333-333333333333"
+        ]
+      },
+      "params": "timeout은10분검증필수;지정해제waiting유지",
+      "frontend": "api/requests.declineRequest / releaseOndal",
+      "features": "BE-MAT-003 OND-REQ-003",
+      "errors": {
+        "400": "VALIDATION_ERROR",
+        "401": "UNAUTHENTICATED",
+        "403": "FORBIDDEN",
+        "404": "NOT_FOUND",
+        "409": "STATE_CONFLICT"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G1",
+      "source_priority": "P0"
+    },
+    {
+      "id": "REQUEST-RETRY",
+      "method": "POST",
+      "path": "/api/requests/{request_id}/retry-matching",
+      "name": "제외 후보 재검색",
+      "actor": "요청관리권자",
+      "request": {
+        "expected_version": 1
+      },
+      "response": {
+        "status": {
+          "request_id": "44444444-4444-4444-8444-444444444444",
+          "status": "waiting",
+          "version": 1,
+          "ondal_id": null,
+          "eta_at": null,
+          "times": {
+            "waiting": "2026-12-18T17:05:00+09:00"
+          },
+          "timeout_warning": false,
+          "need_reselect": true,
+          "no_show_warning": false,
+          "cancel_reason": null
+        },
+        "recommendations": [
+          {
+            "ondal": {
+              "id": "33333333-3333-4333-8333-333333333333",
+              "name": "샘플온달01",
+              "ondal_type": "adult",
+              "skills": [
+                "hospital",
+                "companion"
+              ],
+              "has_car": false,
+              "wheelchair_capable": false,
+              "approval_status": "approved",
+              "verification_level": "demo_verified",
+              "photo_url": null,
+              "intro": "시연용 소개",
+              "ondal_index": 80.0,
+              "help_count": 10,
+              "rating_avg": 4.5,
+              "rating_count": 10,
+              "category_experience": {
+                "hospital": 8,
+                "companion": 2
+              }
+            },
+            "distance_km": 0.5,
+            "score": 75.67,
+            "reasons": [
+              "500m 거리",
+              "동일 도움 경험 8회"
+            ],
+            "badges": [
+              "시연 검증"
+            ],
+            "recommended_at": "2026-12-18T17:05:01+09:00"
+          }
+        ]
+      },
+      "params": "waiting·미지정만;거절/timeout제외목록만비움,차단해제아님",
+      "frontend": "api/requests.searchAgain",
+      "features": "ELD-MAT-001",
+      "errors": {
+        "400": "VALIDATION_ERROR",
+        "401": "UNAUTHENTICATED",
+        "403": "FORBIDDEN",
+        "404": "NOT_FOUND",
+        "409": "STATE_CONFLICT"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G1",
+      "source_priority": "P0"
+    },
+    {
+      "id": "REQUEST-CANCEL",
+      "method": "PATCH",
+      "path": "/api/requests/{request_id}/cancel",
+      "name": "대기 요청 취소",
+      "actor": "요청관리권자",
+      "request": {
+        "reason": "requester_canceled",
+        "expected_version": 1
+      },
+      "response": {
+        "request_id": "44444444-4444-4444-8444-444444444444",
+        "status": "canceled",
+        "version": 2,
+        "ondal_id": null,
+        "eta_at": null,
+        "times": {
+          "waiting": "2026-12-18T17:05:00+09:00"
+        },
+        "timeout_warning": false,
+        "need_reselect": true,
+        "no_show_warning": false,
+        "cancel_reason": "requester_canceled"
+      },
+      "params": "waiting만,공고닫기·토큰가입폐기",
+      "frontend": "api/requests.cancelRequest",
+      "features": "BE-STS-002 ELD-STS-002",
+      "errors": {
+        "400": "VALIDATION_ERROR",
+        "401": "UNAUTHENTICATED",
+        "403": "FORBIDDEN",
+        "404": "NOT_FOUND",
+        "409": "STATE_CONFLICT"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G1",
+      "source_priority": "P0"
+    },
+    {
+      "id": "REQUEST-ADVANCE",
+      "method": "PATCH",
+      "path": "/api/requests/{request_id}/status",
+      "name": "수락·출발·도착",
+      "actor": "지정온달 Bearer",
+      "request": {
+        "status": "accepted",
+        "eta_at": "2026-12-19T09:50:00+09:00",
+        "place": null,
+        "override_far": false,
+        "expected_version": 1
+      },
+      "response": {
+        "request_id": "44444444-4444-4444-8444-444444444444",
+        "status": "accepted",
+        "version": 2,
+        "ondal_id": "33333333-3333-4333-8333-333333333333",
+        "eta_at": "2026-12-19T09:50:00+09:00",
+        "times": {
+          "waiting": "2026-12-18T17:05:00+09:00",
+          "accepted": "2026-12-18T17:06:00+09:00"
+        },
+        "timeout_warning": false,
+        "need_reselect": false,
+        "no_show_warning": false,
+        "cancel_reason": null
+      },
+      "params": "status=accepted는 미래 eta_at 필수, 지정온달/버전 확인 후 수락과 ETA를 한 transaction에 저장. status=moving은 기존 ETA를 유지하며 ETA 재입력을 요구하지 않음. status=arrived는 place/override_far 검증.",
+      "frontend": "api/requests.acceptRequest(id,ondalId,etaAt,version); departRequest(id,ondalId,version); arriveRequest",
+      "features": "BE-ACT-001 OND-REQ-002 OND-ACT-001 OND-ACT-002",
+      "errors": {
+        "400": "INVALID_TRANSITION_OR_ETA",
+        "403": "FORBIDDEN",
+        "409": "VERSION_OR_TIME_CONFLICT"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G1",
+      "source_priority": "P0"
+    },
+    {
+      "id": "REQUEST-ETA",
+      "method": "PATCH",
+      "path": "/api/requests/{request_id}/eta",
+      "name": "ETA 갱신",
+      "actor": "지정온달 Bearer",
+      "request": {
+        "eta_at": "2026-12-19T09:50:00+09:00",
+        "expected_version": 1
+      },
+      "response": {
+        "request_id": "44444444-4444-4444-8444-444444444444",
+        "status": "moving",
+        "version": 2,
+        "ondal_id": "33333333-3333-4333-8333-333333333333",
+        "eta_at": "2026-12-19T09:50:00+09:00",
+        "times": {
+          "waiting": "2026-12-18T17:05:00+09:00",
+          "accepted": "2026-12-18T17:06:00+09:00",
+          "moving": "2026-12-19T09:40:00+09:00"
+        },
+        "timeout_warning": false,
+        "need_reselect": false,
+        "no_show_warning": false,
+        "cancel_reason": null
+      },
+      "params": "accepted/moving에서 미래 시각만 수정. 최초 ETA는 반드시 REQUEST-ADVANCE의 accepted에서 설정됨.",
+      "frontend": "api/requests.updateEta",
+      "features": "BE-ACT-003 OND-ACT-005",
+      "errors": {
+        "400": "VALIDATION_ERROR",
+        "401": "UNAUTHENTICATED",
+        "403": "FORBIDDEN",
+        "404": "NOT_FOUND",
+        "409": "STATE_CONFLICT"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G1",
+      "source_priority": "P0"
+    },
+    {
+      "id": "REQUEST-CHECKOUT",
+      "method": "PATCH",
+      "path": "/api/requests/{request_id}/checkout",
+      "name": "활동 완료",
+      "actor": "지정온달 Bearer",
+      "request": {
+        "condition": "normal",
+        "memo": "시연용 완료 메모",
+        "expected_version": 1
+      },
+      "response": {
+        "request": {
+          "id": "44444444-4444-4444-8444-444444444444",
+          "senior_id": "22222222-2222-4222-8222-222222222222",
+          "ondal_id": "33333333-3333-4333-8333-333333333333",
+          "requested_by": "elder",
+          "created_by_user_id": "11111111-1111-4111-8111-111111111111",
+          "category": "hospital",
+          "scheduled_at": "2026-12-19T10:00:00+09:00",
+          "duration_minutes": 60,
+          "meeting": {
+            "dong_code": "demo-haengun",
+            "address": "샘플동 시연길 1",
+            "lat": 37.4815,
+            "lng": 126.9565,
+            "coordinate_source": "demo",
+            "mode": "in_person"
+          },
+          "need_car": false,
+          "need_wheelchair": false,
+          "notes": "천천히 동행해 주세요.",
+          "extra_category": null,
+          "status": "done",
+          "version": 2,
+          "created_at": "2026-12-18T17:05:00+09:00",
+          "selected_at": "2026-12-18T17:05:10+09:00",
+          "eta_at": "2026-12-19T10:00:00+09:00",
+          "times": {
+            "waiting": "2026-12-18T17:05:00+09:00",
+            "accepted": "2026-12-18T17:06:00+09:00",
+            "moving": "2026-12-19T09:40:00+09:00",
+            "arrived": "2026-12-19T10:00:00+09:00",
+            "done": "2026-12-19T11:00:00+09:00"
+          },
+          "arrived_place": null,
+          "condition": "normal",
+          "memo": "시연용 완료 메모",
+          "cancel_reason": null,
+          "draft_id": "88888888-8888-4888-8888-888888888888",
+          "senior": {
+            "id": "22222222-2222-4222-8222-222222222222",
+            "user_id": "11111111-1111-4111-8111-111111111111",
+            "name": "샘플어르신01",
+            "birth_year": 1950,
+            "contact_phone": "01000000001",
+            "location": {
+              "dong_code": "demo-haengun",
+              "address": "샘플동 시연길 1",
+              "lat": 37.4815,
+              "lng": 126.9565,
+              "coordinate_source": "demo",
+              "mode": "in_person"
+            },
+            "disability": null,
+            "emergency_contact": null,
+            "signup_path": "direct",
+            "registered_center_id": null,
+            "join_helper_id": null,
+            "consented_at": "2026-12-18T17:00:00+09:00"
+          },
+          "ondal": null
+        },
+        "activity_minutes": 60
+      },
+      "params": "arrived만·condition필수,서버시각·help_count원자증가",
+      "frontend": "api/requests.completeRequest; RequestView.Finish",
+      "features": "BE-ACT-002 OND-ACT-003",
+      "errors": {
+        "400": "CONDITION_REQUIRED",
+        "403": "FORBIDDEN",
+        "409": "STATE_OR_VERSION_CONFLICT"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G1",
+      "source_priority": "P0"
+    },
+    {
+      "id": "REQUEST-NOSHOW",
+      "method": "POST",
+      "path": "/api/requests/{request_id}/no-show",
+      "name": "확인 노쇼 취소",
+      "actor": "요청관리권자",
+      "request": {
+        "confirm": true,
+        "expected_version": 1
+      },
+      "response": {
+        "request_id": "44444444-4444-4444-8444-444444444444",
+        "status": "canceled",
+        "version": 2,
+        "ondal_id": "33333333-3333-4333-8333-333333333333",
+        "eta_at": null,
+        "times": {
+          "waiting": "2026-12-18T17:05:00+09:00"
+        },
+        "timeout_warning": false,
+        "need_reselect": false,
+        "no_show_warning": false,
+        "cancel_reason": "no_show",
+        "can_create_new_request": true
+      },
+      "params": "수락 시 저장된 eta_at+30분, 미도착, accepted/moving, 신청권한·confirm=true 검증. 자동취소 없음.",
+      "frontend": "신규 noShowConfirm; ProgressView/CurrentRequest",
+      "features": "BE-ACT-004 ELD-STS-002",
+      "errors": {
+        "400": "CONFIRM_REQUIRED",
+        "403": "FORBIDDEN",
+        "409": "GRACE_NOT_ELAPSED_OR_STATE_CONFLICT"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G3",
+      "source_priority": "P0"
+    },
+    {
+      "id": "REQUEST-REVIEW",
+      "method": "POST",
+      "path": "/api/requests/{request_id}/reviews",
+      "name": "상호 평가·건너뛰기",
+      "actor": "참여어르신/참여온달 Bearer",
+      "request": {
+        "direction": "elder_to_ondal",
+        "stars": 5,
+        "skipped": false,
+        "tags": [
+          "kind"
+        ],
+        "never_again": false
+      },
+      "response": {
+        "review": {
+          "direction": "elder_to_ondal",
+          "stars": 5,
+          "skipped": false
+        },
+        "ondal_index": 82.0
+      },
+      "params": "done·방향별1회·never_again동일transaction;보호자대리평가금지; G3 초반에별점/건너뛰기와차단의최소저장연결,G4감사/집계마무리.",
+      "frontend": "api/requests.reviewRequest",
+      "features": "BE-RAT-001 ELD-RAT-001 OND-ACT-004",
+      "errors": {
+        "400": "VALIDATION_ERROR",
+        "401": "UNAUTHENTICATED",
+        "403": "FORBIDDEN",
+        "404": "NOT_FOUND",
+        "409": "STATE_CONFLICT"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G3",
+      "source_priority": "P0"
+    },
+    {
+      "id": "BLOCK-CREATE",
+      "method": "POST",
+      "path": "/api/blocks",
+      "name": "다시 만나지 않기",
+      "actor": "참여이력있는elder/ondal Bearer",
+      "request": {
+        "target_type": "ondal",
+        "target_id": "33333333-3333-4333-8333-333333333333"
+      },
+      "response": {
+        "id": "<block_uuid>",
+        "target_type": "ondal",
+        "target_id": "33333333-3333-4333-8333-333333333333"
+      },
+      "params": "완료참여관계검증·중복기존반환",
+      "frontend": "ReviewForm; api/requests.reviewRequest",
+      "features": "BE-BLK-001 COM-BLK-001",
+      "errors": {
+        "400": "VALIDATION_ERROR",
+        "401": "UNAUTHENTICATED",
+        "403": "FORBIDDEN",
+        "404": "NOT_FOUND",
+        "409": "STATE_CONFLICT"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G3",
+      "source_priority": "P0"
+    },
+    {
+      "id": "BLOCK-LIST",
+      "method": "GET",
+      "path": "/api/blocks",
+      "name": "내 차단 목록",
+      "actor": "Bearer",
+      "request": null,
+      "response": [
+        {
+          "id": "<block_uuid>",
+          "target_type": "ondal",
+          "target_id": "33333333-3333-4333-8333-333333333333",
+          "display_name": "샘플온달01"
+        }
+      ],
+      "params": "side/userId query신뢰금지",
+      "frontend": "api/people.listBlocked",
+      "features": "BE-BLK-002 COM-BLK-001",
+      "errors": {
+        "400": "VALIDATION_ERROR",
+        "401": "UNAUTHENTICATED",
+        "403": "FORBIDDEN",
+        "404": "NOT_FOUND",
+        "409": "STATE_CONFLICT"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G3",
+      "source_priority": "P0"
+    },
+    {
+      "id": "BLOCK-DELETE",
+      "method": "DELETE",
+      "path": "/api/blocks/{block_id}",
+      "name": "내 차단 해제",
+      "actor": "설정자 Bearer",
+      "request": null,
+      "response": {
+        "deleted": true
+      },
+      "params": "path block_id;상대가설정한차단은유지",
+      "frontend": "api/people.unblock",
+      "features": "BE-BLK-003 COM-BLK-001",
+      "errors": {
+        "400": "VALIDATION_ERROR",
+        "401": "UNAUTHENTICATED",
+        "403": "FORBIDDEN",
+        "404": "NOT_FOUND",
+        "409": "STATE_CONFLICT"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G3",
+      "source_priority": "P0"
+    },
+    {
+      "id": "VISIT-CREATE",
+      "method": "POST",
+      "path": "/api/visits",
+      "name": "공개 첫 방문 신청",
+      "actor": "공개",
+      "request": {
+        "applicant": {
+          "name": "샘플신청자",
+          "phone": "01000000901",
+          "relation": "이웃"
+        },
+        "senior": {
+          "name": "샘플어르신11",
+          "phone": "01000000911",
+          "location": {
+            "dong_code": "demo-haengun",
+            "address": "샘플동 시연길 1",
+            "lat": 37.4815,
+            "lng": 126.9565,
+            "coordinate_source": "demo",
+            "mode": "in_person"
+          }
+        },
+        "scheduled_at": "2026-12-19T10:00:00+09:00",
+        "duration_minutes": 60,
+        "extra_category": "device",
+        "notes": ""
+      },
+      "response": {
+        "request_id": "44444444-4444-4444-8444-444444444444",
+        "manage_url": "/visit/<manage_token>",
+        "manage_token": "<manage_token>",
+        "expires_at": "2026-12-25T17:00:00+09:00"
+      },
+      "params": "일정필수·개인정보수집고지확인checkbox추가; rate limit",
+      "frontend": "api/visit.applyVisit",
+      "features": "BE-VIS-001 SIGNUP-VISIT-001",
+      "errors": {
+        "400": "MISSING_FIELDS",
+        "409": "EXISTING_ACCOUNT_OR_DUPLICATE_VISIT",
+        "429": "RATE_LIMITED"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G2",
+      "source_priority": "P0"
+    },
+    {
+      "id": "VISIT-MANAGE",
+      "method": "GET",
+      "path": "/api/visits/{manage_token}",
+      "name": "신청 관리",
+      "actor": "관리토큰 URL",
+      "request": null,
+      "response": {
+        "request": {
+          "id": "44444444-4444-4444-8444-444444444444",
+          "senior_id": "22222222-2222-4222-8222-222222222222",
+          "ondal_id": null,
+          "requested_by": "elder",
+          "created_by_user_id": "11111111-1111-4111-8111-111111111111",
+          "category": "hospital",
+          "scheduled_at": "2026-12-19T10:00:00+09:00",
+          "duration_minutes": 60,
+          "meeting": {
+            "dong_code": "demo-haengun",
+            "address": "샘플동 시연길 1",
+            "lat": 37.4815,
+            "lng": 126.9565,
+            "coordinate_source": "demo",
+            "mode": "in_person"
+          },
+          "need_car": false,
+          "need_wheelchair": false,
+          "notes": "천천히 동행해 주세요.",
+          "extra_category": null,
+          "status": "waiting",
+          "version": 1,
+          "created_at": "2026-12-18T17:05:00+09:00",
+          "selected_at": null,
+          "eta_at": null,
+          "times": {
+            "waiting": "2026-12-18T17:05:00+09:00"
+          },
+          "arrived_place": null,
+          "condition": null,
+          "memo": "",
+          "cancel_reason": null,
+          "draft_id": "88888888-8888-4888-8888-888888888888",
+          "senior": {
+            "id": "22222222-2222-4222-8222-222222222222",
+            "user_id": "11111111-1111-4111-8111-111111111111",
+            "name": "샘플어르신01",
+            "birth_year": 1950,
+            "contact_phone": "01000000001",
+            "location": {
+              "dong_code": "demo-haengun",
+              "address": "샘플동 시연길 1",
+              "lat": 37.4815,
+              "lng": 126.9565,
+              "coordinate_source": "demo",
+              "mode": "in_person"
+            },
+            "disability": null,
+            "emergency_contact": null,
+            "signup_path": "direct",
+            "registered_center_id": null,
+            "join_helper_id": null,
+            "consented_at": "2026-12-18T17:00:00+09:00"
+          },
+          "ondal": null
+        },
+        "joined": false
+      },
+      "params": "token만료/폐기404;join_token미포함",
+      "frontend": "api/visit.getVisit",
+      "features": "BE-VIS-002 SIGNUP-VISIT-001",
+      "errors": {
+        "400": "VALIDATION_ERROR",
+        "401": "UNAUTHENTICATED",
+        "403": "FORBIDDEN",
+        "404": "NOT_FOUND",
+        "409": "STATE_CONFLICT"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G2",
+      "source_priority": "P0"
+    },
+    {
+      "id": "JOIN-TOKEN",
+      "method": "POST",
+      "path": "/api/visits/{request_id}/join-token",
+      "name": "현장 가입 링크 발급",
+      "actor": "지정온달 Bearer",
+      "request": {},
+      "response": {
+        "join_url": "/join/<join_token>",
+        "expires_in": 1800
+      },
+      "params": "arrived만·이전미사용토큰폐기",
+      "frontend": "JoinHelp 신규 발급호출",
+      "features": "BE-VIS-003 SIGNUP-VISIT-002",
+      "errors": {
+        "400": "VALIDATION_ERROR",
+        "401": "UNAUTHENTICATED",
+        "403": "FORBIDDEN",
+        "404": "NOT_FOUND",
+        "409": "STATE_CONFLICT"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G2",
+      "source_priority": "P0"
+    },
+    {
+      "id": "JOIN-INFO",
+      "method": "GET",
+      "path": "/api/join/{join_token}",
+      "name": "현장 가입 상태",
+      "actor": "가입토큰 URL",
+      "request": null,
+      "response": {
+        "senior_display_name": "샘플어르신11",
+        "phone_hint": "010-****-0911",
+        "state": "ready"
+      },
+      "params": "early/ready/joined/closed;만료404;전화전체/관리토큰금지",
+      "frontend": "api/visit.getJoinInfo",
+      "features": "SIGNUP-VISIT-002",
+      "errors": {
+        "400": "VALIDATION_ERROR",
+        "401": "UNAUTHENTICATED",
+        "403": "FORBIDDEN",
+        "404": "NOT_FOUND",
+        "409": "STATE_CONFLICT"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G2",
+      "source_priority": "P0"
+    },
+    {
+      "id": "JOIN-SUBMIT",
+      "method": "POST",
+      "path": "/api/join/{join_token}",
+      "name": "현장 본인 가입 완료",
+      "actor": "가입토큰+challenge",
+      "request": {
+        "challenge_id": "<challenge_uuid>",
+        "phone": "01000000911",
+        "code": "0000",
+        "name": "샘플어르신11",
+        "birth_year": 1950,
+        "location": {
+          "dong_code": "demo-haengun",
+          "address": "샘플동 시연길 1",
+          "lat": 37.4815,
+          "lng": 126.9565,
+          "coordinate_source": "demo",
+          "mode": "in_person"
+        },
+        "consent": {
+          "privacy": true,
+          "matching_share": true,
+          "location_activity": false,
+          "notify": false,
+          "version": "demo-v1"
+        }
+      },
+      "response": {
+        "result": "authenticated",
+        "access_token": "<session_token>",
+        "token_type": "bearer",
+        "expires_at": "2026-12-19T05:00:00+09:00",
+        "user": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "role": "elder",
+          "profile_id": "22222222-2222-4222-8222-222222222222",
+          "name": "샘플어르신01",
+          "phone": "01000000001",
+          "consent_required": false
+        }
+      },
+      "params": "arrived+미사용·본인번호확인·동의성공시원자소진;done으로바꾸지않음",
+      "frontend": "api/visit.joinByVisit; SessionProvider.joinByVisit",
+      "features": "BE-VIS-004 SIGNUP-VISIT-002",
+      "errors": {
+        "400": "CONSENT_REQUIRED",
+        "401": "INVALID_CODE",
+        "404": "JOIN_TOKEN_INVALID",
+        "409": "PHONE_OR_STATE_CONFLICT"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G2",
+      "source_priority": "P0"
+    },
+    {
+      "id": "SHARE",
+      "method": "GET",
+      "path": "/api/share/{share_token}",
+      "name": "공개 안심 타임라인",
+      "actor": "공유토큰 URL",
+      "request": null,
+      "response": {
+        "category": "hospital",
+        "scheduled_at": "2026-12-19T10:00:00+09:00",
+        "status": "waiting",
+        "eta_at": null,
+        "times": {
+          "waiting": "2026-12-18T17:05:00+09:00"
+        },
+        "ondal_display_name": null,
+        "badges": [],
+        "condition": null
+      },
+      "params": "7일만료·상세주소/전화/memo/토큰목록금지",
+      "frontend": "api/requests.getSharedRequest",
+      "features": "BE-FAM-001 FAM-SHR-001",
+      "errors": {
+        "400": "VALIDATION_ERROR",
+        "401": "UNAUTHENTICATED",
+        "403": "FORBIDDEN",
+        "404": "NOT_FOUND",
+        "409": "STATE_CONFLICT"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G1",
+      "source_priority": "P0"
+    },
+    {
+      "id": "RECRUIT-CREATE",
+      "method": "POST",
+      "path": "/api/requests/{request_id}/recruitment",
+      "name": "역공고 생성",
+      "actor": "요청관리권자",
+      "request": {
+        "expected_version": 1
+      },
+      "response": {
+        "id": "77777777-7777-4777-8777-777777777777",
+        "request_id": "44444444-4444-4444-8444-444444444444",
+        "status": "open",
+        "category": "hospital",
+        "scheduled_at": "2026-12-19T10:00:00+09:00",
+        "duration_minutes": 60,
+        "dong_code": "demo-haengun",
+        "distance_km": 0.5,
+        "need_car": false,
+        "need_wheelchair": false,
+        "application_count": 0
+      },
+      "params": "waiting·미지정·1open/request·24h또는일정중빠른만료",
+      "frontend": "신규 recruitment API; ChooseOndal",
+      "features": "BE-REC-001 ELD-MAT-003",
+      "errors": {
+        "400": "VALIDATION_ERROR",
+        "401": "UNAUTHENTICATED",
+        "403": "FORBIDDEN",
+        "404": "NOT_FOUND",
+        "409": "STATE_CONFLICT"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G3",
+      "source_priority": "P0"
+    },
+    {
+      "id": "RECRUIT-LIST",
+      "method": "GET",
+      "path": "/api/ondals/{ondal_id}/recruitments",
+      "name": "조건 충족 주변 공고",
+      "actor": "본인 ondal Bearer",
+      "request": null,
+      "response": [
+        {
+          "id": "77777777-7777-4777-8777-777777777777",
+          "request_id": "44444444-4444-4444-8444-444444444444",
+          "status": "open",
+          "category": "hospital",
+          "scheduled_at": "2026-12-19T10:00:00+09:00",
+          "duration_minutes": 60,
+          "dong_code": "demo-haengun",
+          "distance_km": 0.5,
+          "need_car": false,
+          "need_wheelchair": false,
+          "application_count": 0
+        }
+      ],
+      "params": "조건필터·민감필드금지·2초poll",
+      "frontend": "신규 OndalPage 공고탭",
+      "features": "BE-REC-002 OND-REC-001",
+      "errors": {
+        "400": "VALIDATION_ERROR",
+        "401": "UNAUTHENTICATED",
+        "403": "FORBIDDEN",
+        "404": "NOT_FOUND",
+        "409": "STATE_CONFLICT"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G3",
+      "source_priority": "P0"
+    },
+    {
+      "id": "RECRUIT-APPLY",
+      "method": "POST",
+      "path": "/api/recruitments/{recruitment_id}/applications",
+      "name": "공고 지원·철회",
+      "actor": "본인 ondal Bearer",
+      "request": {
+        "action": "apply"
+      },
+      "response": {
+        "recruitment_id": "77777777-7777-4777-8777-777777777777",
+        "ondal_id": "33333333-3333-4333-8333-333333333333",
+        "status": "applied"
+      },
+      "params": "action apply/withdraw;같은행upsert·재지원허용·수락아님",
+      "frontend": "신규 recruitment API",
+      "features": "BE-REC-003 OND-REC-001",
+      "errors": {
+        "400": "VALIDATION_ERROR",
+        "401": "UNAUTHENTICATED",
+        "403": "FORBIDDEN",
+        "404": "NOT_FOUND",
+        "409": "STATE_CONFLICT"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G3",
+      "source_priority": "P0"
+    },
+    {
+      "id": "RECRUIT-APPLICANTS",
+      "method": "GET",
+      "path": "/api/recruitments/{recruitment_id}/applications",
+      "name": "지원자 재검증 추천",
+      "actor": "요청관리권자",
+      "request": null,
+      "response": [
+        {
+          "ondal": {
+            "id": "33333333-3333-4333-8333-333333333333",
+            "name": "샘플온달01",
+            "ondal_type": "adult",
+            "skills": [
+              "hospital",
+              "companion"
+            ],
+            "has_car": false,
+            "wheelchair_capable": false,
+            "approval_status": "approved",
+            "verification_level": "demo_verified",
+            "photo_url": null,
+            "intro": "시연용 소개",
+            "ondal_index": 80.0,
+            "help_count": 10,
+            "rating_avg": 4.5,
+            "rating_count": 10,
+            "category_experience": {
+              "hospital": 8,
+              "companion": 2
+            }
+          },
+          "distance_km": 0.5,
+          "score": 75.67,
+          "reasons": [
+            "500m 거리",
+            "동일 도움 경험 8회"
+          ],
+          "badges": [
+            "시연 검증"
+          ],
+          "recommended_at": "2026-12-18T17:05:01+09:00",
+          "application_status": "applied"
+        }
+      ],
+      "params": "유효지원만·필수조건재검증·정렬식동일·최종선택기존select사용",
+      "frontend": "신규 ChooseOndal 지원자모드",
+      "features": "BE-REC-004 ELD-MAT-003",
+      "errors": {
+        "400": "VALIDATION_ERROR",
+        "401": "UNAUTHENTICATED",
+        "403": "FORBIDDEN",
+        "404": "NOT_FOUND",
+        "409": "STATE_CONFLICT"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G3",
+      "source_priority": "P0"
+    },
+    {
+      "id": "DASHBOARD",
+      "method": "GET",
+      "path": "/api/dashboard/overview",
+      "name": "동별 지도·시설·통계",
+      "actor": "center Bearer",
+      "request": null,
+      "response": {
+        "year": "2025",
+        "data_source": "demo",
+        "dataset_version": "demo-v1",
+        "stats": [
+          {
+            "dong_code": "demo-haengun",
+            "name": "샘플동",
+            "households": 1000,
+            "requests": 10,
+            "households_per_request": 100.0,
+            "underserved": false,
+            "categories": [
+              {
+                "category": "hospital",
+                "count": 10
+              }
+            ]
+          }
+        ],
+        "facilities": [
+          {
+            "id": "<facility_uuid>",
+            "name": "시연복지관",
+            "dong_code": "demo-haengun",
+            "lat": 37.4815,
+            "lng": 126.9565
+          }
+        ]
+      },
+      "params": "query dong_code optional;center관할·집계만;CSV→내장샘플 fallback출처표시",
+      "frontend": "api/center.listDongStats; DongStats",
+      "features": "BE-DAT-001 ADM-MAP-001",
+      "errors": {
+        "400": "VALIDATION_ERROR",
+        "401": "UNAUTHENTICATED",
+        "403": "FORBIDDEN",
+        "404": "NOT_FOUND",
+        "409": "STATE_CONFLICT"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G4",
+      "source_priority": "P0"
+    },
+    {
+      "id": "DASHBOARD-KPI",
+      "method": "GET",
+      "path": "/api/dashboard/kpi",
+      "name": "실측 KPI",
+      "actor": "center Bearer",
+      "request": null,
+      "response": {
+        "draft": {
+          "average_ms": null,
+          "count": 0
+        },
+        "accept": {
+          "average_ms": null,
+          "count": 0
+        },
+        "recommend": {
+          "average_ms": null,
+          "count": 0
+        },
+        "done": 0,
+        "canceled": 0,
+        "ongoing": 0,
+        "completion_rate": null,
+        "data_source": "measured"
+      },
+      "params": "query from/to optional ISO;center관할·기본세션전체실측",
+      "frontend": "api/center.getMetrics",
+      "features": "BE-DAT-003 ADM-KPI-001",
+      "errors": {
+        "400": "VALIDATION_ERROR",
+        "401": "UNAUTHENTICATED",
+        "403": "FORBIDDEN",
+        "404": "NOT_FOUND",
+        "409": "STATE_CONFLICT"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G4",
+      "source_priority": "P0"
+    },
+    {
+      "id": "EVENT",
+      "method": "POST",
+      "path": "/api/events",
+      "name": "성과 측정 클라이언트 이벤트",
+      "actor": "Bearer",
+      "request": {
+        "event_type": "recording_started",
+        "client_event_id": "<event_uuid>",
+        "draft_id": "88888888-8888-4888-8888-888888888888",
+        "observed_at": "2026-12-18T17:00:00+09:00"
+      },
+      "response": {
+        "event_id": "<event_uuid>",
+        "accepted_for_metrics": true
+      },
+      "params": "클라이언트 recording_started만 수신. event_logs는 상태 타임라인·KPI의 공통 원장. ai_draft 예약과 녹음시작 저장은 같은 transaction. 요청 전 이벤트 실패는 핵심 요청을 막지 않고 측정만 미측정 처리.;G1녹음이벤트수신뼈대,G4KPI집계.",
+      "frontend": "NewRequest/useSpeechRecognition 이벤트어댑터",
+      "features": "BE-SYS-004 ADM-KPI-001",
+      "errors": {
+        "400": "VALIDATION_ERROR",
+        "401": "UNAUTHENTICATED",
+        "403": "FORBIDDEN",
+        "404": "NOT_FOUND",
+        "409": "STATE_CONFLICT"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G1",
+      "source_priority": "P0"
+    },
+    {
+      "id": "REQUEST-SHARE-TOKEN",
+      "method": "POST",
+      "path": "/api/requests/{request_id}/share-token",
+      "name": "공유 링크 발급",
+      "actor": "요청관리권자",
+      "request": {},
+      "response": {
+        "share_url": "/share/<share_token>",
+        "expires_in": 604800
+      },
+      "params": "해시저장으로원문복원불가하므로CopyLink클릭때발급;기존공유링크는TTL까지유지",
+      "frontend": "CurrentRequest/CopyLink 신규 발급호출",
+      "features": "BE-FAM-001 FAM-SHR-001",
+      "errors": {
+        "400": "VALIDATION_ERROR",
+        "401": "UNAUTHENTICATED",
+        "403": "FORBIDDEN",
+        "404": "NOT_FOUND",
+        "409": "STATE_CONFLICT"
+      },
+      "priority": "실행 순서는 delivery_stage",
+      "delivery_stage": "G1",
+      "source_priority": "P0"
+    }
+  ],
+  "retired_endpoint_mappings": [
+    {
+      "id": "DONGS",
+      "method": "GET",
+      "path": "/api/dongs",
+      "replaced_by": "META-DEMO.data.dongs",
+      "feature_removed": false
+    },
+    {
+      "id": "ADDRESS-RESOLVE",
+      "method": "POST",
+      "path": "/api/addresses/resolve",
+      "replaced_by": "프론트 순수 주소 포맷터 + 서버 재검증",
+      "feature_removed": false
+    },
+    {
+      "id": "AI-STT-ALT",
+      "method": "POST",
+      "path": "/api/ai/transcribe",
+      "replaced_by": "브라우저 SpeechRecognition",
+      "feature_removed": false
+    },
+    {
+      "id": "AI-TTS-ALT",
+      "method": "POST",
+      "path": "/api/ai/speak",
+      "replaced_by": "브라우저 speechSynthesis",
+      "feature_removed": false
+    },
+    {
+      "id": "AI-AUDIO-ALT",
+      "method": "GET",
+      "path": "/api/ai/audio/{audio_token}",
+      "replaced_by": "브라우저 speechSynthesis",
+      "feature_removed": false
+    }
+  ],
+  "delivery_stages": [
+    {
+      "id": "G0",
+      "hours": "0–1",
+      "goal": "한 브라우저에서 실제 API·DB 연결",
+      "gate": "health/meta/login/me를 실제 HTTP로 확인"
+    },
+    {
+      "id": "G1",
+      "hours": "1–5",
+      "goal": "핵심 서비스 한 번 완주",
+      "gate": "로그인→브라우저음성/버튼→LLM→추천·지정→수락+ETA→출발→도착→완료"
+    },
+    {
+      "id": "G2",
+      "hours": "5–8",
+      "goal": "가입 3경로·가족 승인·대리 신청",
+      "gate": "직접가입/센터등록/현장가입+승인 전 차단/승인 후 신청"
+    },
+    {
+      "id": "G3",
+      "hours": "8–10",
+      "goal": "매칭 실패·신뢰·일정 대응",
+      "gate": "역공고 지원·직접 지정/노쇼 확인/차단/가능시간"
+    },
+    {
+      "id": "G4",
+      "hours": "10–11.5",
+      "goal": "공공데이터·KPI·평가 마무리",
+      "gate": "지도/시설/출처·측정표본·상호평가·접근성 회귀"
+    },
+    {
+      "id": "R",
+      "hours": "11.5–16",
+      "goal": "기능 동결·통합 수정·발표",
+      "gate": "핵심 3회 연속+예외 회귀+기기/네트워크·발표"
+    }
+  ],
+  "confirmed_architecture": {
+    "frontend": "React + Vite + TypeScript",
+    "backend": "FastAPI",
+    "database": "SQLite",
+    "repository": "existing_monorepo",
+    "poll_ms": 2000,
+    "stt": "browser SpeechRecognition/webkitSpeechRecognition",
+    "tts": "browser speechSynthesis",
+    "llm": "backend/ai external API; provider undecided"
+  },
+  "eta_policy": {
+    "initial_stage": "accept",
+    "required_on_accept": true,
+    "edit_allowed_statuses": [
+      "accepted",
+      "moving"
+    ],
+    "depart_uses_stored_eta": true,
+    "no_show_grace_minutes": 30
+  },
+  "table_names": [
+    "users",
+    "centers",
+    "seniors",
+    "ondals",
+    "auth_challenges",
+    "sessions",
+    "family_connections",
+    "ai_drafts",
+    "help_requests",
+    "reviews",
+    "blocks",
+    "visit_tokens",
+    "recruitment_posts",
+    "recruitment_applications",
+    "event_logs",
+    "public_dong_stats"
+  ],
+  "table_consolidations": {
+    "schema_meta": "PRAGMA user_version",
+    "availability_slots": "ondals.availability_json",
+    "request_events": "event_logs",
+    "request_exclusions": "help_requests.exclusions_json",
+    "public_facilities": "public_dong_stats.facilities_json"
+  },
+  "independent_backend_source": {
+    "title": "[온·달] C 파트 (백엔드 + AI) 기능명세서 (최종 수정본)",
+    "source_message_id": "3038d119-5399-4021-8ce3-c27f977bddb2",
+    "row_count": 25,
+    "priority_counts": {
+      "P0": 14,
+      "P1": 7,
+      "P2": 4
+    },
+    "original_tables": [
+      "seniors",
+      "ondals",
+      "requests",
+      "activity_logs",
+      "reviews",
+      "district_stats"
+    ],
+    "rows": [
+      {
+        "id": "BE-SYS-001",
+        "name": "초기 모의 데이터 적재",
+        "api": "서버 최초 구동 또는 시드 스크립트 실행",
+        "input": "어르신 10명·온달 20명·과거 요청 200건·행정동 통계 JSON/CSV",
+        "logic": "SQLite 6개 테이블(seniors, ondals, requests, activity_logs, reviews, district_stats) 생성 → backend/data/ 외부 파일 우선 적재(중복 방지)",
+        "output": "적재 완료 로그 및 테이블별 건수",
+        "exceptions": "파일 누락·형식 오류 시 내장 샘플 데이터로 자동 폴백",
+        "priority": "P0"
+      },
+      {
+        "id": "BE-SYS-002",
+        "name": "시연용 모의 계정·카테고리 조회",
+        "api": "GET /api/meta/demo",
+        "input": "없음",
+        "logic": "로그인 없는 시연 전환용 어르신·온달 모의 계정 목록과 8종 카테고리 메타데이터 조회",
+        "output": "모의 계정 목록 JSON, 8종 카테고리 정보",
+        "exceptions": "DB 미적재 시 BE-SYS-001 자동 실행 후 반환",
+        "priority": "P0"
+      },
+      {
+        "id": "BE-SYS-003",
+        "name": "시연 초기화 (신규 추가)",
+        "api": "POST /api/meta/reset-demo",
+        "input": "없음",
+        "logic": "시연 리허설·발표 중 데이터 초기화 요청 시 기존 DB 테이블 비우고 초기 시드 데이터 재적재",
+        "output": "초기화 완료 메시지 및 재적재 건수",
+        "exceptions": "DB 잠금 등 초기화 실패 시 500 반환",
+        "priority": "P0"
+      },
+      {
+        "id": "BE-USR-002",
+        "name": "어르신 진행 중 요청 조회",
+        "api": "GET /api/seniors/{senior_id}/active-request",
+        "input": "어르신 ID",
+        "logic": "status가 done·canceled가 아닌 최신 요청 1건 조회 → 매칭된 온달 정보·연락처 조인 (어르신·보호자 홈 공용)",
+        "output": "진행 중 요청 JSON (없으면 null)",
+        "exceptions": "미존재 어르신 ID → 404",
+        "priority": "P0"
+      },
+      {
+        "id": "BE-AI-001",
+        "name": "AI 음성 요청서 생성 (1차)",
+        "api": "POST /api/ai/parse-request",
+        "input": "받아쓴 텍스트(raw_text), 어르신 ID",
+        "logic": "ai_service.py의 parse_request() 호출 → 8종 카테고리·일시·장소·차량/휠체어·특이사항 추출, 금지/유의사항 감지 및 TTS 확인 문구 생성",
+        "output": "고정 요청서 JSON (12개 필드)",
+        "exceptions": "LLM 지연/오류 시 규칙 기반 모의(Mock) 폴백 또는 503 / 누락 항목 시 missing_fields + followup_question 반환",
+        "priority": "P0"
+      },
+      {
+        "id": "BE-AI-002",
+        "name": "AI 되묻기 2차 답변 반영 (신규 추가)",
+        "api": "POST /api/ai/clarify-request",
+        "input": "기존 요청서 JSON(prev_request), 2차 답변 텍스트(reply_text)",
+        "logic": "ai_service.py의 clarify_request() 호출 → 누락된 항목(일시·장소 등)을 보완하여 요청서 JSON 및 확인 문구 갱신",
+        "output": "갱신된 고정 요청서 JSON",
+        "exceptions": "여전히 필수 항목 누락 시 missing_fields 유지 및 재질문 반환",
+        "priority": "P0"
+      },
+      {
+        "id": "BE-REQ-001",
+        "name": "도움 요청 저장 (본인·대리)",
+        "api": "POST /api/requests",
+        "input": "어르신 ID, 신청자 유형(elder/guardian/admin), 요청서 JSON",
+        "logic": "requests 테이블 저장(status='waiting') → 비로그인 자녀 공유용 고유 토큰(share_token) 발급",
+        "output": "요청 ID, 상태(waiting), share_token 및 공유 URL",
+        "exceptions": "필수 항목 누락 → 400 / 미존재 어르신 → 404",
+        "priority": "P0"
+      },
+      {
+        "id": "BE-MAT-001",
+        "name": "온달 매칭 점수 계산·추천(XAI)",
+        "api": "GET /api/requests/{request_id}/recommendations",
+        "input": "요청 ID",
+        "logic": "1단계 필수 필터(활성·제외목록·반경 3.0km·가능시간·차량·휠체어·청소년 3종 제한) → 2단계 가중치 점수(거리 35%·평점 25%·카테고리 경험 20%·온달 지수 20%) → 상위 최대 3명 및 규칙 기반 XAI 문구 생성, recommended_at 기록",
+        "output": "추천 온달 리스트(최대 3명: 정보·거리·점수·배지·추천 이유)",
+        "exceptions": "조건 충족 0명 → 빈 배열 [] / 1\\~2명 → 있는 만큼 반환 (LLM 미사용, 토큰 0원)",
+        "priority": "P0"
+      },
+      {
+        "id": "BE-MAT-002",
+        "name": "온달 지정 (지정 매칭)",
+        "api": "POST /api/requests/{request_id}/select",
+        "input": "요청 ID, 온달 ID",
+        "logic": "어르신이 선택한 온달 1명을 요청에 지정(ondal_id 저장, status='waiting' 유지) → 해당 온달 목록에만 노출",
+        "output": "지정 완료 응답, 현재 상태(waiting)",
+        "exceptions": "이미 accepted/canceled 상태 → 409 / 비활성·미존재 온달 → 400",
+        "priority": "P0"
+      },
+      {
+        "id": "BE-OND-001",
+        "name": "온달용 지정 요청 목록 조회",
+        "api": "GET /api/ondals/{ondal_id}/requests",
+        "input": "온달 ID, 상태 필터(선택)",
+        "logic": "지정 매칭 원칙에 따라 본인에게 지정된(ondal_id 일치) 요청 카드 목록만 최신순 조회",
+        "output": "요청 카드 리스트(카테고리·일시·장소·어르신 요약·유의사항)",
+        "exceptions": "지정된 요청 없음 → 빈 배열 [] 반환",
+        "priority": "P0"
+      },
+      {
+        "id": "BE-STS-001",
+        "name": "진행 상태 조회 (2초 폴링)",
+        "api": "GET /api/requests/{request_id}/status",
+        "input": "요청 ID",
+        "logic": "최신 상태 및 단계별 타임라인 조회 → 수락 이후 온달 정보·연락처·TTS 문구 조립, 10분 이상 미수락 시 timeout_warning=true 및 재선택 여부(need_reselect) 반환",
+        "output": "상태 코드, 타임라인, 온달 정보, TTS 문구, timeout_warning, need_reselect",
+        "exceptions": "미존재 요청 → 404",
+        "priority": "P0"
+      },
+      {
+        "id": "BE-ACT-001",
+        "name": "온달 수락·출발·도착 체크인",
+        "api": "PATCH /api/requests/{request_id}/status",
+        "input": "요청 ID, 온달 ID, 변경 상태(accepted/moving/arrived), 현재 위치(lat, lng, 도착 시)",
+        "logic": "상태 순서 검증(waiting→accepted→moving→arrived) → 상태 및 시각 갱신 → 도착 체크인 시 어르신 좌표와 500m 초과하면 distance_warning=true 반환",
+        "output": "갱신된 상태, 타임스탬프, distance_warning 여부",
+        "exceptions": "타인 요청 변경 시도 → 403 / 역행·건너뛰기 상태 전환 → 400",
+        "priority": "P0"
+      },
+      {
+        "id": "BE-ACT-002",
+        "name": "활동 완료 체크아웃",
+        "api": "PATCH /api/requests/{request_id}/checkout",
+        "input": "요청 ID, 온달 ID, 어르신 상태(normal/caution/danger, 선택), 활동 메모(선택)",
+        "logic": "상태 done 전환 및 done_at 기록 → activity_logs 저장 → 활동 소요 시간 요약 및 보호자 완료 리포트 생성",
+        "output": "완료 상태(done), 활동 시간 요약, 보호자 리포트 요약",
+        "exceptions": "arrived 이전 단계에서 완료 시도 → 400 / 타인 요청 → 403",
+        "priority": "P0"
+      },
+      {
+        "id": "BE-FAM-001",
+        "name": "자녀용 실시간 공유 링크 조회",
+        "api": "GET /api/share/{share_token}",
+        "input": "공유 토큰(share_token)",
+        "logic": "비로그인 토큰 검증 → 진행 단계, 타임라인, 담당 온달 정보·배지, 체크인·아웃 시각, 완료 메모 반환",
+        "output": "자녀용 안심 타임라인 JSON",
+        "exceptions": "유효하지 않은 토큰 → 404",
+        "priority": "P0"
+      },
+      {
+        "id": "BE-MAT-003",
+        "name": "온달 거절·재매칭 처리",
+        "api": "POST /api/requests/{request_id}/reject",
+        "input": "요청 ID, 온달 ID, 사유(선택)",
+        "logic": "지정 온달 해제(ondal_id=null, status='waiting' 유지) → excluded_ondal_ids에 추가 → need_reselect=true 설정",
+        "output": "재매칭 필요 상태, 제외된 온달 ID 목록",
+        "exceptions": "이미 accepted 이상 진행됨 → 409 / 타인 요청 거절 → 403",
+        "priority": "P1"
+      },
+      {
+        "id": "BE-STS-002",
+        "name": "요청 취소",
+        "api": "PATCH /api/requests/{request_id}/cancel",
+        "input": "요청 ID",
+        "logic": "현재 상태가 waiting인지 검증 → status='canceled', cancel_reason='user_cancel', canceled_at 기록",
+        "output": "취소 완료 응답",
+        "exceptions": "이미 accepted 이상 진행됨 → 409 + 담당 온달 전화번호 반환",
+        "priority": "P1"
+      },
+      {
+        "id": "BE-RAT-001",
+        "name": "별점 평가·온달 지수 반영",
+        "api": "POST /api/requests/{request_id}/reviews",
+        "input": "요청 ID, 평가 방향(elder_to_ondal/ondal_to_elder), 별점(1\\~5), 태그(선택)",
+        "logic": "status='done' 검증 → reviews 저장 → elder_to_ondal일 때만 온달 평균 평점 및 ondal_score 재계산",
+        "output": "저장된 평가, 갱신된 평점·온달 지수",
+        "exceptions": "미완료·중복 평가 → 409 / 별점 1\\~5 이탈 → 400",
+        "priority": "P1"
+      },
+      {
+        "id": "BE-OND-002",
+        "name": "온달 프로필·활동 이력 조회",
+        "api": "GET /api/ondals/{ondal_id}/profile",
+        "input": "온달 ID",
+        "logic": "온달 기본 정보, 배지, 누적 활동 횟수, 평점, 카테고리별 경험 횟수, 온달 지수 조회",
+        "output": "온달 프로필 및 최근 활동 이력 JSON",
+        "exceptions": "미존재 온달 ID → 404",
+        "priority": "P1"
+      },
+      {
+        "id": "BE-OND-003",
+        "name": "온달 가능 시간·조건 수정 (신규 추가)",
+        "api": "PATCH /api/ondals/{ondal_id}/availability",
+        "input": "온달 ID, 가능 시간, 활동 지역(dong), 차량·휠체어 여부, 활성 상태",
+        "logic": "ondals 테이블의 활동 가능 조건 및 is_active 갱신",
+        "output": "수정된 온달 조건 JSON",
+        "exceptions": "미존재 온달 ID → 404 / 잘못된 시간 형식 → 400",
+        "priority": "P1"
+      },
+      {
+        "id": "BE-USR-001",
+        "name": "주민센터 어르신 대리 등록",
+        "api": "POST /api/seniors",
+        "input": "이름, 출생연도, 행정동·주소·좌표, 보호자 연락처, 건강 특이사항",
+        "logic": "seniors 테이블에 signup_type='proxy'로 저장 (어르신 대리 등록 흐름 지원)",
+        "output": "등록된 어르신 ID 및 정보",
+        "exceptions": "필수 항목 누락 → 400",
+        "priority": "P1"
+      },
+      {
+        "id": "BE-DAT-001",
+        "name": "행정동 사각지대 대시보드 집계",
+        "api": "GET /api/dashboard/overview",
+        "input": "행정동 필터(선택)",
+        "logic": "district_stats 및 requests 테이블 집계 → 행정동별 고령 1인가구 수, 복지시설 수, 요청 수, 카테고리별 비율 산출",
+        "output": "행정동별 집계 지표 및 카테고리 비율 JSON",
+        "exceptions": "데이터 미적재 시 시드 자동 적재 후 반환",
+        "priority": "P1"
+      },
+      {
+        "id": "BE-EXT-001",
+        "name": "노쇼·접선 지연 자동 취소",
+        "api": "GET /status 자동 체크 + POST /simulate-noshow",
+        "input": "요청 ID",
+        "logic": "accepted/moving 상태에서 [예상 도착 시간(estimated_arrival_min) + 유예 30분] 초과 시 자동 canceled(no_show_timeout) + need_reselect=true 처리 (DB 컬럼 사전 확보)",
+        "output": "자동 취소 상태, cancel_reason, 재매칭 안내",
+        "exceptions": "내일 백엔드 개발 후 팀과 구현 여부 최종 결정",
+        "priority": "P2"
+      },
+      {
+        "id": "BE-EXT-002",
+        "name": "실비·교통비 정산 및 봉사시간",
+        "api": "BE-ACT-002 확장",
+        "input": "활동 완료 요청 정보",
+        "logic": "유형·차량별 모의 지역화폐 실비·교통비 및 청소년 비금전 봉사시간 계산·누적 집계",
+        "output": "예상 정산액 및 누적 봉사시간",
+        "exceptions": "자가용 유상운송 심사 이슈 검토 후 시연 포함 여부 결정",
+        "priority": "P2"
+      },
+      {
+        "id": "BE-EXT-003",
+        "name": "기상 수요 예측·고위험군 연계",
+        "api": "GET /dashboard/overview, GET /api/admin/high-risk",
+        "input": "기상 조건, 관리자 역할",
+        "logic": "기상청 API 연동 수요 예측·선제 모집 경보 및 '위험' 체크 건 기관 연계·접근 로그 관리",
+        "output": "기상별 예측 수요, 가명 고위험군 목록·접근 로그",
+        "exceptions": "외부 API 실패 시 DB 모의 데이터 자동 폴백",
+        "priority": "P2"
+      },
+      {
+        "id": "BE-EXT-004",
+        "name": "온달 가입·PASS·안심번호·등급",
+        "api": "POST /api/ondals 등 확장",
+        "input": "온달 가입 정보",
+        "logic": "PASS 본인인증 모의 처리, 안심번호 마스킹, 온달 등급·활동 증명 요약 기능 추가",
+        "output": "인증 배지, 온달 등급, 안심번호",
+        "exceptions": "MVP는 모의 계정 전환 및 일반 연락처로 우선 시연",
+        "priority": "P2"
+      }
+    ]
+  }
+}

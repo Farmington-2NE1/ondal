@@ -1,0 +1,319 @@
+{
+  "checks": [
+    {
+      "name": "103개 고유 요구사항 보존",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "43개 BE 요구사항 API 추적",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "중복 API Method/Path 없음",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "API 계약별 필수 메타/예제 존재",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "12개 AI 키·additionalProperties=false",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "AI schema category enum 동일",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "REST poll 2000ms",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "TS Role enum 일치",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "TS Category enum 일치",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "TS Status enum 일치",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "TS AIResult 12개 필드 일치",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "AI 정상 JSON schema 통과(v2)",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "AI 잘못된 enum/bool/date/추가필드 거절",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "추천 예제와 가중치 정규화 일치",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "문서 DDL SQLite 메모리 실행",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "DDL foreign_key_check 정상",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "DB role CHECK enum",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "DB category CHECK enum",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "DB status CHECK enum",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "좌표 한쪽 null 거절",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "활성요청 중복 거절",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "잘못된 request status 거절",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "존재하지 않는 온달 FK 거절",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "별점 6 거절",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "같은 방향 평가 중복 거절",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "모든 FK 참조 테이블 존재",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "상태전이 terminal에서 나가지 않음",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "accepted/moving 취소는 confirmed_no_show만",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "44개 Mock 함수 대응표 포함",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "요청한 19개 결과물 존재",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "신규 matrix에 구 /family,/admin 지적 없음",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "비보존문서 일본어 임시문자 없음",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "API 설명53개와 레지스트리 ID 대응",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "모든 API 요청/응답 예제 JSON 파싱",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "추천카드 개인정보 미포함",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "공개공유 허용필드만",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "공고 예제에 주소/연락처/토큰 없음",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "pending 가족응답 민감정보 없음",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "요청 응답 예제 상태/온달/완료condition 정합",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "활성 API 예제에 구 category 없음",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "문서 TS 선언 타입검사 로그 정상",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "AI 전 녹음시작 draft예약 FK 정합",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "같은 draft 녹음시작 중복 거절",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "민감 원본 전화/키 결과물 미포함",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "원문103개 ID/우선순위 삭제·변경 없음",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "103개 모두 실행 게이트 배정",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "53개 모두 실행 게이트 배정",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "16테이블 목록과DDL 동일",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "제거 테이블5개가DDL에 없음",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "서버 음성/주소 보조API 없음",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "확정 브라우저 STT/TTS 계약",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "수락 API ETA 예제 필수 비null",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "원본 독립BE25개와14/7/4 보존",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "원본6테이블 명칭 추적",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "센터UI D 소유권 일치",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "수락시ETA없음 DB거절",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "수락과ETA동시저장 DB허용",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "4개 최종프롬프트 버전/게이트/확정ETA",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "103개 원문 로직·담당 보존",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "103개 비교표 단계·실제담당 동기화",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "기존27개 문서명만 유지",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "보존용 구지침·AI12필드 schema 불변",
+      "passed": true,
+      "detail": true
+    }
+  ],
+  "passed": 62,
+  "failed": 0,
+  "api_count": 53,
+  "requirement_count": 103,
+  "table_count": 16
+}

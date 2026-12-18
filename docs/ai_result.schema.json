@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OndalAIResult",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "category",
+    "datetime",
+    "place",
+    "need_car",
+    "need_wheelchair",
+    "notes",
+    "missing_fields",
+    "followup_question",
+    "confirm_text",
+    "warnings",
+    "is_unsupported",
+    "reject_reason"
+  ],
+  "properties": {
+    "category": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "hospital",
+        "shopping",
+        "device",
+        "welfare_center",
+        "housework",
+        "companion",
+        "vehicle",
+        "first_visit",
+        null
+      ]
+    },
+    "datetime": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?\\+09:00$"
+    },
+    "place": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 300
+    },
+    "need_car": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "need_wheelchair": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "missing_fields": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "category",
+          "datetime",
+          "place",
+          "need_car",
+          "need_wheelchair"
+        ]
+      }
+    },
+    "followup_question": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 500
+    },
+    "confirm_text": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 1000
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 300
+      },
+      "maxItems": 10
+    },
+    "is_unsupported": {
+      "type": "boolean"
+    },
+    "reject_reason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 500
+    }
+  }
+}

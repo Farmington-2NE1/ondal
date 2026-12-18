@@ -1,0 +1,13 @@
+{
+  "repository": "/Users/SnavgYoonLee/Desktop/My/farming_ton",
+  "revision": "integration-2026-12-18-v2",
+  "branch": "chore/integration",
+  "head_before": "314b97e858e957a177c267f440f8f9f896c30350",
+  "head_after": "314b97e858e957a177c267f440f8f9f896c30350",
+  "status_before_revision": "?? CLAUDE.md\n?? backend/CLAUDE.md\n?? backend/ai/CLAUDE.md\n?? \"docs/[정석현]_복지 사각지대의 디지털 취약 어르신 장애인에게 조력자 매칭·도움 제공 ᄉ.hwp\"\n?? docs/ai_pipeline.md\n?? docs/ai_result.schema.json\n?? docs/api_spec.md\n?? docs/common_spec.md\n?? docs/contracts.json\n?? docs/db_schema.md\n?? docs/decision_log.md\n?? docs/final_report.md\n?? docs/frontend_api_mapping.md\n?? docs/git_snapshot.json\n?? docs/integration_review.md\n?? docs/legacy_frontend_claude.md\n?? docs/ondal_integrated_spec.docx\n?? docs/preservation.json\n?? docs/progress.md\n?? docs/prompts/ai.md\n?? docs/prompts/backend.md\n?? docs/prompts/frontend_a.md\n?? docs/prompts/frontend_b.md\n?? docs/requirement_matrix.json\n?? docs/source_manifest.md\n?? docs/team_tasks.md\n?? docs/validation_evidence.json\n?? docs/validation_report.md\n?? frontend/CLAUDE.md\n?? frontend/README.md\n",
+  "status_at_completion": "?? CLAUDE.md\n?? backend/CLAUDE.md\n?? backend/ai/CLAUDE.md\n?? \"docs/[정석현]_복지 사각지대의 디지털 취약 어르신 장애인에게 조력자 매칭·도움 제공 ᄉ.hwp\"\n?? docs/ai_pipeline.md\n?? docs/ai_result.schema.json\n?? docs/api_spec.md\n?? docs/common_spec.md\n?? docs/contracts.json\n?? docs/db_schema.md\n?? docs/decision_log.md\n?? docs/final_report.md\n?? docs/frontend_api_mapping.md\n?? docs/git_snapshot.json\n?? docs/integration_review.md\n?? docs/legacy_frontend_claude.md\n?? docs/ondal_integrated_spec.docx\n?? docs/preservation.json\n?? docs/progress.md\n?? docs/prompts/ai.md\n?? docs/prompts/backend.md\n?? docs/prompts/frontend_a.md\n?? docs/prompts/frontend_b.md\n?? docs/requirement_matrix.json\n?? docs/source_manifest.md\n?? docs/team_tasks.md\n?? docs/validation_evidence.json\n?? docs/validation_report.md\n?? frontend/CLAUDE.md\n?? frontend/README.md\n",
+  "tracked_diff": "",
+  "staged_diff": "",
+  "design_file_count": 27,
+  "note": "이번 개정 전후 파일명과 Git 상태는 동일하다. 기존 미추적 문서의 내용만 수정했고 stage/commit/push/merge/rebase/reset은 실행하지 않았다."
+}
