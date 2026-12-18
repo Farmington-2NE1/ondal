@@ -5,7 +5,7 @@ import { BigButton } from '../../components/BigButton'
 export function NotJoinedHelp() {
   const navigate = useNavigate()
   return (
-    <section className="t-body grid gap-3 break-keep border-t-4 border-line pt-5">
+    <section className="t-body grid gap-3 break-keep border-t-2 border-line pt-5">
       <p>
         어르신이 아직 가입하지 않으셨나요? 온달이 댁에 찾아가 도와드리거나, 주민센터에서 대리 등록을 할
         수 있어요.

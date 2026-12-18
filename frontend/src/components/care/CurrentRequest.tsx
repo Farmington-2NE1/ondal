@@ -46,7 +46,7 @@ export function CurrentRequest({ request, options, refresh, emptyHint }: Props) 
         <Eta request={request} etaAt={eta_at} options={options} refresh={refresh} />
       )}
       {ondal && (
-        <section className="rounded-card border-4 border-line bg-card p-5">
+        <section className="rounded-card border-2 border-line bg-card p-5">
           <OndalCard ondal={ondal} />
         </section>
       )}
@@ -101,7 +101,7 @@ function Eta({ request, etaAt, options, refresh }: PartProps & { etaAt: string }
 
   if (late <= 0) {
     return (
-      <p className="t-body break-keep rounded-card border-4 border-primary bg-primary-tint p-3 text-center font-bold text-ink">
+      <p className="t-body break-keep rounded-card border-2 border-primary bg-primary-soft p-3 text-center font-bold text-ink">
         {formatDateTime(etaAt)} 도착 예정이에요.
       </p>
     )
@@ -109,7 +109,7 @@ function Eta({ request, etaAt, options, refresh }: PartProps & { etaAt: string }
   return (
     <section
       role="alert"
-      className="t-body grid gap-3 break-keep rounded-card border-4 border-primary bg-primary-tint p-5 text-ink"
+      className="t-body grid gap-3 break-keep rounded-card border-2 border-primary bg-primary-soft p-5 text-ink"
     >
       <h2 className="t-btn font-bold">온달이 늦고 있어요</h2>
       <p>{formatTime(etaAt)}에 도착하기로 했어요.</p>

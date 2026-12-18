@@ -1,4 +1,4 @@
-import { useParams } from 'react-router'
+import { useNavigate, useParams } from 'react-router'
 import { getSharedRequest } from '../../api/requests'
 import { LinkProblem } from '../../components/care/LinkProblem'
 import { CONDITION_LABEL } from '../../components/care/shared'
@@ -13,6 +13,7 @@ import { CATEGORY_LABEL } from '../../types'
 /** 공유 링크로 들어온 사람이 로그인 없이 보는 읽기 전용 화면 */
 export function SharePage() {
   const { token = '' } = useParams()
+  const navigate = useNavigate()
   const {
     data: request,
     error,
@@ -30,7 +31,7 @@ export function SharePage() {
   }
   const { status, eta_at } = request
   return (
-    <Screen title="도움 진행 상황">
+    <Screen title="도움 진행 상황" onBack={() => (window.history.length <= 1 ? navigate('/') : navigate(-1))}>
       <div className="flex items-center justify-between gap-3">
         <h2 className="t-title font-bold">{CATEGORY_LABEL[request.category]}</h2>
         <StatusBadge status={status} />

@@ -64,7 +64,7 @@ export function SeniorCare({ senior: { id, name }, requested_by, onBack, intro }
         (error ? <RetryMessage text={error.message} onRetry={refresh} /> : <Loading />)}
       {data && error && <Notice warn>연결이 불안해요. 마지막으로 본 내용이에요.</Notice>}
       {data?.closed && (
-        <section className="grid gap-3 rounded-card border-4 border-primary bg-primary-tint p-5 text-ink">
+        <section className="grid gap-3 rounded-card border-2 border-primary bg-primary-soft p-5 text-ink">
           <p className="font-bold">{progressText(data.closed)}</p>
           <BigButton tone="plain" onClick={dismissClosed}>
             확인했어요

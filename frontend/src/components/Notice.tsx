@@ -14,9 +14,9 @@ export function Notice({ role = 'status', warn = false, className = '', children
   return (
     <div
       role={role}
-      className={`flex items-start gap-3 break-keep rounded-card border-4 border-primary bg-primary-tint p-4 font-bold text-ink ${className}`}
+      className={`flex w-full items-center justify-center gap-2 break-keep rounded-[10px] bg-bg px-3 py-2.5 text-center text-[15px] text-ink ${className}`}
     >
-      {warn && <Icon name="warn" className="mt-0.5 size-6" />}
+      {warn && <Icon name="warn" className="size-6 shrink-0" />}
       <div className="grid gap-1">{children}</div>
     </div>
   )

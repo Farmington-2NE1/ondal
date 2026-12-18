@@ -62,7 +62,7 @@ export function GuardianPage() {
           <button
             key={connection.id}
             type="button"
-            className="t-body grid gap-1 break-keep rounded-card border-4 border-primary bg-primary-soft p-5 text-left hover:bg-primary-tint"
+            className="t-body flex min-h-[56px] w-full flex-col items-center justify-center gap-1 break-keep rounded-card border border-primary bg-primary-soft p-5 text-left hover:border-primary-strong"
             onClick={() => setOpenId(connection.id)}
           >
             <span className="t-btn font-bold">{nameOf(connection)}</span>
@@ -71,7 +71,7 @@ export function GuardianPage() {
         ) : (
           <section
             key={connection.id}
-            className="t-body grid gap-1 break-keep rounded-card border-4 border-line bg-card p-5"
+            className="t-body grid gap-1 break-keep rounded-card border border-line shadow-card bg-card p-5"
           >
             <h2 className="t-btn font-bold">{nameOf(connection)}</h2>
             <p>{STATUS_TEXT[connection.status]}</p>
@@ -105,7 +105,7 @@ function Disconnect({ connection, refresh }: DisconnectProps) {
     )
   }
   return (
-    <section className="t-body grid gap-3 break-keep rounded-card border-4 border-line bg-card p-5">
+    <section className="t-body grid gap-3 break-keep rounded-card border border-line shadow-card bg-card p-5">
       <p className="text-center font-bold">연결을 끊을까요? 다시 보려면 어르신이 또 승인하셔야 해요.</p>
       <ErrorText text={error} />
       <BigButton

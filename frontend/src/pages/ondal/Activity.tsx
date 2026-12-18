@@ -63,7 +63,7 @@ function CallElder({ request: { senior } }: { request: RequestDetail }) {
   return (
     <a
       href={`tel:${contact.phone}`}
-      className="t-btn grid min-h-[56px] place-items-center break-keep rounded-btn border-4 border-primary bg-white px-5 py-3 text-center font-bold text-primary-pressed hover:bg-primary-soft"
+      className="t-btn grid min-h-[56px] place-items-center break-keep rounded-btn border-2 border-primary bg-white px-5 py-3 text-center font-bold text-primary-pressed hover:bg-primary-soft"
     >
       <span>{contact.name}께 전화하기</span>
       <span className="t-body font-normal">{formatPhone(contact.phone)}</span>

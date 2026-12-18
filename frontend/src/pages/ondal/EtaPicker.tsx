@@ -43,10 +43,10 @@ export function EtaPicker({
   const latest = Math.max(scheduled, now + MAX_FROM_NOW)
   const past = eta !== null && eta <= now
   const stepClass =
-    't-title grid size-16 place-items-center rounded-btn border-4 border-primary bg-white font-bold text-primary-pressed disabled:opacity-40'
+    't-title grid size-16 place-items-center rounded-btn border-2 border-primary bg-white font-bold text-primary-pressed disabled:opacity-40'
 
   return (
-    <section className="t-body grid gap-4 break-keep rounded-card border-4 border-line bg-card p-5">
+    <section className="t-body grid gap-4 break-keep rounded-card border border-line shadow-card bg-card p-5">
       <h2 className="t-btn font-bold">언제쯤 도착하세요?</h2>
       <p>약속은 {formatDateTime(scheduledAt)}이에요.</p>
       <div className="grid grid-cols-3 gap-2">
@@ -56,7 +56,7 @@ export function EtaPicker({
             type="button"
             aria-pressed={eta === at}
             disabled={pending}
-            className={`t-btn min-h-[56px] rounded-btn border-4 px-1 font-bold ${eta === at ? 'border-primary bg-primary-soft text-ink ring-2 ring-primary-pressed' : 'border-line bg-white text-primary-pressed'}`}
+            className={`t-btn min-h-[56px] rounded-btn border-2 px-1 font-bold ${eta === at ? 'border-primary bg-primary-soft text-ink ring-2 ring-primary-pressed' : 'border-line bg-white text-primary-pressed'}`}
             onClick={() => setEta(at)}
           >
             {label}

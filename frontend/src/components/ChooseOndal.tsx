@@ -117,7 +117,7 @@ function PickButton({ item, first = false, disabled, onPick }: PickButtonProps) 
     <button
       type="button"
       disabled={disabled}
-      className={`rounded-card border-4 p-5 text-left disabled:opacity-40 ${first ? 'border-primary bg-primary-soft' : 'border-line bg-card'}`}
+      className={`flex min-h-[56px] w-full flex-col justify-center rounded-card border-2 p-5 text-left disabled:opacity-40 ${first ? 'border-primary bg-primary-soft' : 'border-line bg-card'}`}
       onClick={onPick}
     >
       {first && <p className="mb-3 font-bold">가장 추천해요</p>}
@@ -142,7 +142,7 @@ function Applicants({ postId, options, disabled, onPick }: ApplicantsProps) {
   const { data, error } = useLive(postId, (signal) => listApplicants(postId, { ...options, signal }))
   const applied = data?.filter((item) => item.application_status === 'applied')
   return (
-    <section className="grid gap-4 border-t-4 border-line pt-4">
+    <section className="grid gap-4 border-t-2 border-line pt-4">
       <h3 className="t-btn font-bold">지원한 온달</h3>
       {!applied && !error && <Loading />}
       <ErrorText text={!applied && error ? error.message : null} />

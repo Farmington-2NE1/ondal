@@ -61,7 +61,7 @@ export function ChooseOndal({ request: { id, version }, onChanged, visit_token }
           key={option.ondal.id}
           type="button"
           disabled={pending}
-          className={`rounded-card border-4 p-5 disabled:opacity-40 ${index === 0 ? 'border-primary bg-primary-soft' : 'border-line bg-card'}`}
+          className={`rounded-card border-2 p-5 disabled:opacity-40 ${index === 0 ? 'border-primary bg-primary-soft' : 'border-line bg-card'}`}
           onClick={() =>
             run(async () => {
               await assignOndal(id, option.ondal.id, version, 'recommendation', { visit_token })

@@ -10,7 +10,7 @@ export function PastRequests({ requests }: { requests: RequestDetail[] }) {
       {requests.map((request) => (
         <article
           key={request.id}
-          className="grid gap-1 break-keep rounded-card border-4 border-line bg-card p-5"
+          className="grid gap-1 break-keep rounded-card border-2 border-line bg-card p-5"
         >
           <div className="flex items-center justify-between gap-3">
             <h3 className="font-bold">{CATEGORY_LABEL[request.category]}</h3>

@@ -17,10 +17,10 @@ export function RequestList({ title, requests, onOpen }: Props) {
         <button
           key={request.id}
           type="button"
-          className="grid gap-2 break-keep rounded-card border-4 border-line bg-card p-5 text-left hover:border-primary hover:bg-primary-soft"
+          className="flex min-h-[56px] w-full flex-col justify-center gap-2 break-keep rounded-card border border-line shadow-card bg-card p-5 text-left hover:border-primary hover:bg-primary-soft"
           onClick={() => onOpen(request.id)}
         >
-          <span className="flex items-center justify-between gap-3 font-bold">
+          <span className="flex w-full items-center justify-between gap-3 font-bold">
             {CATEGORY_LABEL[request.category]}
             <StatusBadge status={request.status} />
           </span>
