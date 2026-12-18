@@ -10,7 +10,7 @@ export function BlockedList() {
 
   if (!blocks?.length) return null
   return (
-    <section className="grid gap-3 border-t-2 border-gray-200 pt-5">
+    <section className="t-body grid gap-3 border-t-4 border-line pt-5">
       <h2 className="font-bold">다시 만나지 않기로 한 분</h2>
       {blocks.map(({ id, display_name }) => (
         <div key={id} className="flex items-center justify-between gap-3">
@@ -18,7 +18,7 @@ export function BlockedList() {
           <button
             type="button"
             disabled={pending}
-            className="min-h-14 shrink-0 rounded-xl border-2 border-gray-500 px-4 disabled:opacity-40"
+            className="t-btn min-h-[56px] shrink-0 rounded-btn border-4 border-primary bg-white px-4 font-bold text-primary-pressed disabled:opacity-40"
             onClick={() =>
               run(async () => {
                 await unblock(id)

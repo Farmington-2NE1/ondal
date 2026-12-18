@@ -65,7 +65,7 @@ export function ChooseOndal({ request, options, refresh, emptyHint }: Props) {
 
   return (
     <div className="grid gap-4 break-keep">
-      <h2 className="font-bold">어떤 온달을 부를까요?</h2>
+      <h2 className="t-title font-bold">어떤 온달을 부를까요?</h2>
       <ErrorText text={error} />
       {failed && (
         <RetryMessage text="온달을 찾지 못했어요." onRetry={() => setAttempt((n) => n + 1)} />
@@ -117,7 +117,7 @@ function PickButton({ item, first = false, disabled, onPick }: PickButtonProps) 
     <button
       type="button"
       disabled={disabled}
-      className={`rounded-2xl p-5 text-left disabled:opacity-40 ${first ? 'border-4 border-gray-900' : 'border-2 border-gray-500'}`}
+      className={`rounded-card border-4 p-5 text-left disabled:opacity-40 ${first ? 'border-primary bg-primary-soft' : 'border-line bg-card'}`}
       onClick={onPick}
     >
       {first && <p className="mb-3 font-bold">가장 추천해요</p>}
@@ -142,8 +142,8 @@ function Applicants({ postId, options, disabled, onPick }: ApplicantsProps) {
   const { data, error } = useLive(postId, (signal) => listApplicants(postId, { ...options, signal }))
   const applied = data?.filter((item) => item.application_status === 'applied')
   return (
-    <section className="grid gap-4 border-t-2 border-gray-200 pt-4">
-      <h3 className="font-bold">지원한 온달</h3>
+    <section className="grid gap-4 border-t-4 border-line pt-4">
+      <h3 className="t-btn font-bold">지원한 온달</h3>
       {!applied && !error && <Loading />}
       <ErrorText text={!applied && error ? error.message : null} />
       {applied?.length === 0 && (

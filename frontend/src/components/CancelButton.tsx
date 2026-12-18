@@ -26,7 +26,7 @@ export function CancelButton({ request, options, refresh }: Props) {
     )
   }
   return (
-    <section className="grid gap-3 rounded-2xl border-2 border-gray-500 p-5">
+    <section className="t-body grid gap-3 rounded-card border-4 border-line bg-card p-5">
       <p className="text-center font-bold">정말 취소할까요?</p>
       <ErrorText text={error} />
       <BigButton

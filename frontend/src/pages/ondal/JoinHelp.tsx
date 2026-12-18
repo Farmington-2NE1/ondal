@@ -2,7 +2,9 @@ import { useState } from 'react'
 import { createJoinToken } from '../../api/visit'
 import { BigButton } from '../../components/BigButton'
 import { CopyLink } from '../../components/CopyLink'
+import { Icon } from '../../components/Icon'
 import { ErrorText } from '../../components/messages'
+import { Notice } from '../../components/Notice'
 import { useAction } from '../../hooks/useAction'
 import type { RequestDetail } from '../../types'
 
@@ -18,14 +20,15 @@ export function JoinHelp({ request: { id, senior } }: { request: RequestDetail }
 
   if ('user_id' in senior && senior.user_id) {
     return (
-      <p role="status" className="break-keep rounded-2xl border-2 border-gray-500 p-5 font-bold">
-        ✓ 어르신이 가입을 마쳤어요. 사용법을 함께 살펴봐 주세요.
-      </p>
+      <Notice className="items-center">
+        <Icon name="check" className="size-6" />
+        어르신이 가입을 마쳤어요. 사용법을 함께 살펴봐 주세요.
+      </Notice>
     )
   }
   return (
-    <section className="grid gap-4 break-keep rounded-2xl border-2 border-gray-500 p-5">
-      <h2 className="font-bold">가입 도와주기</h2>
+    <section className="t-body grid gap-4 break-keep rounded-card border-4 border-line bg-card p-5">
+      <h2 className="t-btn font-bold">가입 도와주기</h2>
       <ErrorText text={error} />
       {joinUrl ? (
         <>
@@ -34,7 +37,7 @@ export function JoinHelp({ request: { id, senior } }: { request: RequestDetail }
             href={joinUrl}
             target="_blank"
             rel="noreferrer"
-            className="grid min-h-16 place-items-center rounded-2xl border-2 border-gray-900 bg-gray-900 px-5 font-bold text-white"
+            className="t-btn grid min-h-[56px] place-items-center rounded-btn border-4 border-primary-pressed bg-primary-strong px-5 font-bold text-white hover:bg-primary-pressed"
           >
             이 기기에서 열기
           </a>

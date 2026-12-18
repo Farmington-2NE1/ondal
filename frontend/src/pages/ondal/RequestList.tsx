@@ -11,13 +11,13 @@ interface Props {
 
 export function RequestList({ title, requests, onOpen }: Props) {
   return (
-    <section className="grid gap-3">
-      <h2 className="font-bold">{title}</h2>
+    <section className="t-body grid gap-3">
+      <h2 className="t-btn font-bold">{title}</h2>
       {requests.map((request) => (
         <button
           key={request.id}
           type="button"
-          className="grid gap-2 break-keep rounded-2xl border-2 border-gray-500 p-5 text-left"
+          className="grid gap-2 break-keep rounded-card border-4 border-line bg-card p-5 text-left hover:border-primary hover:bg-primary-soft"
           onClick={() => onOpen(request.id)}
         >
           <span className="flex items-center justify-between gap-3 font-bold">

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { BigButton } from '../../components/BigButton'
 import { elderName } from '../../components/care/shared'
+import { Notice } from '../../components/Notice'
 import { ReviewForm } from '../../components/ReviewForm'
 import { Screen } from '../../components/Screen'
 import type { RequestDetail } from '../../types'
@@ -20,15 +21,15 @@ export function DoneView({ request, onBack }: Props) {
   return (
     <Screen title="수고하셨어요" onBack={onBack}>
       {minutes !== null && (
-        <p className="text-center">
+        <p className="t-body rounded-card border-4 border-primary bg-primary-soft p-4 text-center">
           함께한 시간 <b>{minutes}분</b>
         </p>
       )}
       {reviewed ? (
         <>
-          <p role="status" className="break-keep text-center font-bold">
+          <Notice className="justify-center text-center">
             고맙습니다. 덕분에 어르신의 하루가 편해졌어요.
-          </p>
+          </Notice>
           <BigButton onClick={onBack}>처음으로</BigButton>
         </>
       ) : (

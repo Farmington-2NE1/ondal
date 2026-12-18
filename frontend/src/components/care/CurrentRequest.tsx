@@ -9,6 +9,7 @@ import { CancelButton } from '../CancelButton'
 import { ChooseOndal } from '../ChooseOndal'
 import { CopyLink } from '../CopyLink'
 import { ErrorText } from '../messages'
+import { Notice } from '../Notice'
 import { OndalCard } from '../OndalCard'
 import { StatusTimeline } from '../StatusTimeline'
 import { RequestCard } from './RequestCard'
@@ -45,7 +46,7 @@ export function CurrentRequest({ request, options, refresh, emptyHint }: Props) 
         <Eta request={request} etaAt={eta_at} options={options} refresh={refresh} />
       )}
       {ondal && (
-        <section className="rounded-2xl border-2 border-gray-500 p-5">
+        <section className="rounded-card border-4 border-line bg-card p-5">
           <OndalCard ondal={ondal} />
         </section>
       )}
@@ -72,8 +73,8 @@ function WaitingAnswer({ request, options, refresh }: PartProps) {
   const late =
     request.selected_at !== null && Date.now() - Date.parse(request.selected_at) >= ACCEPT_LIMIT
   return (
-    <section className="grid gap-3 break-keep">
-      <p role="status">온달의 대답을 기다리고 있어요. 10분 안에 대답이 없으면 다시 고를 수 있어요.</p>
+    <section className="t-body grid gap-3 break-keep">
+      <Notice>온달의 대답을 기다리고 있어요. 10분 안에 대답이 없으면 다시 고를 수 있어요.</Notice>
       <ErrorText text={error} />
       {late && (
         <BigButton
@@ -100,12 +101,17 @@ function Eta({ request, etaAt, options, refresh }: PartProps & { etaAt: string }
 
   if (late <= 0) {
     return (
-      <p className="break-keep text-center font-bold">{formatDateTime(etaAt)} 도착 예정이에요.</p>
+      <p className="t-body break-keep rounded-card border-4 border-primary bg-primary-tint p-3 text-center font-bold text-ink">
+        {formatDateTime(etaAt)} 도착 예정이에요.
+      </p>
     )
   }
   return (
-    <section role="alert" className="grid gap-3 break-keep rounded-2xl border-4 border-gray-900 p-5">
-      <h2 className="font-bold">온달이 늦고 있어요</h2>
+    <section
+      role="alert"
+      className="t-body grid gap-3 break-keep rounded-card border-4 border-primary bg-primary-tint p-5 text-ink"
+    >
+      <h2 className="t-btn font-bold">온달이 늦고 있어요</h2>
       <p>{formatTime(etaAt)}에 도착하기로 했어요.</p>
       <ErrorText text={error} />
       {late < NO_SHOW_GRACE ? (

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { BigButton } from '../../components/BigButton'
+import { Notice } from '../../components/Notice'
 import { formatDateTime, formatTime } from '../../lib/format'
 
 const MINUTE = 60_000
@@ -41,11 +42,12 @@ export function EtaPicker({
       : [10, 20, 30].map((m) => ({ label: `${m}분 뒤`, at: nextMinute + m * MINUTE }))
   const latest = Math.max(scheduled, now + MAX_FROM_NOW)
   const past = eta !== null && eta <= now
-  const stepClass = 'size-16 rounded-2xl border-2 border-gray-500 text-3xl disabled:opacity-40'
+  const stepClass =
+    't-title grid size-16 place-items-center rounded-btn border-4 border-primary bg-white font-bold text-primary-pressed disabled:opacity-40'
 
   return (
-    <section className="grid gap-4 break-keep rounded-2xl border-2 border-gray-500 p-5">
-      <h2 className="font-bold">언제쯤 도착하세요?</h2>
+    <section className="t-body grid gap-4 break-keep rounded-card border-4 border-line bg-card p-5">
+      <h2 className="t-btn font-bold">언제쯤 도착하세요?</h2>
       <p>약속은 {formatDateTime(scheduledAt)}이에요.</p>
       <div className="grid grid-cols-3 gap-2">
         {presets.map(({ label, at }) => (
@@ -54,7 +56,7 @@ export function EtaPicker({
             type="button"
             aria-pressed={eta === at}
             disabled={pending}
-            className={`min-h-16 rounded-xl border-2 font-bold ${eta === at ? 'border-gray-900 bg-gray-900 text-white' : 'border-gray-500'}`}
+            className={`t-btn min-h-[56px] rounded-btn border-4 px-1 font-bold ${eta === at ? 'border-primary bg-primary-soft text-ink ring-2 ring-primary-pressed' : 'border-line bg-white text-primary-pressed'}`}
             onClick={() => setEta(at)}
           >
             {label}
@@ -87,13 +89,11 @@ export function EtaPicker({
         </div>
       )}
       {past && (
-        <p role="alert" className="font-bold text-red-700">
+        <Notice role="alert" warn>
           이미 지난 시각이에요. 다시 골라 주세요.
-        </p>
+        </Notice>
       )}
-      {eta !== null && !past && eta > scheduled && (
-        <p className="font-bold text-amber-800">약속 시각보다 늦어요.</p>
-      )}
+      {eta !== null && !past && eta > scheduled && <Notice warn>약속 시각보다 늦어요.</Notice>}
       <BigButton
         disabled={pending || eta === null || past}
         onClick={() => {

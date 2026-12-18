@@ -1,6 +1,7 @@
 import { applyRecruitment, listRecruitments } from '../../api/recruitment'
 import { BigButton } from '../../components/BigButton'
 import { ErrorText, Loading, RetryMessage } from '../../components/messages'
+import { Notice } from '../../components/Notice'
 import { Screen } from '../../components/Screen'
 import { useAction } from '../../hooks/useAction'
 import { useLive } from '../../hooks/useLive'
@@ -23,10 +24,10 @@ export function Recruitments({ ondalId, applied, onApplied }: Props) {
 
   return (
     <Screen title="온달 모집">
-      <p className="break-keep">지원하면 신청한 분이 보고 골라요. 바로 정해지지 않아요.</p>
+      <Notice>지원하면 신청한 분이 보고 골라요. 바로 정해지지 않아요.</Notice>
       {!posts && (error ? <RetryMessage text={error.message} onRetry={refresh} /> : <Loading />)}
       {posts?.length === 0 && (
-        <p className="break-keep py-10 text-center">지금은 조건에 맞는 모집이 없어요.</p>
+        <p className="t-body break-keep py-10 text-center">지금은 조건에 맞는 모집이 없어요.</p>
       )}
       {posts?.map((post) => (
         <Post
@@ -58,8 +59,8 @@ function Post({ post, applied, refresh, onApplied }: PostProps) {
     })
 
   return (
-    <section className="grid gap-2 break-keep rounded-2xl border-2 border-gray-500 p-5">
-      <h2 className="font-bold">{CATEGORY_LABEL[post.category]}</h2>
+    <section className="t-body grid gap-2 break-keep rounded-card border-4 border-line bg-card p-5">
+      <h2 className="t-title font-bold">{CATEGORY_LABEL[post.category]}</h2>
       <p>{formatDateTime(post.scheduled_at)}</p>
       <p>
         {post.duration_minutes}분 · {formatDistance(post.distance_km)}
@@ -70,9 +71,7 @@ function Post({ post, applied, refresh, onApplied }: PostProps) {
       <ErrorText text={error} />
       {applied ? (
         <>
-          <p role="status" className="font-bold">
-            지원했어요. 선택되면 요청에 나타나요.
-          </p>
+          <Notice>지원했어요. 선택되면 요청에 나타나요.</Notice>
           <BigButton tone="plain" disabled={pending} onClick={() => send('withdraw')}>
             지원 취소하기
           </BigButton>

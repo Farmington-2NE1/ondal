@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react'
 import type { Senior } from '../../types'
 import { BigButton } from '../BigButton'
 import { Loading, RetryMessage } from '../messages'
+import { Notice } from '../Notice'
 import { Screen } from '../Screen'
 import { StatusBadge } from '../StatusBadge'
 import { CancelRequest } from './CancelRequest'
@@ -57,13 +58,13 @@ export function SeniorCare({ senior: { id, name }, requested_by, onBack, intro }
   }
 
   return (
-    <Screen title={`${name} 어르신`} onBack={onBack}>
+    <Screen title={`${name} 어르신`} role="elder" onBack={onBack}>
       {intro}
       {!data &&
         (error ? <RetryMessage text={error.message} onRetry={refresh} /> : <Loading />)}
-      {data && error && <p role="status">연결이 불안해요. 마지막으로 본 내용이에요.</p>}
+      {data && error && <Notice warn>연결이 불안해요. 마지막으로 본 내용이에요.</Notice>}
       {data?.closed && (
-        <section className="grid gap-3 rounded-2xl border-4 border-gray-900 p-5">
+        <section className="grid gap-3 rounded-card border-4 border-primary bg-primary-tint p-5 text-ink">
           <p className="font-bold">{progressText(data.closed)}</p>
           <BigButton tone="plain" onClick={dismissClosed}>
             확인했어요
@@ -82,8 +83,8 @@ export function SeniorCare({ senior: { id, name }, requested_by, onBack, intro }
             request={data.active}
             badge={<StatusBadge status={data.active.status} />}
           />
-          <h2 className="font-bold">어떤 온달을 부를까요?</h2>
-          {data.lost_ondal && <p>고른 온달이 이번에는 어려워요. 다른 온달을 골라 주세요.</p>}
+          <h2 className="t-title font-bold">어떤 온달을 부를까요?</h2>
+          {data.lost_ondal && <Notice warn>고른 온달이 이번에는 어려워요. 다른 온달을 골라 주세요.</Notice>}
           <ChooseOndal request={data.active} onChanged={refresh} />
           <CancelRequest request={data.active} onChanged={refresh} />
         </>

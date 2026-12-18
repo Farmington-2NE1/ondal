@@ -30,7 +30,10 @@ export function ShareButton({ request_id }: { request_id: string }) {
       </BigButton>
       <ErrorText text={error} />
       {message && (
-        <p role="status" className="break-all">
+        <p
+          role="status"
+          className="t-body break-all rounded-btn border-4 border-primary bg-primary-tint p-3 font-bold text-ink"
+        >
           {message}
         </p>
       )}

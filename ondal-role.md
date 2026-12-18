@@ -1,5 +1,5 @@
-# 온달 D — AI·PM·센터
-배정 브랜치: `feat/ai`
+# 온달 B — 온달·보호자·방문 프론트엔드
+배정 브랜치: `feat/frontend-b`
 
 ## 공통 지침 (모든 작업에 적용)
 - 온달은 4인·16시간 해커톤이다. 팀장에게 대회 시작 및 기존 코드 사용 허용 범위 확인 후 배정 브랜치에서 작업한다. 기존 소스 사용·이력 변경으로 대회 규정을 우회하지 않는다.
@@ -19,10 +19,10 @@
 - 보고는 완료 기능·변경 파일·테스트 결과·미검증/협의 필요·다음 작업·실행 중 작업만 짧게. 전체 소스는 출력하지 않는다.
 
 ## 담당 및 파일 경계
-- D는 backend/ai/**·AI tests, G1 안정화 후 frontend/src/pages/center/** 및 api/center.ts, 공공 CSV 내용·통합·발표를 소유한다. C의 DB/라우트/매칭, A의 타입·인증·음성 훅, B의 온달/보호자/방문은 직접 수정하지 않는다. team_tasks 기준; 지도/센터 작업 전 frontend/CLAUDE.md와 frontend_api_mapping.md 센터 항목 참조.
-- 참조: `backend/ai/CLAUDE.md`, `docs/prompts/ai.md`, `docs/ai_pipeline.md`, `docs/ai_result.schema.json`, 관련 `docs/db_schema.md` 및 `docs/api_spec.md`의 AI-PARSE/AI-CLARIFY.
-- G0 서비스용 LLM 제공자/모델/키/예산 승인 확인·표준 JSON fixture·브라우저 음성 가능 여부. G1 parse_request 및 clarify_request를 C가 호출할 수 있도록 연결. 음성 훅은 A와 협업, 별도 STT/TTS 서버/음성 저장 API 금지. HTTP/세션/DB 쓰기/매칭은 C. G1 통과 후 G2 센터 등록·대리 신청, G3 공공데이터/AI 예외, G4 지도/시설/KPI, R 통합/발표. G1 장애 시 센터보다 복구 우선.
-- 자연어→category, datetime, place, need_car, need_wheelchair, notes, missing_fields, followup_question, confirm_text, warnings, is_unsupported, reject_reason 정확히 12필드. 추가 status/duration 금지; schema 및 의미 검증. 서버 now/Asia/Seoul로 상대 날짜 해석, 불확실 정보 추정 금지, 구어체/사투리(제주어 제외 목표) 입력은 의도 보존, 실제 성능 검증 전 보장 금지. 의료행위/투약/신체수발/금전 대리/자가용 유상운송 등 지원 제외는 계약대로 판별. 지원불가→누락 질문→확인, 보완 시 기존 유효값 유지 및 지원 범위 재검증.
-- API는 팀장이 허용한 서비스용 LLM 경로만 사용. 개발용 OpenRouter 크레딧 공유 여부는 별도 승인. 환경변수로 키/base URL/모델 주입, 키를 로그에 남기지 않음. 외부 호출 총 10초·자동 재호출 0·사용자 재시도는 계약 한도, 3회 미해결 버튼 대체. 장애 503, 명시 DEMO_AI_FALLBACK만 mock으로 표시. RAG/학습/다중 모델 라우팅/불필요한 설명 호출 추가 금지, 추천 XAI는 C의 규칙 기반.
-- 5개 smoke(정상, 누락·보완, 사투리/상대 일시, 지원불가, 잘못된 응답/타임아웃) 후 G3~R에서 30문장 정답셋. 실제 측정 전 정확도·속도·비용 수치 발표 금지. KPI는 실제 이벤트만, 시드 제외, 공개 데이터 출처/연도·모의 여부 명시.
-- PM: 협의 필요한 계약 변경을 팀장에게 보고, 실제 3회 연속 핵심 시연/회귀·다른 담당자 연동 확인, 시연 흐름과 미완료 요구 기록. 개발 지시 없이 다른 파트 소스를 대량 수정하지 않는다.
+- B는 `frontend/src/pages/{ondal,guardian,visit,join,share}/`, components/care 및 선택/프로필카드/평가/차단/복사, hooks/useStatusToast, api/people/visit/recruitment를 소유한다. 정확한 소유권은 team_tasks. types/client/auth/requests/음성 훅은 A, 센터 pages/center 및 api/center.ts는 D 소유. 수정 필요 시 해당 담당자에게 요청한다.
+- 참조: `frontend/CLAUDE.md`, `docs/prompts/frontend_b.md`, `docs/frontend_api_mapping.md`.
+- G0: 온달 로그인 및 지정 목록 fixture/실제 API 확인. G1: 자신에게 지정된 요청 목록·상세, 수락/거절, 수락 시 미래 ETA, 출발·도착 체크인·완료 체크아웃(condition 필수, memo 선택), 역할별 진행 상태/ETA 동기화. 이동 중 ETA 수정.
+- G2: 온달·보호자 직접 가입, 승인 보호자 연결/대리 요청, 진행 조회/공유, 첫 방문 신청·지원·현장 가입 및 목적별 토큰 처리. 가입만으로 done 금지. 공유 링크는 읽기 전용, 승인되지 않은 가족의 정보 접근 차단.
+- G3: 역공고 목록/지원/철회, 가능 시간/지역/활성 조건, 거절·미수락·노쇼 안내, 평가/다시 만나지 않기 최소 저장. 지원은 자동 수락이 아니며 최종 지정은 신청자가 선택. G4: 상호평가, 온달 지수/활동 이력, 보호자 알림·공유 회귀.
+- 화면 상태·ID/버전은 공통 API 기준. 온달에 방문 관리 토큰이나 불필요한 어르신 개인정보 노출 금지. 공유 토큰과 join/manage 토큰 분리, 재사용·만료를 처리한다. 서버에 상태 변경 요청 후 성공 응답과 재조회로 반영.
+- 검증: 수락 ETA 누락/다른 온달 권한, 활동 순서, 2초 갱신, 지원≠수락, 차단, 가족 승인/공유·방문 토큰 만료/중복, 완료 후 평가.

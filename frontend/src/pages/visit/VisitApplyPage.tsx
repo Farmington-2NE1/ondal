@@ -16,6 +16,7 @@ import {
   type AddressValue,
 } from '../../components/fields'
 import { ErrorText } from '../../components/messages'
+import { Notice } from '../../components/Notice'
 import { Screen } from '../../components/Screen'
 import { useAction } from '../../hooks/useAction'
 import { isPhone } from '../../lib/phone'
@@ -67,12 +68,12 @@ export function VisitApplyPage() {
 
   return (
     <Screen title="첫 방문 도움 신청" onBack={() => navigate('/')}>
-      <p className="break-keep">
+      <Notice>
         온달이 어르신 댁에 찾아가 가입과 사용법을 도와드려요. 로그인하지 않아도 신청할 수 있어요.
-      </p>
+      </Notice>
       <form className="grid grid-cols-1 gap-8 break-keep" onSubmit={submit}>
         <section className="grid grid-cols-1 gap-5">
-          <h2 className="font-bold">어르신</h2>
+          <h2 className="t-btn font-bold">어르신</h2>
           <TextField
             label="어르신 이름"
             maxLength={50}
@@ -87,11 +88,11 @@ export function VisitApplyPage() {
           />
         </section>
         <section className="grid grid-cols-1 gap-5">
-          <h2 className="font-bold">방문</h2>
+          <h2 className="t-btn font-bold">방문</h2>
           <WhenField value={when} onChange={setWhen} />
           <SelectField label="얼마나" options={DURATIONS} value={duration} onChange={setDuration} />
           <div className="grid gap-2">
-            <p>함께 부탁할 일 (선택)</p>
+            <p className="t-body font-bold">함께 부탁할 일 (선택)</p>
             <CategoryPicker
               value={extra}
               exclude="first_visit"
@@ -106,7 +107,7 @@ export function VisitApplyPage() {
           />
         </section>
         <section className="grid grid-cols-1 gap-5">
-          <h2 className="font-bold">신청하는 분</h2>
+          <h2 className="t-btn font-bold">신청하는 분</h2>
           <TextField label="이름" maxLength={50} value={name} onChange={setName} />
           <SelectField
             label="어르신과의 관계"

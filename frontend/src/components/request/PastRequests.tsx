@@ -12,8 +12,8 @@ export function PastRequests({ senior_id }: { senior_id: string }) {
   )
   const past = data?.filter(({ status }) => status === 'done' || status === 'canceled')
   return (
-    <section className="grid gap-3">
-      <h2 className="font-bold">지난 도움</h2>
+    <section className="t-body grid gap-3">
+      <h2 className="t-btn font-bold">지난 도움</h2>
       {!past &&
         (error ? (
           <RetryMessage text="지난 도움을 불러오지 못했어요." onRetry={refresh} />
@@ -22,16 +22,16 @@ export function PastRequests({ senior_id }: { senior_id: string }) {
         ))}
       {past?.length === 0 && <p>아직 없어요.</p>}
       {past?.map((request) => (
-        <article key={request.id} className="grid gap-1 rounded-2xl border-2 border-gray-300 p-4">
+        <article key={request.id} className="grid gap-1 rounded-card border-4 border-line bg-card p-4">
           <div className="flex items-center justify-between gap-3">
             <b>{CATEGORY_LABEL[request.category]}</b>
             <StatusBadge status={request.status} />
           </div>
-          <p className="text-xl">
+          <p>
             {formatDateTime(request.scheduled_at)}
             {request.ondal && ` · ${request.ondal.name}`}
           </p>
-          {request.memo && <p className="text-xl">메모: {request.memo}</p>}
+          {request.memo && <p>메모: {request.memo}</p>}
         </article>
       ))}
     </section>

@@ -73,10 +73,10 @@ export function ConsentForm({ role, onBack, onSubmit }: Props) {
         aria-pressed={all}
         onClick={() => setAgreed(all ? [] : items.map(({ key }) => key))}
       >
-        {all ? '모두 동의함 ✓' : '모두 동의'}
+        {all ? '모두 동의함' : '모두 동의'}
       </BigButton>
       <ErrorText text={error} />
-      <BigButton className="min-h-24 text-3xl" disabled={pending || !ready} onClick={submit}>
+      <BigButton className="min-h-[96px]" disabled={pending || !ready} onClick={submit}>
         시작하기
       </BigButton>
     </Screen>
