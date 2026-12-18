@@ -12,9 +12,11 @@ from backend.config import Settings, load_settings
 from backend.envelope import register_handlers
 from backend.routes import ai as ai_routes
 from backend.routes import auth as auth_routes
+from backend.routes import blocks as block_routes
 from backend.routes import centers as center_routes
 from backend.routes import family as family_routes
 from backend.routes import ondals as ondal_routes
+from backend.routes import recruitment as recruitment_routes
 from backend.routes import requests as request_routes
 from backend.routes import seniors as senior_routes
 from backend.routes import share as share_routes
@@ -45,6 +47,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(family_routes.router)
     app.include_router(request_routes.router)
     app.include_router(ondal_routes.router)
+    app.include_router(recruitment_routes.router)
+    app.include_router(block_routes.router)
     app.include_router(visit_routes.visits_router)
     app.include_router(visit_routes.join_router)
     app.include_router(share_routes.router)

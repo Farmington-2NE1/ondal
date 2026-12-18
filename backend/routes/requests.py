@@ -58,8 +58,18 @@ def cancel(request_id: UUID, body: CancelBody, request: Request, actor=Depends(c
     return ok(request, request_actions.cancel(conn, actor, str(request_id), body))
 
 
-@router.post("/{request_id}/reviews")
-def review(request_id: UUID, body: ReviewBody, request: Request, actor=Depends(current_actor), conn=Depends(get_conn)):
+@router.post("/{request_id}/no-show", name="REQUEST-NOSHOW")
+def no_show_endpoint(request_id: UUID, request: Request, body: dict | None = None,                      actor=Depends(current_actor), conn=Depends(get_conn)):
+    """POST /api/requests/{request_id}/no-show / G3
+    확인 노쇼 취소. 수락 시 저장된 eta_at+30분, 미도착, accepted/moving, 신청권한·confirm=true 검증. 자동취소 없음."""
+    if body is not None and "confirm" not in body:
+        raise ApiError(400, "CONFIRM_REQUIRED", "confirm flag required.", {"confirm": True})
+    return ok(request, request_actions.no_show(conn, actor, str(request_id), body))
+
+
+@router.post("/{request_id}/reviews", name="REQUEST-REVIEW")
+def review_endpoint(request_id: UUID, body: ReviewBody, request: Request, actor=Depends(current_actor),
+                    conn=Depends(get_conn)):
     return ok(request, request_actions.review(conn, actor, str(request_id), body))
 
 

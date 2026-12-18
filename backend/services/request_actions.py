@@ -8,12 +8,13 @@ from __future__ import annotations
 import json
 import sqlite3
 import uuid
+from datetime import timedelta
 
 from backend.envelope import ApiError
 from backend.models.db import db_time, transaction
 from backend.schemas.requests import CancelBody, RejectBody, ReviewBody
 from backend.services import clock
-from backend.services.dto import loads, status_dto
+from backend.services.dto import loads, status_dto, NO_SHOW_GRACE
 from backend.services.lifecycle import release_if_timed_out, release_selection, timed_out
 from backend.services.permissions import (SELF, Actor, forbidden, require_assigned_ondal, require_consent,
                                           require_participant, require_request_access)
@@ -127,4 +128,44 @@ def review(conn: sqlite3.Connection, actor: Actor, request_id: str, p: ReviewBod
                          "VALUES(?,?,?,?,?)", (str(uuid.uuid4()), req["senior_id"], req["ondal_id"],
                                                _actor_id(actor), now_db))
     return {"review": {"direction": direction, "stars": p.stars, "skipped": p.skipped}, "ondal_index": index}
+
+
+def no_show(conn: sqlite3.Connection, actor: Actor, request_id: str, p: dict | None) -> dict:
+    """REQUEST-NOSHOW: accepted/moving에서 eta_at+30분 경과 후 요청 관리권자가 확인 취소한다."""
+    _, _, relation = require_request_access(conn, actor, request_id)
+    require_consent(actor, relation)
+    if not p or not p.get("confirm"):
+        raise ApiError(400, "CONFIRM_REQUIRED", "노쇼 취소는 확인이 필요합니다.", None)
+    expected_version = p.get("expected_version")
+    if expected_version is None:
+        raise ApiError(400, "VALIDATION_ERROR", "expected_version이 필요합니다.", None)
+    now = clock.now()
+    now_db = db_time(now)
+    with transaction(conn):
+        req = _row(conn, request_id)
+        if req["status"] not in ("accepted", "moving"):
+            raise conflict("state", "GRACE_NOT_ELAPSED_OR_STATE_CONFLICT")
+        if req["eta_at"] is None or now < clock.from_db(req["eta_at"]) + NO_SHOW_GRACE:
+            raise conflict("grace_not_elapsed", "GRACE_NOT_ELAPSED_OR_STATE_CONFLICT")
+        if req["version"] != expected_version:
+            raise conflict("version_mismatch", "GRACE_NOT_ELAPSED_OR_STATE_CONFLICT")
+        cur = conn.execute(
+            "UPDATE help_requests SET status='canceled', cancel_reason='no_show', ondal_id=NULL, selected_at=NULL, "
+            "version=version+1 WHERE id=? AND status IN ('accepted','moving') AND version=?",
+            (request_id, expected_version))
+        if cur.rowcount != 1:
+            raise conflict("concurrent_update", "GRACE_NOT_ELAPSED_OR_STATE_CONFLICT")
+        conn.execute("INSERT INTO event_logs(id,request_id,actor_user_id,event_type,server_at,is_seed) "
+                     "VALUES(?,?,?,'canceled',?,0)",
+                     (str(uuid.uuid4()), request_id, _actor_id(actor), now_db))
+        conn.execute("UPDATE recruitment_applications SET status='closed', updated_at=? WHERE status='applied' AND "
+                     "recruitment_id IN (SELECT id FROM recruitment_posts WHERE request_id=? AND status='open')",
+                     (now_db, request_id))
+        conn.execute("UPDATE recruitment_posts SET status='closed', closed_at=? WHERE request_id=? AND status='open'",
+                     (now_db, request_id))
+        conn.execute("UPDATE visit_tokens SET revoked_at=? WHERE request_id=? AND purpose='join' "
+                     "AND revoked_at IS NULL AND consumed_at IS NULL", (now_db, request_id))
+    data = status_dto(conn, _row(conn, request_id))
+    data["can_create_new_request"] = True
+    return data
 
