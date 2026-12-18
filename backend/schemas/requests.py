@@ -107,6 +107,13 @@ class ReviewBody(BaseModel):
         return self
 
 
+class NoShowBody(BaseModel):
+    """REQUEST-NOSHOW. confirm이 true가 아니면 서비스가 400 CONFIRM_REQUIRED로 거절한다."""
+    model_config = ConfigDict(extra="forbid")
+    confirm: StrictBool
+    expected_version: StrictInt = Field(ge=1)
+
+
 class CheckoutBody(BaseModel):
     """condition은 서비스가 CONDITION_REQUIRED로 검증한다(누락·허용 외 값)."""
     model_config = ConfigDict(extra="forbid")
