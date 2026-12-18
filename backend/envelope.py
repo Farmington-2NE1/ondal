@@ -35,8 +35,12 @@ def _meta(request: Request) -> dict:
     return {"request_id": trace_id(request), "server_time": clock.to_api(clock.now())}
 
 
-def ok(request: Request, data) -> JSONResponse:
-    return JSONResponse({"data": data, "meta": _meta(request)})
+def ok(request: Request, data, **meta_extra) -> JSONResponse:
+    """성공 응답. meta_extra로 draft_id/revision/model_mode/need_button_input 등 계약상 선택 meta를 더한다.
+    값이 None인 키는 넣지 않는다(불필요한 null 필드 방지)."""
+    meta = _meta(request)
+    meta.update({key: value for key, value in meta_extra.items() if value is not None})
+    return JSONResponse({"data": data, "meta": meta})
 
 
 def fail(request: Request, status: int, code: str, message: str, details: dict | None = None,
