@@ -1,4 +1,4 @@
-    """세션: opaque Bearer 토큰(DB에는 SHA-256 해시만 저장, 12시간 만료). 토큰/전화번호는 로깅하지 않는다."""
+"""세션: opaque Bearer 토큰(DB에는 SHA-256 해시만 저장, 12시간 만료). 토큰/전화번호는 로깅하지 않는다."""
 from __future__ import annotations
 
 import hashlib
