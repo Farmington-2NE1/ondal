@@ -1,0 +1,37 @@
+import { formatDistance } from '../lib/format'
+import type { OndalCard as OndalCardData } from '../types'
+
+interface Props {
+  ondal: OndalCardData
+  distanceKm?: number
+  /** 추천 이유. 없으면 소개를 보여 준다. */
+  reasons?: string[]
+  badges?: string[]
+}
+
+export function OndalCard({ ondal, distanceKm, reasons, badges = [] }: Props) {
+  const rating = ondal.rating_count > 0 ? `별점 ${ondal.rating_avg.toFixed(1)}` : '아직 평가 없음'
+  return (
+    <div className="flex items-start gap-4 break-keep text-left">
+      {ondal.photo_url ? (
+        <img src={ondal.photo_url} alt="" className="size-16 shrink-0 rounded-full object-cover" />
+      ) : (
+        <span
+          aria-hidden
+          className="grid size-16 shrink-0 place-items-center rounded-full bg-gray-200 font-bold"
+        >
+          {ondal.name[0]}
+        </span>
+      )}
+      <div className="grid gap-1">
+        <p className="font-bold">{ondal.name}</p>
+        <p>
+          {distanceKm !== undefined && `${formatDistance(distanceKm)} · `}
+          {rating} · 온달 지수 {ondal.ondal_index}
+        </p>
+        <p className="text-gray-700">{reasons?.length ? reasons.join(', ') : ondal.intro}</p>
+        {badges.length > 0 && <p className="text-xl text-gray-700">{badges.join(' · ')}</p>}
+      </div>
+    </div>
+  )
+}
