@@ -11,7 +11,7 @@ export function NumberPad({ value, maxLength, disabled, onChange }: Props) {
       key={label}
       type="button"
       disabled={disabled}
-      className={`t-title min-h-[64px] rounded-btn border-4 border-line bg-card font-bold text-ink active:border-primary active:bg-primary-soft disabled:opacity-40 ${className}`}
+      className={`t-title min-h-[64px] rounded-btn border-2 border-line bg-card font-bold text-ink active:border-primary active:bg-primary-soft disabled:opacity-40 ${className}`}
       onClick={() => onChange(next.slice(0, maxLength))}
     >
       {label}

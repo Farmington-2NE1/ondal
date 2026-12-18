@@ -19,7 +19,7 @@ const MODE_TEXT: Record<Location['mode'], string> = {
 export function RequestCard({ request }: { request: RequestDetail }) {
   const { meeting, extra_category, requested_by } = request
   return (
-    <section className="t-body grid gap-3 break-keep rounded-card border-4 border-line bg-card p-5">
+    <section className="t-body grid gap-3 break-keep rounded-card border-2 border-line bg-card p-5">
       <div className="flex items-center justify-between gap-3">
         <h2 className="t-title font-bold">{CATEGORY_LABEL[request.category]}</h2>
         <StatusBadge status={request.status} />

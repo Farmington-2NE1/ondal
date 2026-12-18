@@ -1,5 +1,6 @@
 /** 선형 아이콘(stroke 2). 이모지 대신 쓴다. */
 const PATHS = {
+  home: 'M3 11l9-7 9 7v9H3z M9 20v-6h6v6',
   back: 'M15 18l-6-6 6-6',
   check: 'M5 12l5 5L20 7',
   warn: 'M12 3l10 18H2L12 3z M12 10v5 M12 18h.01',

@@ -16,31 +16,31 @@ export function OndalInfo({ ondal, recommendation }: Props) {
     `온달 지수 ${Math.round(ondal.ondal_index)}`,
   ]
   return (
-    <div className="t-body flex items-start gap-4 text-left">
+    <div className="flex items-center gap-4 text-left">
       {ondal.photo_url ? (
         <img
           src={ondal.photo_url}
           alt=""
-          className="size-16 shrink-0 rounded-full border-4 border-primary object-cover"
+          className="size-16 shrink-0 rounded-full object-cover"
         />
       ) : (
         <span
           aria-hidden
-          className="grid size-16 shrink-0 place-items-center rounded-full border-4 border-primary bg-primary-tint font-bold text-ink"
+          className="grid size-16 shrink-0 place-items-center rounded-full bg-primary-soft text-xl font-extrabold text-primary-pressed"
         >
           {ondal.name[0]}
         </span>
       )}
       <div className="grid gap-1">
-        <p className="font-bold">{ondal.name}</p>
-        <p>{facts.filter(Boolean).join(' · ')}</p>
+        <p className="text-2xl font-bold text-ink">{ondal.name}</p>
+        <p className="t-body">{facts.filter(Boolean).join(' · ')}</p>
         {recommendation ? (
           <>
-            <p>{recommendation.reasons.join(', ')}</p>
-            <p className="text-sub">{recommendation.badges.join(', ')}</p>
+            <p className="t-body">{recommendation.reasons.join(', ')}</p>
+            <p className="t-body text-sub">{recommendation.badges.join(', ')}</p>
           </>
         ) : (
-          <p className="text-sub">{ondal.intro}</p>
+          <p className="t-body text-sub">{ondal.intro}</p>
         )}
       </div>
     </div>

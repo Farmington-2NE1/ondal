@@ -13,9 +13,9 @@ export function RetryMessage({ text, onRetry }: { text: string; onRetry: () => v
   return (
     <div
       role="alert"
-      className="grid gap-4 break-keep rounded-card border-4 border-primary bg-primary-tint p-5 text-center text-ink"
+      className="grid gap-4 break-keep rounded-card border border-line bg-card p-5 text-center text-ink shadow-card"
     >
-      <p className="font-bold">{text}</p>
+      <p className="t-body font-bold">{text}</p>
       <BigButton tone="plain" onClick={onRetry}>
         다시 시도
       </BigButton>
@@ -27,9 +27,9 @@ export function ErrorText({ text }: { text: string | null }) {
   return text ? (
     <p
       role="alert"
-      className="flex items-start gap-2 break-keep rounded-btn border-4 border-primary-pressed bg-primary-tint p-3 font-bold text-ink"
+      className="flex w-full items-center justify-center gap-2 break-keep rounded-[10px] bg-bg p-3 text-center text-[15px] font-bold text-ink"
     >
-      <Icon name="warn" className="mt-0.5 size-6" />
+      <Icon name="warn" className="size-6 shrink-0" />
       <span>{text}</span>
     </p>
   ) : null

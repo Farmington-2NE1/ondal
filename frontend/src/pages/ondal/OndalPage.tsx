@@ -92,7 +92,7 @@ export function OndalPage() {
           {requests && openId && (
             <div
               role="alert"
-              className="grid gap-3 rounded-card border-4 border-primary bg-primary-tint p-5 text-ink"
+              className="grid gap-3 rounded-card border-2 border-primary bg-primary-soft p-5 text-ink"
             >
               <p className="break-keep font-bold">보시던 요청이 취소되었거나 지정이 풀렸어요.</p>
               <BigButton tone="plain" onClick={() => setOpenId(null)}>
@@ -121,13 +121,13 @@ export function OndalPage() {
           <LogoutButton />
         </Screen>
       )}
-      <nav className="sticky bottom-0 mx-auto grid w-full max-w-[420px] grid-cols-3 gap-2 border-t-4 border-primary-pressed bg-primary p-2">
+      <nav className="sticky bottom-0 mx-auto grid w-full max-w-[420px] grid-cols-3 gap-2 border-t-2 border-primary-pressed bg-primary p-2">
         {(Object.keys(TABS) as (keyof typeof TABS)[]).map((key) => (
           <button
             key={key}
             type="button"
             aria-current={tab === key ? 'page' : undefined}
-            className={`t-btn min-h-[56px] rounded-btn border-4 font-bold text-ink ${tab === key ? 'border-primary-pressed bg-white' : 'border-transparent bg-primary-tint'}`}
+            className={`t-btn min-h-[56px] rounded-btn border-2 font-bold text-ink ${tab === key ? 'border-primary-pressed bg-white' : 'border-transparent bg-primary-soft'}`}
             onClick={() => setTab(key)}
           >
             {TABS[key]}

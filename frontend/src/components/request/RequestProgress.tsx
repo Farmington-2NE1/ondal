@@ -46,7 +46,7 @@ export function RequestProgress({ request, status, onChanged, visit_token }: Pro
     <>
       <p
         role="status"
-        className="t-title rounded-card border-4 border-primary bg-primary-tint p-4 text-center font-bold text-ink"
+        className="t-title rounded-card border-2 border-primary bg-primary-soft p-4 text-center font-bold text-ink"
       >
         {progressText(request)}
       </p>
@@ -54,7 +54,7 @@ export function RequestProgress({ request, status, onChanged, visit_token }: Pro
         <NoShowCard request={request} onChanged={onChanged} visit_token={visit_token} />
       )}
       {request.ondal && (
-        <section className="rounded-card border-4 border-line bg-card p-5">
+        <section className="rounded-card border-2 border-line bg-card p-5">
           <OndalInfo ondal={request.ondal} />
         </section>
       )}

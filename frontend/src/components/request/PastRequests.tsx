@@ -22,7 +22,7 @@ export function PastRequests({ senior_id }: { senior_id: string }) {
         ))}
       {past?.length === 0 && <p>아직 없어요.</p>}
       {past?.map((request) => (
-        <article key={request.id} className="grid gap-1 rounded-card border-4 border-line bg-card p-4">
+        <article key={request.id} className="grid gap-1 rounded-card border-2 border-line bg-card p-4">
           <div className="flex items-center justify-between gap-3">
             <b>{CATEGORY_LABEL[request.category]}</b>
             <StatusBadge status={request.status} />

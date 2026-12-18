@@ -6,7 +6,7 @@ import { BigButton } from './BigButton'
 import { RetryMessage } from './messages'
 
 const FIELD =
-  't-body min-h-[56px] w-full rounded-btn border-4 border-line bg-card px-4 text-ink focus:border-primary in-data-[role=elder]:min-h-[68px]'
+  't-body h-12 w-full rounded-btn border-2 border-line bg-white px-[14px] text-left text-ink'
 const LABEL = 't-body grid gap-2 font-bold'
 const OLDEST_YEAR = 1900
 
@@ -100,7 +100,7 @@ export function NoteField({ label, value, maxLength = 500, onChange }: NoteField
       <textarea
         rows={3}
         maxLength={maxLength}
-        className={`${FIELD} py-4`}
+        className="t-body block w-full rounded-btn border-2 border-line bg-white px-[14px] py-3 text-left text-ink"
         value={value}
         onChange={(event) => onChange(event.target.value)}
       />
@@ -168,10 +168,10 @@ interface CheckFieldProps {
 
 export function CheckField({ checked, onChange, children }: CheckFieldProps) {
   return (
-    <label className="t-body flex items-center gap-4 rounded-card border-4 border-line bg-card p-4 has-checked:border-primary has-checked:bg-primary-soft">
+    <label className="t-body flex min-h-[52px] w-full items-center gap-2.5 text-left">
       <input
         type="checkbox"
-        className="size-8 shrink-0 accent-primary-pressed"
+        className="size-[22px] shrink-0 accent-primary-strong"
         checked={checked}
         onChange={(event) => onChange(event.target.checked)}
       />
@@ -193,7 +193,7 @@ export function ChoiceField<T>({ label, value, options, onChange }: ChoiceFieldP
   return (
     <fieldset className="grid gap-2">
       <legend className="t-body mb-2 font-bold">{label}</legend>
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-2.5">
         {options.map((option) => (
           <BigButton
             key={option.label}

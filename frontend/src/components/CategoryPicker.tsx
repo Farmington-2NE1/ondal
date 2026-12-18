@@ -1,5 +1,4 @@
 import { CATEGORIES, CATEGORY_LABEL, type Category } from '../types'
-import { BigButton } from './BigButton'
 
 interface Props {
   value?: Category | null
@@ -11,18 +10,20 @@ interface Props {
 
 export function CategoryPicker({ value, exclude, disabled, onPick }: Props) {
   return (
-    <div className="grid grid-cols-2 gap-3">
+    <div className="grid grid-cols-2 gap-2.5">
       {CATEGORIES.filter((category) => category !== exclude).map((category) => (
-        <BigButton
+        <button
           key={category}
-          tone="plain"
+          type="button"
           aria-pressed={value === category}
           disabled={disabled}
-          className="min-h-[96px] px-2 in-data-[role=elder]:min-h-[96px]"
+          className={`flex h-16 items-center justify-center rounded-btn border-2 px-2 text-center text-[20px] font-bold text-ink disabled:opacity-40 ${
+            value === category ? 'border-primary bg-primary-soft' : 'border-line bg-white'
+          }`}
           onClick={() => onPick(category)}
         >
           {CATEGORY_LABEL[category]}
-        </BigButton>
+        </button>
       ))}
     </div>
   )

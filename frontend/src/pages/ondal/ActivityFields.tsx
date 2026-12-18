@@ -7,7 +7,7 @@ import type { Dong } from '../../types'
 
 const WEEKDAYS = ['월', '화', '수', '목', '금', '토', '일']
 const TIME_FIELD =
-  't-body min-h-[56px] min-w-0 rounded-btn border-4 border-line bg-card px-2 text-ink focus:border-primary'
+  't-body min-h-[56px] min-w-0 rounded-btn border-2 border-line bg-card px-2 text-center text-ink focus:border-primary'
 
 export type ActivityConditions = Omit<AvailabilityInput, 'active'>
 

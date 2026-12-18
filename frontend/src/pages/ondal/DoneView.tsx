@@ -19,9 +19,9 @@ export function DoneView({ request, onBack }: Props) {
     arrived && done ? Math.max(1, Math.round((Date.parse(done) - Date.parse(arrived)) / 60_000)) : null
 
   return (
-    <Screen title="수고하셨어요" onBack={onBack}>
+    <Screen title="수고하셨어요" center onBack={onBack}>
       {minutes !== null && (
-        <p className="t-body rounded-card border-4 border-primary bg-primary-soft p-4 text-center">
+        <p className="t-body rounded-card border-2 border-primary bg-primary-soft p-4 text-center">
           함께한 시간 <b>{minutes}분</b>
         </p>
       )}

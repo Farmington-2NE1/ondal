@@ -62,6 +62,7 @@ export function JoinPage() {
     return (
       <PhoneAuth
         onBack={() => setStep('form')}
+        step={{ now: 3, total: 3 }}
         onVerify={async (verified) => {
           startSession(await joinByVisit(token, { ...verified, ...readForm() }))
           await navigate(ROLE_HOME.elder, { replace: true })
@@ -80,7 +81,7 @@ export function JoinPage() {
   }
   if (info.state !== 'ready') {
     return (
-      <Screen title={`${info.senior_display_name}님, 안녕하세요`}>
+      <Screen title={`${info.senior_display_name}님, 안녕하세요`} center>
         <Notice>{NOT_READY[info.state]}</Notice>
         <BigButton tone="plain" onClick={() => navigate('/')}>
           처음 화면으로
@@ -90,9 +91,9 @@ export function JoinPage() {
   }
   if (step === 'hello') {
     return (
-      <Screen title={`${info.senior_display_name}님, 안녕하세요`}>
+      <Screen title={`${info.senior_display_name}님, 안녕하세요`} center>
         <Notice>온달과 함께 천천히 가입해요. 세 가지만 하면 끝나요.</Notice>
-        <ol className="t-body grid list-decimal gap-3 rounded-card border-4 border-line bg-card py-5 pr-5 pl-12">
+        <ol className="t-body grid list-decimal gap-3 rounded-card border border-line shadow-card bg-card py-5 pr-5 pl-12">
           <li>이름과 주소 쓰기</li>
           <li>동의하기</li>
           <li>휴대폰 번호 확인 {info.phone_hint && `(${info.phone_hint})`}</li>
@@ -113,7 +114,7 @@ export function JoinPage() {
   }
 
   return (
-    <Screen title="내 정보 쓰기" onBack={() => setStep('hello')}>
+    <Screen title="내 정보 쓰기" onBack={() => setStep('hello')} step={{ now: 2, total: 3 }}>
       <form className="grid gap-6 break-keep" onSubmit={submit}>
         <TextField label="이름" maxLength={50} value={name} onChange={setName} />
         <BirthYearField value={birthYear} onChange={setBirthYear} />

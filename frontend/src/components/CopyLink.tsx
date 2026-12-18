@@ -33,7 +33,7 @@ export function CopyLink({ label, done, getPath }: Props) {
         {label}
       </BigButton>
       {message && (
-        <p role="status" className="break-all rounded-btn border-4 border-primary bg-primary-tint p-3 font-bold text-ink">
+        <p role="status" className="break-all rounded-btn border-2 border-primary bg-primary-soft p-3 font-bold text-ink">
           {message}
         </p>
       )}

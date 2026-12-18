@@ -103,7 +103,7 @@ function MapLink({ meeting }: { meeting: Location }) {
   return (
     <div className="t-body grid gap-2 break-keep">
       <a
-        className="t-btn flex min-h-[56px] items-center justify-center rounded-btn border-4 border-primary bg-white px-5 font-bold text-primary-pressed hover:bg-primary-soft"
+        className="t-btn flex min-h-[56px] items-center justify-center rounded-btn border-2 border-primary bg-white px-5 font-bold text-primary-pressed hover:bg-primary-soft"
         href={`https://map.kakao.com/link/map/${name},${meeting.lat},${meeting.lng}`}
         target="_blank"
         rel="noreferrer"

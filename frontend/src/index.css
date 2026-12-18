@@ -1,42 +1,55 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: 'Pretendard', 'Noto Sans KR', system-ui, sans-serif;
+  --font-sans: 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', system-ui, sans-serif;
   --color-primary: #f37321;
   --color-primary-strong: #d9621a;
   --color-primary-pressed: #b4500f;
   --color-primary-soft: #fff3ea;
-  --color-primary-tint: #ffe2cc;
-  --color-bg: #fff8f2;
+  --color-bg: #fafaf8;
   --color-card: #ffffff;
-  --color-line: #f3c9a8;
+  --color-line: #ece8e4;
   --color-ink: #1f1f1f;
   --color-sub: #6b6b6b;
-  --radius-card: 20px;
-  --radius-btn: 16px;
+  --color-moving: #2f80ed;
+  --color-done: #3a3a3a;
+  /* 상태 배지와 정보·안내 박스에만 쓰는 색. */
+  --color-wait-bg: #f1efec;
+  --color-wait-ink: #4a4a4a;
+  --color-info-bg: #eaf2fd;
+  --color-info-ink: #1b5fbf;
+  --color-ok-bg: #e8f6ee;
+  --color-ok-ink: #1e7b45;
+  --radius-card: 16px;
+  --radius-btn: 12px;
+  --shadow-card: 0 1px 2px rgba(31, 31, 31, 0.04);
 }
 
-/* 글자 크기 배율. 어르신 화면(data-role="elder")은 1.3배이고 최소 20px이다. */
+/* 글자 크기는 고정값이다. data-role="elder"(어르신 화면)은 어르신용 크기를 쓴다. */
 :root {
-  --fs: 1;
-  --fs-min: 0px;
+  --size-body: 16px;
+  --size-small: 14px;
+  --size-btn: 16px;
+  --size-title: 22px;
 }
 [data-role='elder'] {
-  --fs: 1.3;
-  --fs-min: 20px;
+  --size-body: 20px;
+  --size-small: 20px;
+  --size-btn: 24px;
+  --size-title: 24px;
 }
 
 @utility t-body {
-  font-size: max(calc(16px * var(--fs)), var(--fs-min));
-}
-@utility t-title {
-  font-size: max(calc(24px * var(--fs)), var(--fs-min));
-}
-@utility t-btn {
-  font-size: max(calc(18px * var(--fs)), var(--fs-min));
+  font-size: var(--size-body);
 }
 @utility t-small {
-  font-size: max(calc(14px * var(--fs)), var(--fs-min));
+  font-size: var(--size-small);
+}
+@utility t-btn {
+  font-size: var(--size-btn);
+}
+@utility t-title {
+  font-size: var(--size-title);
 }
 
 @layer base {
@@ -47,9 +60,19 @@
     word-break: keep-all;
     overflow-wrap: anywhere;
     -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
   button {
     cursor: pointer;
     touch-action: manipulation;
+  }
+  /* 모든 버튼과 입력칸의 포커스. */
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid var(--color-moving);
+    outline-offset: 2px;
   }
 }

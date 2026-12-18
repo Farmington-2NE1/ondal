@@ -8,7 +8,7 @@ export function RequestCard({ request, badge }: { request: RequestDraft; badge?:
   const { meeting, need_car, need_wheelchair, notes, extra_category } = request
   const needs = [need_car && '차량', need_wheelchair && '휠체어'].filter(Boolean).join(', ')
   return (
-    <section className="t-body grid gap-2 rounded-card border-4 border-line bg-card p-5">
+    <section className="t-body grid gap-2 rounded-card border-2 border-line bg-card p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <b className="t-title">{CATEGORY_LABEL[request.category]}</b>
         {badge}

@@ -14,7 +14,7 @@ export function LinkProblem({ error, text, onRetry }: Props) {
   if (!error) return <Loading />
   if (error instanceof ApiRequestError && error.status === 404) {
     return (
-      <div className="t-body mx-auto grid w-full max-w-[420px] flex-1 content-center p-5">
+      <div className="t-body mx-auto flex min-h-screen w-full max-w-[420px] flex-col justify-center px-5">
         <Notice role="alert" warn>
           {text}
         </Notice>

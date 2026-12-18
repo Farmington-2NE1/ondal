@@ -27,7 +27,7 @@ export function JoinHelp({ request: { id, senior } }: { request: RequestDetail }
     )
   }
   return (
-    <section className="t-body grid gap-4 break-keep rounded-card border-4 border-line bg-card p-5">
+    <section className="t-body grid gap-4 break-keep rounded-card border border-line shadow-card bg-card p-5">
       <h2 className="t-btn font-bold">가입 도와주기</h2>
       <ErrorText text={error} />
       {joinUrl ? (
@@ -37,7 +37,7 @@ export function JoinHelp({ request: { id, senior } }: { request: RequestDetail }
             href={joinUrl}
             target="_blank"
             rel="noreferrer"
-            className="t-btn grid min-h-[56px] place-items-center rounded-btn border-4 border-primary-pressed bg-primary-strong px-5 font-bold text-white hover:bg-primary-pressed"
+            className="t-btn grid min-h-[56px] place-items-center rounded-btn border-2 border-primary-pressed bg-primary-strong px-5 font-bold text-white hover:bg-primary-pressed"
           >
             이 기기에서 열기
           </a>

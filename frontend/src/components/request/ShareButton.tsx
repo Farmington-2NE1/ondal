@@ -32,7 +32,7 @@ export function ShareButton({ request_id }: { request_id: string }) {
       {message && (
         <p
           role="status"
-          className="t-body break-all rounded-btn border-4 border-primary bg-primary-tint p-3 font-bold text-ink"
+          className="t-body break-all rounded-btn border-2 border-primary bg-primary-soft p-3 font-bold text-ink"
         >
           {message}
         </p>

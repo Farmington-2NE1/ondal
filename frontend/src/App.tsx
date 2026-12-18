@@ -15,8 +15,8 @@ import { ROLE_HOME } from './types'
 
 export function App() {
   return (
-    // 넓은 화면에서도 휴대폰 너비로 보여 준다.
-    <div className="mx-auto flex min-h-dvh max-w-md flex-col bg-white text-2xl text-gray-900">
+    // 넓은 화면에서도 휴대폰 너비(420px) 한 줄로 보여 준다.
+    <div className="mx-auto flex min-h-dvh max-w-[420px] flex-col">
       <SessionProvider>
         <Routes>
           <Route element={<GuestOnly />}>

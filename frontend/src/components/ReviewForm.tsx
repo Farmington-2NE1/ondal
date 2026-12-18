@@ -52,7 +52,7 @@ export function ReviewForm({ requestId, direction, otherName, onDone }: Props) {
             type="button"
             aria-pressed={stars === value}
             aria-label={`${value}점`}
-            className={`grid size-14 place-items-center rounded-btn border-4 ${stars && value <= stars ? 'border-primary bg-primary-tint text-primary-pressed' : 'border-line bg-card text-sub'}`}
+            className={`grid size-14 place-items-center rounded-btn border-2 ${stars && value <= stars ? 'border-primary bg-primary-soft text-primary-pressed' : 'border-line bg-card text-sub'}`}
             onClick={() => setStars(value)}
           >
             <Icon name="star" className="size-8" filled={stars !== null && value <= stars} />

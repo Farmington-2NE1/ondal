@@ -29,12 +29,12 @@ export function VisitStatusPage() {
     )
   }
   return (
-    <Screen title={`${elderName(data.request.senior)} 첫 방문`}>
+    <Screen title={`${elderName(data.request.senior)} 첫 방문`} onBack={() => (window.history.length <= 1 ? navigate('/') : navigate(-1))}>
       {error && (
         <Notice warn>연결이 잠시 끊겼어요. 마지막으로 받은 내용이에요.</Notice>
       )}
       <VisitBody visit={data} token={token} refresh={refresh} />
-      <div className="mt-auto grid gap-4 border-t-4 border-line pt-5">
+      <div className="mt-auto grid gap-4 border-t-2 border-line pt-5">
         <Notice warn>이 주소를 아는 사람은 신청을 취소할 수도 있어요. 나만 보관해 주세요.</Notice>
         <CopyLink
           label="이 화면 주소 복사하기"

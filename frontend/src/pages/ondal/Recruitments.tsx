@@ -59,7 +59,7 @@ function Post({ post, applied, refresh, onApplied }: PostProps) {
     })
 
   return (
-    <section className="t-body grid gap-2 break-keep rounded-card border-4 border-line bg-card p-5">
+    <section className="t-body grid gap-2 break-keep rounded-card border border-line shadow-card bg-card p-5">
       <h2 className="t-title font-bold">{CATEGORY_LABEL[post.category]}</h2>
       <p>{formatDateTime(post.scheduled_at)}</p>
       <p>
