@@ -13,7 +13,7 @@ from backend.envelope import ApiError
 from backend.models.db import transaction
 from backend.schemas.ondals import AvailabilityBody
 from backend.services import clock, matching
-from backend.services.dto import ondal_card, ondal_profile_dto
+from backend.services.dto import ondal_card, ondal_profile_dto, request_detail
 from backend.services.permissions import Actor, forbidden, not_found, ondal_profile_id, senior_relation
 
 MAX_SLOTS = 56
@@ -45,6 +45,19 @@ def get_profile(conn: sqlite3.Connection, actor: Actor, ondal_id: str) -> dict:
     if _manages_assigned_senior(conn, actor, ondal_id):
         return ondal_card(conn, ondal_id)  # phone·위치·좌표 없는 제한 카드
     raise forbidden()
+
+
+def get_ondal_requests(conn: sqlite3.Connection, actor: Actor, ondal_id: str) -> list[dict]:
+    """ONDAL-REQUESTS: 이 온달에게 지정된 요청 목록(본인 ondal Bearer만)."""
+    if ondal_profile_id(conn, actor) != ondal_id:
+        raise forbidden()
+    rows = conn.execute(
+        "SELECT * FROM help_requests WHERE ondal_id=? ORDER BY created_at ASC", (ondal_id,)).fetchall()
+    out = []
+    for r in rows:
+        s = conn.execute("SELECT * FROM seniors WHERE id=?", (r["senior_id"],)).fetchone()
+        out.append(request_detail(conn, r, s, for_ondal=True))
+    return out
 
 
 def invalid_availability(reason: str, **extra) -> ApiError:
