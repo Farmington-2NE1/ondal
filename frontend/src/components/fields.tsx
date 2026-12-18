@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useState, type InputHTMLAttributes } from 'react'
+import { useCallback, useEffect, useState, type InputHTMLAttributes, type ReactNode } from 'react'
 import { listDongs } from '../api/address'
 import { formatPhone, onlyDigits } from '../lib/phone'
 import type { Dong } from '../types'
+import { BigButton } from './BigButton'
 import { RetryMessage } from './messages'
 
 const FIELD = 'min-h-16 w-full rounded-2xl border-2 border-gray-500 bg-white px-4'
@@ -113,11 +114,19 @@ export interface AddressValue {
 
 interface AddressFieldsProps {
   label?: string
+  detailLabel?: string
+  placeholder?: string
   value: AddressValue
   onChange: (value: AddressValue) => void
 }
 
-export function AddressFields({ label = '사는 동', value, onChange }: AddressFieldsProps) {
+export function AddressFields({
+  label = '사는 동',
+  detailLabel = '나머지 주소',
+  placeholder = '예: 은행나무길 12',
+  value,
+  onChange,
+}: AddressFieldsProps) {
   const [dongs, setDongs] = useState<Dong[]>([])
   const [failed, setFailed] = useState(false)
   const load = useCallback(() => {
@@ -139,12 +148,61 @@ export function AddressFields({ label = '사는 동', value, onChange }: Address
         }
       />
       <TextField
-        label="나머지 주소"
-        placeholder="예: 은행나무길 12"
+        label={detailLabel}
+        placeholder={placeholder}
         maxLength={150}
         value={value.detail}
         onChange={(detail) => onChange({ ...value, detail })}
       />
     </>
+  )
+}
+
+interface CheckFieldProps {
+  checked: boolean
+  onChange: (checked: boolean) => void
+  children: ReactNode
+}
+
+export function CheckField({ checked, onChange, children }: CheckFieldProps) {
+  return (
+    <label className="flex items-center gap-4 rounded-2xl border-2 border-gray-400 p-5">
+      <input
+        type="checkbox"
+        className="size-8 shrink-0"
+        checked={checked}
+        onChange={(event) => onChange(event.target.checked)}
+      />
+      <span>{children}</span>
+    </label>
+  )
+}
+
+interface ChoiceFieldProps<T> {
+  label: string
+  /** 아직 고르지 않았으면 undefined */
+  value: T | undefined
+  options: { value: T; label: string }[]
+  onChange: (value: T) => void
+}
+
+/** 큰 버튼 가운데 하나를 고른다. */
+export function ChoiceField<T>({ label, value, options, onChange }: ChoiceFieldProps<T>) {
+  return (
+    <fieldset className="grid gap-2">
+      <legend className="mb-2">{label}</legend>
+      <div className="grid grid-cols-2 gap-3">
+        {options.map((option) => (
+          <BigButton
+            key={option.label}
+            tone={option.value === value ? 'primary' : 'plain'}
+            aria-pressed={option.value === value}
+            onClick={() => onChange(option.value)}
+          >
+            {option.label}
+          </BigButton>
+        ))}
+      </div>
+    </fieldset>
   )
 }

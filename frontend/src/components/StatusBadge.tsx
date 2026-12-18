@@ -11,8 +11,8 @@ const COLOR: Record<Status, string> = {
 
 export function StatusBadge({ status }: { status: Status }) {
   return (
-    <span className={`shrink-0 rounded-full px-4 py-1 text-xl font-bold ${COLOR[status]}`}>
-      {STATUS_LABEL[status]}
+    <span className={`shrink-0 rounded-full px-4 py-1 text-xl font-bold ${COLOR[status] ?? COLOR.canceled}`}>
+      {STATUS_LABEL[status] ?? '확인 중'}
     </span>
   )
 }

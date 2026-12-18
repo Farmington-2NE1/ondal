@@ -2,8 +2,10 @@ import { useEffect, useState } from 'react'
 import { listDemoAccounts } from '../../api/auth'
 import { useSession } from '../../auth/SessionProvider'
 import { PhoneAuth } from '../../components/phoneAuth/PhoneAuth'
-import { Screen } from '../../components/Screen'
-import { ROLE_LABEL, type DemoAccount, type Role, type SignupRequired } from '../../types'
+import type { DemoAccount, Role, SignupRequired } from '../../types'
+import { ElderSignup } from '../elder/ElderSignup'
+import { GuardianSignup } from '../guardian/GuardianSignup'
+import { OndalSignup } from '../ondal/OndalSignup'
 
 /** 로그인이 되면 GuestOnly가 역할 홈으로 보낸다. */
 export function LoginForm({ role, onBack }: { role: Role; onBack: () => void }) {
@@ -17,12 +19,10 @@ export function LoginForm({ role, onBack }: { role: Role; onBack: () => void }) 
   }, [role])
 
   if (signup) {
-    // G2에서 역할별 가입 폼(AUTH-REGISTER)으로 바꾼다.
-    return (
-      <Screen title="처음 오셨네요" onBack={onBack}>
-        <p>{ROLE_LABEL[signup.role]} 가입 화면은 아직 준비 중이에요.</p>
-      </Screen>
-    )
+    const props = { ticket: signup.signup_ticket, onBack }
+    if (signup.role === 'elder') return <ElderSignup {...props} />
+    if (signup.role === 'ondal') return <OndalSignup {...props} />
+    if (signup.role === 'guardian') return <GuardianSignup {...props} />
   }
 
   return (
