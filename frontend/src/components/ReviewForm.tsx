@@ -4,6 +4,7 @@ import { useAction } from '../hooks/useAction'
 import type { ReviewDirection, ReviewTag } from '../types'
 import { BigButton } from './BigButton'
 import { CheckField } from './care/CheckField'
+import { Icon } from './Icon'
 import { ErrorText } from './messages'
 
 const TAG_LABEL: Record<ReviewTag, string> = {
@@ -42,7 +43,7 @@ export function ReviewForm({ requestId, direction, otherName, onDone }: Props) {
     })
 
   return (
-    <div className="grid gap-5 break-keep">
+    <div className="t-body grid gap-5 break-keep">
       <p className="text-center font-bold">{otherName}, 함께한 시간은 어떠셨어요?</p>
       <div role="group" aria-label="별점" className="flex justify-center gap-1">
         {[1, 2, 3, 4, 5].map((value) => (
@@ -51,10 +52,10 @@ export function ReviewForm({ requestId, direction, otherName, onDone }: Props) {
             type="button"
             aria-pressed={stars === value}
             aria-label={`${value}점`}
-            className={`size-14 text-5xl leading-none ${stars && value <= stars ? 'text-amber-600' : 'text-gray-400'}`}
+            className={`grid size-14 place-items-center rounded-btn border-4 ${stars && value <= stars ? 'border-primary bg-primary-tint text-primary-pressed' : 'border-line bg-card text-sub'}`}
             onClick={() => setStars(value)}
           >
-            ★
+            <Icon name="star" className="size-8" filled={stars !== null && value <= stars} />
           </button>
         ))}
       </div>
@@ -63,7 +64,7 @@ export function ReviewForm({ requestId, direction, otherName, onDone }: Props) {
           {(Object.keys(TAG_LABEL) as ReviewTag[]).map((tag) => (
             <BigButton
               key={tag}
-              tone={tags.includes(tag) ? 'primary' : 'plain'}
+              tone="plain"
               aria-pressed={tags.includes(tag)}
               className="px-2"
               onClick={() =>

@@ -26,7 +26,7 @@ export function CancelRequest({ request, onChanged, visit_token }: Props) {
     )
   }
   return (
-    <section className="grid gap-3 rounded-2xl border-2 border-gray-400 p-5">
+    <section className="t-body grid gap-3 rounded-card border-4 border-line bg-card p-5">
       <p className="text-center font-bold">정말 취소할까요?</p>
       <BigButton
         disabled={pending}
@@ -53,7 +53,7 @@ export function NoShowCard({ request, onChanged, visit_token }: Props) {
   const { run, pending, error } = useAction(onChanged)
 
   return (
-    <section className="grid gap-3 rounded-2xl border-4 border-gray-900 p-5">
+    <section className="t-body grid gap-3 rounded-card border-4 border-primary bg-primary-tint p-5 text-ink">
       <p className="font-bold">온달이 약속보다 30분 넘게 늦고 있어요.</p>
       <ErrorText text={error} />
       {waiting ? (

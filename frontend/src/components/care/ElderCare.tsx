@@ -5,6 +5,7 @@ import { useStatusToast } from '../../hooks/useStatusToast'
 import type { RequestDetail, Status } from '../../types'
 import { BigButton } from '../BigButton'
 import { Loading, RetryMessage } from '../messages'
+import { Notice } from '../Notice'
 import { Screen } from '../Screen'
 import { CurrentRequest } from './CurrentRequest'
 import { PastRequests } from './PastRequests'
@@ -74,9 +75,7 @@ export function ElderCare({ seniorId, name, requestedBy, onBack, footer }: Props
       <Screen title={name} onBack={onBack}>
         {!requests && (error ? <RetryMessage text={error.message} onRetry={refresh} /> : <Loading />)}
         {requests && error && (
-          <p role="status" className="break-keep font-bold text-amber-800">
-            연결이 잠시 끊겼어요. 마지막으로 받은 내용이에요.
-          </p>
+          <Notice warn>연결이 잠시 끊겼어요. 마지막으로 받은 내용이에요.</Notice>
         )}
         {requests && !current && (
           <>

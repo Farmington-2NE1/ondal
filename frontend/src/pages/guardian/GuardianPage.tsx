@@ -6,6 +6,7 @@ import { ElderCare } from '../../components/care/ElderCare'
 import { elderName } from '../../components/care/shared'
 import { LogoutButton } from '../../components/LogoutButton'
 import { ErrorText, Loading, RetryMessage } from '../../components/messages'
+import { Notice } from '../../components/Notice'
 import { Screen } from '../../components/Screen'
 import { useAction } from '../../hooks/useAction'
 import { useLive } from '../../hooks/useLive'
@@ -53,28 +54,26 @@ export function GuardianPage() {
       {!connections &&
         (error ? <RetryMessage text={error.message} onRetry={refresh} /> : <Loading />)}
       {connections && error && (
-        <p role="status" className="break-keep font-bold text-amber-800">
-          연결이 잠시 끊겼어요. 마지막으로 받은 내용이에요.
-        </p>
+        <Notice warn>연결이 잠시 끊겼어요. 마지막으로 받은 내용이에요.</Notice>
       )}
-      {connections?.length === 0 && <p>연결된 어르신이 없어요.</p>}
+      {connections?.length === 0 && <p className="t-body text-sub">연결된 어르신이 없어요.</p>}
       {connections?.map((connection) =>
         connection.status === 'approved' ? (
           <button
             key={connection.id}
             type="button"
-            className="grid gap-1 break-keep rounded-2xl border-2 border-gray-900 p-5 text-left"
+            className="t-body grid gap-1 break-keep rounded-card border-4 border-primary bg-primary-soft p-5 text-left hover:bg-primary-tint"
             onClick={() => setOpenId(connection.id)}
           >
-            <span className="font-bold">{nameOf(connection)}</span>
+            <span className="t-btn font-bold">{nameOf(connection)}</span>
             <span>{connection.relation} · 진행 상황 보기</span>
           </button>
         ) : (
           <section
             key={connection.id}
-            className="grid gap-1 break-keep rounded-2xl border-2 border-gray-300 p-5"
+            className="t-body grid gap-1 break-keep rounded-card border-4 border-line bg-card p-5"
           >
-            <h2 className="font-bold">{nameOf(connection)}</h2>
+            <h2 className="t-btn font-bold">{nameOf(connection)}</h2>
             <p>{STATUS_TEXT[connection.status]}</p>
           </section>
         ),
@@ -106,7 +105,7 @@ function Disconnect({ connection, refresh }: DisconnectProps) {
     )
   }
   return (
-    <section className="grid gap-3 break-keep rounded-2xl border-2 border-gray-500 p-5">
+    <section className="t-body grid gap-3 break-keep rounded-card border-4 border-line bg-card p-5">
       <p className="text-center font-bold">연결을 끊을까요? 다시 보려면 어르신이 또 승인하셔야 해요.</p>
       <ErrorText text={error} />
       <BigButton

@@ -1,5 +1,6 @@
 import { ApiRequestError } from '../../api/client'
 import { Loading, RetryMessage } from '../messages'
+import { Notice } from '../Notice'
 
 interface Props {
   error: Error | null
@@ -13,9 +14,11 @@ export function LinkProblem({ error, text, onRetry }: Props) {
   if (!error) return <Loading />
   if (error instanceof ApiRequestError && error.status === 404) {
     return (
-      <p role="alert" className="break-keep p-10 text-center">
-        {text}
-      </p>
+      <div className="t-body mx-auto grid w-full max-w-[420px] flex-1 content-center p-5">
+        <Notice role="alert" warn>
+          {text}
+        </Notice>
+      </div>
     )
   }
   return <RetryMessage text={error.message} onRetry={onRetry} />

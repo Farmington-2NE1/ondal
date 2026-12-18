@@ -6,7 +6,7 @@ export function LogoutButton({ note }: { note?: string }) {
   const { logout } = useSession()
   return (
     <div className="mt-auto pt-5 text-center">
-      {note && <p className="text-xl text-gray-700">{note}</p>}
+      {note && <p className="t-small text-sub">{note}</p>}
       <BigButton tone="quiet" onClick={logout}>
         로그아웃
       </BigButton>

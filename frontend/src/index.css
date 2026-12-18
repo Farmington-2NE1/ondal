@@ -1,8 +1,49 @@
 @import 'tailwindcss';
 
+@theme {
+  --font-sans: 'Pretendard', 'Noto Sans KR', system-ui, sans-serif;
+  --color-primary: #f37321;
+  --color-primary-strong: #d9621a;
+  --color-primary-pressed: #b4500f;
+  --color-primary-soft: #fff3ea;
+  --color-primary-tint: #ffe2cc;
+  --color-bg: #fff8f2;
+  --color-card: #ffffff;
+  --color-line: #f3c9a8;
+  --color-ink: #1f1f1f;
+  --color-sub: #6b6b6b;
+  --radius-card: 20px;
+  --radius-btn: 16px;
+}
+
+/* 글자 크기 배율. 어르신 화면(data-role="elder")은 1.3배이고 최소 20px이다. */
+:root {
+  --fs: 1;
+  --fs-min: 0px;
+}
+[data-role='elder'] {
+  --fs: 1.3;
+  --fs-min: 20px;
+}
+
+@utility t-body {
+  font-size: max(calc(16px * var(--fs)), var(--fs-min));
+}
+@utility t-title {
+  font-size: max(calc(24px * var(--fs)), var(--fs-min));
+}
+@utility t-btn {
+  font-size: max(calc(18px * var(--fs)), var(--fs-min));
+}
+@utility t-small {
+  font-size: max(calc(14px * var(--fs)), var(--fs-min));
+}
+
 @layer base {
   body {
-    background: var(--color-gray-200);
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
     word-break: keep-all;
     overflow-wrap: anywhere;
     -webkit-tap-highlight-color: transparent;

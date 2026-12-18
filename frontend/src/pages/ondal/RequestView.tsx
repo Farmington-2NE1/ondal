@@ -4,6 +4,7 @@ import { BigButton } from '../../components/BigButton'
 import { RequestCard } from '../../components/care/RequestCard'
 import { elderName } from '../../components/care/shared'
 import { ErrorText } from '../../components/messages'
+import { Notice } from '../../components/Notice'
 import { Screen } from '../../components/Screen'
 import { useAction } from '../../hooks/useAction'
 import { formatTime } from '../../lib/format'
@@ -70,22 +71,16 @@ function Answer({ request, ondalId, timeOverlap, refresh, onBack }: Props) {
 
   if (acceptedVersion === version) {
     return (
-      <p role="status" className="text-center font-bold">
-        수락했어요. 화면을 새로 불러오고 있어요…
-      </p>
+      <Notice className="justify-center text-center">수락했어요. 화면을 새로 불러오고 있어요…</Notice>
     )
   }
   return (
     <>
       <ErrorText text={error} />
       {request.selected_at && (
-        <p className="break-keep">
-          {formatTime(acceptUntil(request.selected_at))}까지 수락하지 않으면 지정이 풀려요.
-        </p>
+        <Notice>{formatTime(acceptUntil(request.selected_at))}까지 수락하지 않으면 지정이 풀려요.</Notice>
       )}
-      {timeOverlap && (
-        <p className="break-keep font-bold text-amber-800">이미 맡은 요청과 시간이 겹쳐요.</p>
-      )}
+      {timeOverlap && <Notice warn>이미 맡은 요청과 시간이 겹쳐요.</Notice>}
       <EtaPicker
         scheduledAt={request.scheduled_at}
         submitLabel="수락할게요"
@@ -100,20 +95,22 @@ function Answer({ request, ondalId, timeOverlap, refresh, onBack }: Props) {
 }
 
 function MapLink({ meeting }: { meeting: Location }) {
-  if (meeting.lat === null || meeting.lng === null) return <p>지도 위치는 확인할 수 없어요.</p>
+  if (meeting.lat === null || meeting.lng === null) {
+    return <p className="t-body text-sub">지도 위치는 확인할 수 없어요.</p>
+  }
   const name = encodeURIComponent('만나는 곳')
   const exact = meeting.coordinate_source === 'geocoded' || meeting.coordinate_source === 'gps'
   return (
-    <div className="break-keep">
+    <div className="t-body grid gap-2 break-keep">
       <a
-        className="flex min-h-12 items-center font-bold underline"
+        className="t-btn flex min-h-[56px] items-center justify-center rounded-btn border-4 border-primary bg-white px-5 font-bold text-primary-pressed hover:bg-primary-soft"
         href={`https://map.kakao.com/link/map/${name},${meeting.lat},${meeting.lng}`}
         target="_blank"
         rel="noreferrer"
       >
         지도에서 위치 보기
       </a>
-      {!exact && <p>지도 위치는 시연용 대표 위치라 실제와 다를 수 있어요.</p>}
+      {!exact && <p className="t-small text-sub">지도 위치는 시연용 대표 위치라 실제와 다를 수 있어요.</p>}
     </div>
   )
 }

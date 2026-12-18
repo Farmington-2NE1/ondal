@@ -9,6 +9,7 @@ import { BigButton } from '../BigButton'
 import { CategoryPicker } from '../CategoryPicker'
 import { AddressFields, NoteField, SelectField, type AddressValue } from '../fields'
 import { ErrorText, Loading, RetryMessage } from '../messages'
+import { Notice } from '../Notice'
 import { Screen } from '../Screen'
 import { CheckField } from './CheckField'
 import { DURATIONS, newId, toScheduledAt } from './shared'
@@ -89,7 +90,7 @@ export function ProxyRequestForm({ seniorId, requestedBy, onBack, onCreated }: P
         <SelectField label="얼마나" options={DURATIONS} value={duration} onChange={setDuration} />
         <div className="grid gap-3">
           <p>어디서</p>
-          {!elsewhere && <p className="font-bold">어르신 댁 ({home.address})</p>}
+          {!elsewhere && <Notice>어르신 댁 ({home.address})</Notice>}
           <CheckField checked={elsewhere} onChange={setElsewhere}>
             다른 곳에서 만나요
           </CheckField>

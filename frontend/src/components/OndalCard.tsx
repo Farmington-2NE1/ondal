@@ -12,13 +12,17 @@ interface Props {
 export function OndalCard({ ondal, distanceKm, reasons, badges = [] }: Props) {
   const rating = ondal.rating_count > 0 ? `별점 ${ondal.rating_avg.toFixed(1)}` : '아직 평가 없음'
   return (
-    <div className="flex items-start gap-4 break-keep text-left">
+    <div className="t-body flex items-start gap-4 break-keep text-left">
       {ondal.photo_url ? (
-        <img src={ondal.photo_url} alt="" className="size-16 shrink-0 rounded-full object-cover" />
+        <img
+          src={ondal.photo_url}
+          alt=""
+          className="size-16 shrink-0 rounded-full border-4 border-primary object-cover"
+        />
       ) : (
         <span
           aria-hidden
-          className="grid size-16 shrink-0 place-items-center rounded-full bg-gray-200 font-bold"
+          className="grid size-16 shrink-0 place-items-center rounded-full border-4 border-primary bg-primary-tint font-bold text-ink"
         >
           {ondal.name[0]}
         </span>
@@ -29,8 +33,8 @@ export function OndalCard({ ondal, distanceKm, reasons, badges = [] }: Props) {
           {distanceKm !== undefined && `${formatDistance(distanceKm)} · `}
           {rating} · 온달 지수 {ondal.ondal_index}
         </p>
-        <p className="text-gray-700">{reasons?.length ? reasons.join(', ') : ondal.intro}</p>
-        {badges.length > 0 && <p className="text-xl text-gray-700">{badges.join(' · ')}</p>}
+        <p className="text-sub">{reasons?.length ? reasons.join(', ') : ondal.intro}</p>
+        {badges.length > 0 && <p className="text-sub">{badges.join(' · ')}</p>}
       </div>
     </div>
   )

@@ -2,6 +2,7 @@ import { useParams } from 'react-router'
 import { getSharedRequest } from '../../api/requests'
 import { LinkProblem } from '../../components/care/LinkProblem'
 import { CONDITION_LABEL } from '../../components/care/shared'
+import { Notice } from '../../components/Notice'
 import { Screen } from '../../components/Screen'
 import { StatusBadge } from '../../components/StatusBadge'
 import { StatusTimeline } from '../../components/StatusTimeline'
@@ -31,26 +32,24 @@ export function SharePage() {
   return (
     <Screen title="도움 진행 상황">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="font-bold">{CATEGORY_LABEL[request.category]}</h2>
+        <h2 className="t-title font-bold">{CATEGORY_LABEL[request.category]}</h2>
         <StatusBadge status={status} />
       </div>
-      <p>{formatDateTime(request.scheduled_at)}</p>
+      <p className="t-body">{formatDateTime(request.scheduled_at)}</p>
       {request.ondal_display_name && (
-        <p>
+        <p className="t-body">
           {request.ondal_display_name} 온달이 함께해요.
           {request.badges.length > 0 && ` (${request.badges.join(', ')})`}
         </p>
       )}
       {(status === 'accepted' || status === 'moving') && eta_at && (
-        <p className="break-keep font-bold">{formatDateTime(eta_at)} 도착 예정이에요.</p>
+        <Notice>{formatDateTime(eta_at)} 도착 예정이에요.</Notice>
       )}
       <StatusTimeline times={request.times} />
-      {request.condition && <p>어르신 상태: {CONDITION_LABEL[request.condition]}</p>}
-      {error && (
-        <p role="status" className="break-keep font-bold text-amber-800">
-          연결이 잠시 끊겼어요. 마지막으로 받은 내용이에요.
-        </p>
+      {request.condition && (
+        <p className="t-body">어르신 상태: {CONDITION_LABEL[request.condition]}</p>
       )}
+      {error && <Notice warn>연결이 잠시 끊겼어요. 마지막으로 받은 내용이에요.</Notice>}
     </Screen>
   )
 }

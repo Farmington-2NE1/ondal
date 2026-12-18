@@ -61,7 +61,7 @@ export function ChooseOndal({ request: { id, version }, onChanged, visit_token }
           key={option.ondal.id}
           type="button"
           disabled={pending}
-          className={`rounded-2xl p-5 disabled:opacity-40 ${index === 0 ? 'border-4 border-gray-900' : 'border-2 border-gray-400'}`}
+          className={`rounded-card border-4 p-5 disabled:opacity-40 ${index === 0 ? 'border-primary bg-primary-soft' : 'border-line bg-card'}`}
           onClick={() =>
             run(async () => {
               await assignOndal(id, option.ondal.id, version, 'recommendation', { visit_token })
@@ -73,7 +73,7 @@ export function ChooseOndal({ request: { id, version }, onChanged, visit_token }
           <OndalInfo ondal={option.ondal} recommendation={option} />
         </button>
       ))}
-      <p className="text-xl text-gray-700">거리는 어르신 댁에서부터의 어림값이에요.</p>
+      <p className="t-small text-sub">거리는 어르신 댁에서부터의 어림값이에요.</p>
       <ErrorText text={error} />
     </div>
   )

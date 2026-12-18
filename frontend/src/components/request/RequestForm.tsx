@@ -6,6 +6,7 @@ import { BigButton } from '../BigButton'
 import { CategoryPicker } from '../CategoryPicker'
 import { AddressFields, ChoiceField, NoteField, SelectField, type AddressValue } from '../fields'
 import { ErrorText } from '../messages'
+import { Notice } from '../Notice'
 import { Screen } from '../Screen'
 import { completeDraft, type RequestDraft } from './draft'
 
@@ -90,8 +91,8 @@ export function RequestForm({
     { value: false, label: '괜찮아요' },
   ]
   return (
-    <Screen title={title} onBack={onBack}>
-      {notice && <p>{notice}</p>}
+    <Screen title={title} role="elder" onBack={onBack}>
+      {notice && <Notice>{notice}</Notice>}
       <form
         className="grid gap-6"
         // 무엇이든 고치면 지난 오류 문구를 지운다.
@@ -131,7 +132,7 @@ export function RequestForm({
           ]}
           onChange={setPlace}
         />
-        {place === 'home' && <p>{home.address}</p>}
+        {place === 'home' && <Notice>{home.address}</Notice>}
         {place === 'other' && (
           <AddressFields
             label="어느 동인가요?"
@@ -160,7 +161,7 @@ export function RequestForm({
           onChange={setNotes}
         />
         <ErrorText text={error} />
-        <BigButton type="submit" className="min-h-20">
+        <BigButton type="submit" className="min-h-[80px]">
           다음
         </BigButton>
       </form>

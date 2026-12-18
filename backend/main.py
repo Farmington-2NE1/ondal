@@ -10,6 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from backend.config import Settings, load_settings
 from backend.envelope import register_handlers
+from backend.routes import ai as ai_routes
 from backend.routes import auth as auth_routes
 from backend.routes import requests as request_routes
 from backend.routes import seniors as senior_routes
@@ -34,6 +35,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(auth_routes.router)
     app.include_router(senior_routes.router)
     app.include_router(request_routes.router)
+    app.include_router(ai_routes.router)
     return app
 
 

@@ -8,9 +8,9 @@ export function RequestCard({ request, badge }: { request: RequestDraft; badge?:
   const { meeting, need_car, need_wheelchair, notes, extra_category } = request
   const needs = [need_car && '차량', need_wheelchair && '휠체어'].filter(Boolean).join(', ')
   return (
-    <section className="grid gap-2 rounded-2xl border-2 border-gray-400 p-5">
+    <section className="t-body grid gap-2 rounded-card border-4 border-line bg-card p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <b className="text-3xl">{CATEGORY_LABEL[request.category]}</b>
+        <b className="t-title">{CATEGORY_LABEL[request.category]}</b>
         {badge}
       </div>
       {extra_category && <p>함께 부탁할 일: {CATEGORY_LABEL[extra_category]}</p>}
@@ -18,7 +18,7 @@ export function RequestCard({ request, badge }: { request: RequestDraft; badge?:
       <p>{formatMinutes(request.duration_minutes)} 동안</p>
       <p>{meeting.address}</p>
       {meeting.coordinate_source === 'unknown' && (
-        <p className="text-xl text-gray-700">이곳까지의 거리는 확인할 수 없어요.</p>
+        <p className="t-small text-sub">이곳까지의 거리는 확인할 수 없어요.</p>
       )}
       <p>{needs ? `${needs} 필요` : '차량과 휠체어는 필요 없어요'}</p>
       {notes && <p>전할 말: {notes}</p>}
