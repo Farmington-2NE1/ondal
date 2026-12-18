@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sqlite3
 from datetime import timedelta
 
@@ -13,6 +14,7 @@ from backend.services import clock
 # event_logs 상태 이벤트 -> Request.times 키 (selected는 상태가 아니므로 제외)
 STATE_EVENTS = {"request_confirmed": "waiting", "accepted": "accepted", "moving": "moving",
                 "arrived": "arrived", "done": "done", "canceled": "canceled"}
+CONTACT_STAGES = ("accepted", "moving", "arrived")  # 온달-어르신 연락처 교환이 허용되는 단계
 NO_SHOW_GRACE = timedelta(minutes=30)
 
 
@@ -66,12 +68,25 @@ def ondal_card_dict(row, name: str, experience: dict[str, int]) -> dict:
             "category_experience": experience}
 
 
-def ondal_card(conn: sqlite3.Connection, ondal_id: str) -> dict | None:
-    row = conn.execute("SELECT o.*, u.name AS user_name FROM ondals o JOIN users u ON u.id=o.user_id WHERE o.id=?",
-                       (ondal_id,)).fetchone()
+def ondal_card(conn: sqlite3.Connection, ondal_id: str, with_phone: bool = False) -> dict | None:
+    """온달 카드(location/주소/좌표 없음). with_phone은 연락 허용 단계(CONTACT_STAGES)의 요청 관리권자 DTO에만 켠다."""
+    row = conn.execute("SELECT o.*, u.name AS user_name, u.phone AS user_phone "
+                       "FROM ondals o JOIN users u ON u.id=o.user_id WHERE o.id=?", (ondal_id,)).fetchone()
     if row is None:
         return None
-    return ondal_card_dict(row, row["user_name"], category_experience(conn, [ondal_id])[ondal_id])
+    card = ondal_card_dict(row, row["user_name"], category_experience(conn, [ondal_id])[ondal_id])
+    if with_phone:
+        card["phone"] = row["user_phone"]
+    return card
+
+
+def ondal_profile_dto(conn: sqlite3.Connection, row) -> dict:
+    """온달 본인 프로필(Ondal). row는 ondals.* + user_name. phone은 비공개라 싣지 않고 타인에게는 쓰지 않는다."""
+    card = ondal_card_dict(row, row["user_name"], category_experience(conn, [row["id"]])[row["id"]])
+    card.update(user_id=row["user_id"], birth_year=row["birth_year"], active=bool(row["active"]),
+                location=location_dto(row["dong_code"], row["address"], row["lat"], row["lng"],
+                                      row["coordinate_source"]))
+    return card
 
 
 def times_for(conn: sqlite3.Connection, request_id: str) -> dict:
@@ -88,7 +103,47 @@ def arrived_place(row) -> dict | None:
     return {"lat": row["arrived_lat"], "lng": row["arrived_lng"]}
 
 
+def mask_name(name: str | None) -> str:
+    """'샘플어르신01' -> '샘○어르신'. 첫 글자와 3번째 글자부터만 남기고 끝 숫자는 지운다."""
+    if not name:
+        return "○"
+    return re.sub(r"\d+$", "", f"{name[0]}○{name[2:]}")
+
+
+def _senior_for_ondal(row, senior_row) -> dict:
+    """지정 온달용 어르신 DTO. waiting 등 연락 비허용 단계는 가린 이름만, accepted~arrived는 필요한 연락처만.
+
+    생년·비상연락처·사용자/센터/도우미 id·집 주소/좌표는 싣지 않고, 위치는 요청의 만남 장소만 쓴다."""
+    if row["status"] not in CONTACT_STAGES:
+        return {"id": senior_row["id"], "display_name": mask_name(senior_row["name"])}
+    return {"id": senior_row["id"], "user_id": None, "name": senior_row["name"], "birth_year": None,
+            "contact_phone": senior_row["contact_phone"],
+            "location": location_dto(row["meeting_dong_code"], row["meeting_address"], row["meeting_lat"],
+                                     row["meeting_lng"], row["meeting_coordinate_source"], row["meeting_mode"]),
+            "disability": None, "emergency_contact": None, "signup_path": senior_row["signup_path"],
+            "registered_center_id": None, "join_helper_id": None, "consented_at": None}
+
+
 def request_dto(conn: sqlite3.Connection, row, senior_row) -> dict:
+    """요청 관리권자(본인/승인 보호자/등록센터/관리토큰)용 RequestDetail."""
+    return request_detail(conn, row, senior_row, for_ondal=False)
+
+
+def request_detail(conn: sqlite3.Connection, row, senior_row, for_ondal: bool) -> dict:
+    """RequestDetail. for_ondal=True면 지정 온달용 축소 DTO(senior 가림/연락처 단계별, created_by_user_id/ondal 제외)."""
+    detail = _request_base(conn, row)
+    if for_ondal:
+        detail["created_by_user_id"] = None
+        detail["senior"] = _senior_for_ondal(row, senior_row)
+        detail["ondal"] = None
+    else:
+        detail["senior"] = senior_dto(senior_row)
+        detail["ondal"] = (ondal_card(conn, row["ondal_id"], row["status"] in CONTACT_STAGES)
+                           if row["ondal_id"] else None)
+    return detail
+
+
+def _request_base(conn: sqlite3.Connection, row) -> dict:
     return {"id": row["id"], "senior_id": row["senior_id"], "ondal_id": row["ondal_id"],
             "requested_by": row["requested_by"], "created_by_user_id": row["created_by_user_id"],
             "category": row["category"], "scheduled_at": api_time(row["scheduled_at"]),
@@ -100,12 +155,11 @@ def request_dto(conn: sqlite3.Connection, row, senior_row) -> dict:
             "created_at": api_time(row["created_at"]), "selected_at": api_time(row["selected_at"]),
             "eta_at": api_time(row["eta_at"]), "times": times_for(conn, row["id"]), "arrived_place": arrived_place(row),
             "condition": row["condition"], "memo": row["memo"], "cancel_reason": row["cancel_reason"],
-            "draft_id": row["draft_id"], "senior": senior_dto(senior_row),
-            "ondal": ondal_card(conn, row["ondal_id"]) if row["ondal_id"] else None}
+            "draft_id": row["draft_id"]}
 
 
 def status_dto(conn: sqlite3.Connection, row) -> dict:
-    """계약의 RequestStatus. 10분 미수락 자동 해제 preflight는 REQUEST-STATUS 구현 때 추가한다."""
+    """계약의 RequestStatus(읽기 전용). 10분 미수락 해제 preflight는 lifecycle.release_if_timed_out이 먼저 수행한다."""
     exclusions = [e for e in loads(row["exclusions_json"], []) if isinstance(e, dict)]
     no_show = False
     if row["status"] in ("accepted", "moving") and row["eta_at"]:

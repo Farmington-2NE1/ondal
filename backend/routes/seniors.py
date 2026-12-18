@@ -7,9 +7,16 @@ from fastapi import APIRouter, Depends, Request
 
 from backend.envelope import ok
 from backend.routes.deps import current_actor, get_conn
+from backend.schemas.seniors import SeniorCreate
 from backend.services import requests as request_service
+from backend.services import senior_register
 
 router = APIRouter(prefix="/api/seniors")
+
+
+@router.post("")
+def senior_create(body: SeniorCreate, request: Request, actor=Depends(current_actor), conn=Depends(get_conn)):
+    return ok(request, senior_register.register(conn, actor, body))
 
 
 @router.get("/{senior_id}")
