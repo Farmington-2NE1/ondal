@@ -13,7 +13,7 @@ from dataclasses import dataclass
 
 from backend.envelope import ApiError
 
-SELF, GUARDIAN, CENTER, VISIT_TOKEN = "self", "guardian", "center", "visit_token"
+SELF, GUARDIAN, CENTER, VISIT_TOKEN, ONDAL = "self", "guardian", "center", "visit_token", "ondal"
 _REQUESTED_BY = {SELF: "elder", GUARDIAN: "guardian", CENTER: "center"}
 
 
@@ -71,6 +71,63 @@ def require_request_access(conn: sqlite3.Connection, actor: Actor, request_id: s
     if relation is None:
         raise forbidden()
     return req, senior, relation
+
+
+def _ondal_profile_id(conn: sqlite3.Connection, actor: Actor) -> str | None:
+    user = actor.user
+    if user is None or user["role"] != "ondal":
+        return None
+    row = conn.execute("SELECT id FROM ondals WHERE user_id=?", (user["id"],)).fetchone()
+    return None if row is None else row["id"]
+
+
+def require_request_view(conn: sqlite3.Connection, actor: Actor, request_id: str):
+    """REQUEST-DETAIL/STATUS 조회 권한: (request, senior, relation). 관리권자 또는 지정 온달(relation=ONDAL).
+
+    공개 share 토큰은 Actor를 만들지 않으므로 여기까지 오지 못한다(401)."""
+    req = conn.execute("SELECT * FROM help_requests WHERE id=?", (request_id,)).fetchone()
+    if req is None:
+        raise not_found()
+    senior = conn.execute("SELECT * FROM seniors WHERE id=?", (req["senior_id"],)).fetchone()
+    relation = senior_relation(conn, actor, senior)
+    if relation is None and req["ondal_id"] is not None and req["ondal_id"] == _ondal_profile_id(conn, actor):
+        relation = ONDAL
+    if relation is None and actor.visit_request_id is not None and actor.visit_request_id == request_id:
+        relation = VISIT_TOKEN
+    if relation is None:
+        raise forbidden()
+    return req, senior, relation
+
+
+def ondal_profile_id(conn: sqlite3.Connection, actor: Actor) -> str | None:
+    """Bearer 세션의 온달 프로필 id(ondals.id). 온달이 아니면 None."""
+    return _ondal_profile_id(conn, actor)
+
+
+def require_participant(conn: sqlite3.Connection, actor: Actor, request_id: str):
+    """REQUEST-REVIEW 참여자: (request, senior, direction). 참여 어르신 본인 -> elder_to_ondal,
+    지정 온달 본인 -> ondal_to_elder. 보호자/센터 대리 평가는 금지(403)."""
+    req = conn.execute("SELECT * FROM help_requests WHERE id=?", (request_id,)).fetchone()
+    if req is None:
+        raise not_found()
+    senior = conn.execute("SELECT * FROM seniors WHERE id=?", (req["senior_id"],)).fetchone()
+    if senior_relation(conn, actor, senior) == SELF:
+        return req, senior, "elder_to_ondal"
+    profile_id = _ondal_profile_id(conn, actor)
+    if profile_id is not None and req["ondal_id"] == profile_id:
+        return req, senior, "ondal_to_elder"
+    raise forbidden()
+
+
+def require_assigned_ondal(conn: sqlite3.Connection, actor: Actor, request_id: str) -> str:
+    """상태 변경(수락/출발/도착/ETA/완료) 권한: 이 요청에 지정된 온달 Bearer 본인. ondals.id(profile_id)를 반환한다."""
+    req = conn.execute("SELECT ondal_id FROM help_requests WHERE id=?", (request_id,)).fetchone()
+    if req is None:
+        raise not_found()
+    profile_id = _ondal_profile_id(conn, actor)
+    if profile_id is None or req["ondal_id"] != profile_id:
+        raise forbidden()
+    return profile_id
 
 
 def require_consent(actor: Actor, relation: str) -> None:

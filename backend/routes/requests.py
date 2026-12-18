@@ -5,11 +5,12 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, Request
 
-from backend.envelope import ok
+from backend.envelope import ApiError, ok
 from backend.routes.deps import current_actor, get_conn
-from backend.schemas.requests import RequestCreate, SelectRequest
+from backend.schemas.requests import (AdvanceBody, CancelBody, CheckoutBody, EtaBody, RejectBody, RequestCreate,
+                                      ReviewBody, SelectRequest)
+from backend.services import lifecycle, request_actions, selection, sharing
 from backend.services import requests as request_service
-from backend.services import selection
 
 router = APIRouter(prefix="/api/requests")
 
@@ -17,6 +18,57 @@ router = APIRouter(prefix="/api/requests")
 @router.post("")
 def create_request(body: RequestCreate, request: Request, actor=Depends(current_actor), conn=Depends(get_conn)):
     return ok(request, request_service.create_request(conn, actor, body))
+
+
+@router.get("/{request_id}")
+def detail(request_id: UUID, request: Request, actor=Depends(current_actor), conn=Depends(get_conn)):
+    return ok(request, lifecycle.get_detail(conn, actor, str(request_id)))
+
+
+@router.get("/{request_id}/status")
+def status(request_id: UUID, request: Request, actor=Depends(current_actor), conn=Depends(get_conn)):
+    return ok(request, lifecycle.get_status(conn, actor, str(request_id)))
+
+
+@router.patch("/{request_id}/status")
+def advance(request_id: UUID, body: AdvanceBody, request: Request, actor=Depends(current_actor),
+            conn=Depends(get_conn)):
+    data, extra = lifecycle.advance(conn, actor, str(request_id), body)
+    return ok(request, data, **extra)
+
+
+@router.patch("/{request_id}/eta")
+def eta(request_id: UUID, body: EtaBody, request: Request, actor=Depends(current_actor), conn=Depends(get_conn)):
+    return ok(request, lifecycle.update_eta(conn, actor, str(request_id), body))
+
+
+@router.patch("/{request_id}/checkout")
+def checkout(request_id: UUID, body: CheckoutBody, request: Request, actor=Depends(current_actor),
+             conn=Depends(get_conn)):
+    return ok(request, lifecycle.checkout(conn, actor, str(request_id), body))
+
+
+@router.post("/{request_id}/reject")
+def reject(request_id: UUID, body: RejectBody, request: Request, actor=Depends(current_actor), conn=Depends(get_conn)):
+    return ok(request, request_actions.reject(conn, actor, str(request_id), body))
+
+
+@router.patch("/{request_id}/cancel")
+def cancel(request_id: UUID, body: CancelBody, request: Request, actor=Depends(current_actor), conn=Depends(get_conn)):
+    return ok(request, request_actions.cancel(conn, actor, str(request_id), body))
+
+
+@router.post("/{request_id}/reviews")
+def review(request_id: UUID, body: ReviewBody, request: Request, actor=Depends(current_actor), conn=Depends(get_conn)):
+    return ok(request, request_actions.review(conn, actor, str(request_id), body))
+
+
+@router.post("/{request_id}/share-token")
+def share_token(request_id: UUID, request: Request, body: dict | None = None, actor=Depends(current_actor),
+                conn=Depends(get_conn)):
+    if body:  # 계약 요청 본문은 {} 이다. 알 수 없는 필드는 400
+        raise ApiError(400, "VALIDATION_ERROR", "요청 본문은 비어 있어야 합니다.")
+    return ok(request, sharing.issue_share_token(conn, actor, str(request_id)))
 
 
 @router.get("/{request_id}/recommendations")

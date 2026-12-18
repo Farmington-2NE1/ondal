@@ -69,6 +69,33 @@ def _complete(conn: sqlite3.Connection, user, role: str, phone: str, challenge_i
     return {"result": "signup_required", "signup_ticket": ticket, "role": role, "expires_in": SIGNUP_TTL_SECONDS}
 
 
+def verify_challenge(conn: sqlite3.Connection, challenge_id: str, phone: str, code: str, demo_mode: bool) -> None:
+    """인증번호만 검증한다(세션/티켓 없음). 현장 가입(JOIN-SUBMIT)이 쓴다.
+
+    자기 트랜잭션을 연다 — 실패 횟수 증가가 커밋돼야 하기 때문이다. 성공하면 그 challenge를 소진한다.
+    """
+    _check_phone(phone)
+    now = clock.now()
+    failure: ApiError | None = None
+    with transaction(conn):
+        ch = conn.execute("SELECT * FROM auth_challenges WHERE id=?", (challenge_id,)).fetchone()
+        if ch is None or ch["verified_at"] is not None or ch["expires_at"] <= db_time(now):
+            raise ApiError(400, "CHALLENGE_EXPIRED", "인증번호가 만료되었거나 이미 사용되었습니다. 다시 요청해 주세요.")
+        if ch["phone"] != phone:
+            raise ApiError(400, "VALIDATION_ERROR", "인증 요청과 다른 번호입니다.", {"field": "phone"})
+        if ch["failures"] >= MAX_FAILURES:
+            raise ApiError(429, "CODE_ATTEMPTS_EXCEEDED", "인증번호 입력 횟수를 초과했습니다. 다시 요청해 주세요.")
+        if demo_mode and hmac.compare_digest(code.encode("utf-8"), DEMO_CODE.encode("utf-8")):
+            conn.execute("UPDATE auth_challenges SET verified_at=?, consumed_at=? WHERE id=?",
+                         (db_time(now), db_time(now), challenge_id))
+            return
+        failures = ch["failures"] + 1
+        conn.execute("UPDATE auth_challenges SET failures=? WHERE id=?", (failures, challenge_id))
+        failure = ApiError(401, "INVALID_CODE", "인증번호가 올바르지 않습니다.",
+                           {"remaining_attempts": MAX_FAILURES - failures})
+    raise failure
+
+
 def login(conn: sqlite3.Connection, role: str, phone: str, code: str, challenge_id: str, demo_mode: bool) -> dict:
     _check_phone(phone)
     now = clock.now()

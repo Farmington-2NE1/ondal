@@ -1,4 +1,4 @@
-"""라우트 공통 의존성: 요청별 DB 연결, Bearer 세션 검증."""
+"""라우트 공통 의존성: 요청별 DB 연결, Bearer 세션 검증, X-Visit-Token(관리토큰)."""
 from __future__ import annotations
 
 from fastapi import Depends, Request
@@ -6,6 +6,7 @@ from fastapi import Depends, Request
 from backend.envelope import ApiError
 from backend.models.db import connect
 from backend.services import session as session_service
+from backend.services import tokens as token_service
 from backend.services.permissions import Actor
 
 
@@ -24,11 +25,21 @@ def current_session(request: Request, conn=Depends(get_conn)) -> dict:
 
 
 def current_actor(request: Request, conn=Depends(get_conn)) -> Actor:
-    """권한 검사용 Actor. Bearer 세션 기반.
+    """권한 검사용 Actor.
 
-    확장 자리(G2): X-Visit-Token만 보낸 경우 토큰을 검증해 Actor(user=None, visit_request_id=...)를 돌려준다.
-    Bearer와 X-Visit-Token을 동시에 보내면 400(common_spec). 지금은 방문 토큰을 지원하지 않아 401이다.
+    - Bearer 세션: user 행을 채운다.
+    - X-Visit-Token(관리토큰): user=None, visit_request_id=그 요청 하나로 제한한다. 목적이 manage인 토큰만 쓴다.
+    - 둘을 동시에 보내면 400(common_spec). 만료·폐기·목적 불일치는 401이다.
     """
-    if request.headers.get("x-visit-token") and request.headers.get("authorization"):
+    visit_token = request.headers.get("x-visit-token")
+    authorization = request.headers.get("authorization")
+    if visit_token and authorization:
         raise ApiError(400, "VALIDATION_ERROR", "Bearer와 X-Visit-Token은 동시에 보낼 수 없습니다.")
-    return Actor(user=session_service.authenticate(conn, request.headers.get("authorization")))
+    if visit_token:
+        row = token_service.lookup(conn, visit_token, "manage")
+        if row is None:
+            raise ApiError(401, "UNAUTHENTICATED", "관리 링크가 만료되었거나 올바르지 않습니다.", None,
+                           {"WWW-Authenticate": "Bearer"})
+        return Actor(user=None, visit_request_id=row["request_id"])
+    return Actor(user=session_service.authenticate(conn, authorization))
+
