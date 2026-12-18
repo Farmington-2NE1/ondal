@@ -14,6 +14,7 @@ import {
   type AddressValue,
 } from '../../components/fields'
 import { ErrorText } from '../../components/messages'
+import { Notice } from '../../components/Notice'
 import { PhoneAuth } from '../../components/phoneAuth/PhoneAuth'
 import { Screen } from '../../components/Screen'
 import { useAction } from '../../hooks/useAction'
@@ -80,7 +81,7 @@ export function JoinPage() {
   if (info.state !== 'ready') {
     return (
       <Screen title={`${info.senior_display_name}님, 안녕하세요`}>
-        <p className="break-keep">{NOT_READY[info.state]}</p>
+        <Notice>{NOT_READY[info.state]}</Notice>
         <BigButton tone="plain" onClick={() => navigate('/')}>
           처음 화면으로
         </BigButton>
@@ -90,13 +91,13 @@ export function JoinPage() {
   if (step === 'hello') {
     return (
       <Screen title={`${info.senior_display_name}님, 안녕하세요`}>
-        <p className="break-keep">온달과 함께 천천히 가입해요. 세 가지만 하면 끝나요.</p>
-        <ol className="grid list-decimal gap-3 pl-8">
+        <Notice>온달과 함께 천천히 가입해요. 세 가지만 하면 끝나요.</Notice>
+        <ol className="t-body grid list-decimal gap-3 rounded-card border-4 border-line bg-card py-5 pr-5 pl-12">
           <li>이름과 주소 쓰기</li>
           <li>동의하기</li>
           <li>휴대폰 번호 확인 {info.phone_hint && `(${info.phone_hint})`}</li>
         </ol>
-        <BigButton className="min-h-24 text-3xl" onClick={() => setStep('form')}>
+        <BigButton className="min-h-[96px]" onClick={() => setStep('form')}>
           시작하기
         </BigButton>
       </Screen>

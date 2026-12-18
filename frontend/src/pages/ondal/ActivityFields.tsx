@@ -6,7 +6,8 @@ import { RetryMessage } from '../../components/messages'
 import type { Dong } from '../../types'
 
 const WEEKDAYS = ['월', '화', '수', '목', '금', '토', '일']
-const TIME_FIELD = 'min-h-14 min-w-0 rounded-xl border-2 border-gray-500 px-2 text-xl'
+const TIME_FIELD =
+  't-body min-h-[56px] min-w-0 rounded-btn border-4 border-line bg-card px-2 text-ink focus:border-primary'
 
 export type ActivityConditions = Omit<AvailabilityInput, 'active'>
 
@@ -45,8 +46,8 @@ export function ActivityFields({ value, onChange }: Props) {
 
   return (
     <>
-      <fieldset className="grid gap-1">
-        <legend className="mb-2 font-bold">활동할 동</legend>
+      <fieldset className="t-body grid gap-1">
+        <legend className="t-btn mb-2 font-bold">활동할 동</legend>
         {failed && <RetryMessage text="동 목록을 불러오지 못했어요." onRetry={load} />}
         {dongs.map(({ code, name }) => (
           <CheckField
@@ -65,8 +66,8 @@ export function ActivityFields({ value, onChange }: Props) {
           </CheckField>
         ))}
       </fieldset>
-      <fieldset className="grid gap-1">
-        <legend className="mb-2 font-bold">활동할 요일과 시간</legend>
+      <fieldset className="t-body grid gap-1">
+        <legend className="t-btn mb-2 font-bold">활동할 요일과 시간</legend>
         {WEEKDAYS.map((day, weekday) => {
           const slot = value.slots.find((s) => s.weekday === weekday)
           const others = value.slots.filter((s) => s.weekday !== weekday)

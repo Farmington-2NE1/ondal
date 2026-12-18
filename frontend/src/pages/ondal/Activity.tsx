@@ -11,6 +11,7 @@ import { BigButton } from '../../components/BigButton'
 import { CONDITION_LABEL } from '../../components/care/shared'
 import { NoteField } from '../../components/fields'
 import { ErrorText } from '../../components/messages'
+import { Notice } from '../../components/Notice'
 import { useAction } from '../../hooks/useAction'
 import { formatDateTime } from '../../lib/format'
 import { formatPhone } from '../../lib/phone'
@@ -34,9 +35,9 @@ export function Activity(props: Props) {
       {(status === 'accepted' || status === 'moving') && (
         <>
           {eta_at && (
-            <p role="status" className="break-keep text-center font-bold">
+            <Notice className="justify-center text-center">
               {formatDateTime(eta_at)} 도착 예정이에요.
-            </p>
+            </Notice>
           )}
           {status === 'accepted' ? <Depart {...props} /> : <Arrive {...props} />}
           <ChangeEta {...props} />
@@ -62,10 +63,10 @@ function CallElder({ request: { senior } }: { request: RequestDetail }) {
   return (
     <a
       href={`tel:${contact.phone}`}
-      className="grid min-h-16 place-items-center break-keep rounded-2xl border-2 border-gray-500 px-5 py-3 text-center font-bold"
+      className="t-btn grid min-h-[56px] place-items-center break-keep rounded-btn border-4 border-primary bg-white px-5 py-3 text-center font-bold text-primary-pressed hover:bg-primary-soft"
     >
       <span>{contact.name}께 전화하기</span>
-      <span className="text-xl font-normal">{formatPhone(contact.phone)}</span>
+      <span className="t-body font-normal">{formatPhone(contact.phone)}</span>
     </a>
   )
 }
@@ -149,9 +150,9 @@ function Arrive({ request, ondalId, refresh }: Props) {
   if (farPlace) {
     return (
       <>
-        <p role="alert" className="break-keep font-bold">
+        <Notice role="alert" warn>
           만나는 곳에서 500m 넘게 떨어져 있어요. 도착하신 게 맞나요?
-        </p>
+        </Notice>
         <ErrorText text={error} />
         <BigButton
           disabled={pending}
@@ -181,12 +182,12 @@ function Finish({ request, ondalId, refresh }: Props) {
   const { run, pending, error } = useAction(refresh)
   return (
     <>
-      <fieldset className="grid gap-3">
-        <legend className="mb-2 font-bold">어르신 상태는 어떠셨어요?</legend>
+      <fieldset className="t-body grid gap-3">
+        <legend className="t-btn mb-2 font-bold">어르신 상태는 어떠셨어요?</legend>
         {(Object.keys(CONDITION_LABEL) as Condition[]).map((key) => (
           <BigButton
             key={key}
-            tone={condition === key ? 'primary' : 'plain'}
+            tone="plain"
             aria-pressed={condition === key}
             disabled={pending}
             onClick={() => setCondition(key)}
@@ -196,9 +197,7 @@ function Finish({ request, ondalId, refresh }: Props) {
         ))}
       </fieldset>
       {condition === 'danger' && (
-        <p role="status" className="break-keep font-bold text-amber-800">
-          자동으로 연락하지 않아요. 급하면 119나 보호자에게 바로 전화해 주세요.
-        </p>
+        <Notice warn>자동으로 연락하지 않아요. 급하면 119나 보호자에게 바로 전화해 주세요.</Notice>
       )}
       <NoteField
         label="어르신 상태 메모 (선택, 보호자와 주민센터에 보여요)"

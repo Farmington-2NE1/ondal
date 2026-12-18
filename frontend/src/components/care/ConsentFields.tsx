@@ -26,8 +26,8 @@ export function ConsentFields({ value, needsLocation = false, onChange }: Props)
     </CheckField>
   )
   return (
-    <fieldset className="grid gap-3">
-      <legend className="mb-2 font-bold">동의하기</legend>
+    <fieldset className="t-body grid gap-3">
+      <legend className="t-btn mb-2 font-bold">동의하기</legend>
       {field('privacy', '(필수) 개인정보를 모으고 쓰는 것에 동의해요.')}
       {field('matching_share', '(필수) 도움을 연결할 때 필요한 정보를 상대에게 보여 줘요.')}
       {needsLocation && field('location_activity', '(필수) 도착 확인에 내 위치를 써요.')}

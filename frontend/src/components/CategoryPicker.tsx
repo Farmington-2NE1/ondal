@@ -15,10 +15,10 @@ export function CategoryPicker({ value, exclude, disabled, onPick }: Props) {
       {CATEGORIES.filter((category) => category !== exclude).map((category) => (
         <BigButton
           key={category}
-          tone={value === category ? 'primary' : 'plain'}
+          tone="plain"
           aria-pressed={value === category}
           disabled={disabled}
-          className="min-h-24 px-2"
+          className="min-h-[96px] px-2 in-data-[role=elder]:min-h-[96px]"
           onClick={() => onPick(category)}
         >
           {CATEGORY_LABEL[category]}

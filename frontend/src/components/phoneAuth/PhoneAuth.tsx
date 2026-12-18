@@ -3,9 +3,10 @@ import { checkCode, sendCode } from '../../api/auth'
 import { ApiRequestError } from '../../api/client'
 import { useAction } from '../../hooks/useAction'
 import { formatPhone, isPhone } from '../../lib/phone'
-import type { CodeChallenge, DemoAccount } from '../../types'
+import type { CodeChallenge, DemoAccount, Role } from '../../types'
 import { BigButton } from '../BigButton'
 import { ErrorText } from '../messages'
+import { Notice } from '../Notice'
 import { Screen } from '../Screen'
 import { NumberPad } from './NumberPad'
 
@@ -19,6 +20,8 @@ export interface VerifiedPhone {
 
 interface Props {
   initialPhone?: string
+  /** 화면 역할. elder면 글자가 커진다. 안 주면 기본 크기다. */
+  role?: Role
   /** 누르면 번호를 채워 주는 시연용 계정 */
   demoAccounts?: DemoAccount[]
   onBack: () => void
@@ -27,7 +30,7 @@ interface Props {
 }
 
 /** 휴대폰 번호 → 인증번호. 로그인과 현장 가입이 함께 쓴다. */
-export function PhoneAuth({ initialPhone = '', demoAccounts = [], onBack, onVerify }: Props) {
+export function PhoneAuth({ initialPhone = '', role, demoAccounts = [], onBack, onVerify }: Props) {
   const [phone, setPhone] = useState(initialPhone)
   const [code, setCode] = useState('')
   const [challenge, setChallenge] = useState<CodeChallenge | null>(null)
@@ -62,8 +65,11 @@ export function PhoneAuth({ initialPhone = '', demoAccounts = [], onBack, onVeri
 
   if (!challenge) {
     return (
-      <Screen title="휴대폰 번호를 눌러 주세요" onBack={onBack}>
-        <output aria-label="휴대폰 번호" className="min-h-12 text-center text-3xl font-bold">
+      <Screen title="휴대폰 번호를 눌러 주세요" role={role} onBack={onBack}>
+        <output
+          aria-label="휴대폰 번호"
+          className="t-title min-h-12 rounded-card border-4 border-line bg-card p-3 text-center font-bold"
+        >
           {formatPhone(phone)}
         </output>
         <ErrorText text={error} />
@@ -72,15 +78,15 @@ export function PhoneAuth({ initialPhone = '', demoAccounts = [], onBack, onVeri
           인증번호 받기
         </BigButton>
         {demoAccounts.length > 0 && (
-          <section className="grid gap-2 border-t-2 border-gray-200 pt-4 text-xl">
-            <h2 className="text-gray-700">시연용 계정</h2>
+          <section className="t-body grid gap-2 border-t-4 border-line pt-4">
+            <h2 className="text-sub">시연용 계정</h2>
             <div className="flex flex-wrap gap-2">
               {demoAccounts.map((account) => (
                 <button
                   key={account.phone}
                   type="button"
                   disabled={pending}
-                  className="min-h-12 rounded-xl border-2 border-gray-400 px-4"
+                  className="t-btn min-h-[56px] rounded-btn border-4 border-primary bg-white px-4 font-bold text-primary-pressed disabled:opacity-40"
                   onClick={() => setPhone(account.phone)}
                 >
                   {account.name}
@@ -94,7 +100,7 @@ export function PhoneAuth({ initialPhone = '', demoAccounts = [], onBack, onVeri
   }
 
   return (
-    <Screen title="인증번호 4자리를 눌러 주세요" onBack={() => setChallenge(null)}>
+    <Screen title="인증번호 4자리를 눌러 주세요" role={role} onBack={() => setChallenge(null)}>
       <p>
         {challenge.demo_code
           ? `시연용 인증번호는 ${challenge.demo_code}이에요. 문자는 가지 않아요.`
@@ -102,12 +108,12 @@ export function PhoneAuth({ initialPhone = '', demoAccounts = [], onBack, onVeri
       </p>
       <output
         aria-label="인증번호"
-        className="min-h-12 text-center text-4xl font-bold tracking-[0.5em]"
+        className="t-title min-h-12 rounded-card border-4 border-line bg-card p-3 text-center font-bold tracking-[0.5em]"
       >
         {code.padEnd(CODE_LENGTH, '·')}
       </output>
       <ErrorText text={error} />
-      {locked && <p>인증번호를 다시 받아 주세요.</p>}
+      {locked && <Notice warn>인증번호를 다시 받아 주세요.</Notice>}
       <NumberPad
         value={code}
         maxLength={CODE_LENGTH}

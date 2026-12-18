@@ -1,17 +1,21 @@
 import { STATUS_LABEL, type Status } from '../types'
 
 const COLOR: Record<Status, string> = {
-  waiting: 'bg-amber-100 text-amber-900',
-  accepted: 'bg-sky-100 text-sky-900',
-  moving: 'bg-indigo-100 text-indigo-900',
-  arrived: 'bg-violet-100 text-violet-900',
-  done: 'bg-green-100 text-green-900',
-  canceled: 'bg-gray-200 text-gray-800',
+  waiting: 'border-line bg-card text-ink',
+  accepted: 'border-primary bg-primary-tint text-ink',
+  moving: 'border-primary-pressed bg-primary text-ink',
+  arrived: 'border-primary-pressed bg-primary-strong text-white',
+  done: 'border-ink bg-ink text-white',
+  canceled: 'border-sub bg-white text-sub',
 }
+
+const UNKNOWN = 'border-sub bg-white text-sub'
 
 export function StatusBadge({ status }: { status: Status }) {
   return (
-    <span className={`shrink-0 rounded-full px-4 py-1 text-xl font-bold ${COLOR[status] ?? COLOR.canceled}`}>
+    <span
+      className={`t-small shrink-0 rounded-full border-4 px-3 py-0.5 font-bold ${COLOR[status] ?? UNKNOWN}`}
+    >
       {STATUS_LABEL[status] ?? '확인 중'}
     </span>
   )

@@ -19,9 +19,9 @@ const MODE_TEXT: Record<Location['mode'], string> = {
 export function RequestCard({ request }: { request: RequestDetail }) {
   const { meeting, extra_category, requested_by } = request
   return (
-    <section className="grid gap-3 break-keep rounded-2xl border-2 border-gray-500 p-5">
+    <section className="t-body grid gap-3 break-keep rounded-card border-4 border-line bg-card p-5">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="font-bold">{CATEGORY_LABEL[request.category]}</h2>
+        <h2 className="t-title font-bold">{CATEGORY_LABEL[request.category]}</h2>
         <StatusBadge status={request.status} />
       </div>
       <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
@@ -42,7 +42,7 @@ export function RequestCard({ request }: { request: RequestDetail }) {
 function Row({ label, value }: { label: string; value: string }) {
   return (
     <>
-      <dt className="text-gray-700">{label}</dt>
+      <dt className="text-sub">{label}</dt>
       <dd className="font-bold">{value}</dd>
     </>
   )

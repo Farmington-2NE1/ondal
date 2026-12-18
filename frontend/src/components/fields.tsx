@@ -5,7 +5,9 @@ import type { Dong } from '../types'
 import { BigButton } from './BigButton'
 import { RetryMessage } from './messages'
 
-const FIELD = 'min-h-16 w-full rounded-2xl border-2 border-gray-500 bg-white px-4'
+const FIELD =
+  't-body min-h-[56px] w-full rounded-btn border-4 border-line bg-card px-4 text-ink focus:border-primary in-data-[role=elder]:min-h-[68px]'
+const LABEL = 't-body grid gap-2 font-bold'
 const OLDEST_YEAR = 1900
 
 interface TextFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'onChange'> {
@@ -16,7 +18,7 @@ interface TextFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'on
 
 export function TextField({ label, onChange, ...props }: TextFieldProps) {
   return (
-    <label className="grid gap-2">
+    <label className={LABEL}>
       {label}
       <input className={FIELD} onChange={(event) => onChange(event.target.value)} {...props} />
     </label>
@@ -69,7 +71,7 @@ interface SelectFieldProps {
 
 export function SelectField({ label, value, options, empty, onChange }: SelectFieldProps) {
   return (
-    <label className="grid gap-2">
+    <label className={LABEL}>
       {label}
       <select className={FIELD} value={value} onChange={(event) => onChange(event.target.value)}>
         {empty && <option value="">{empty}</option>}
@@ -93,7 +95,7 @@ interface NoteFieldProps {
 
 export function NoteField({ label, value, maxLength = 500, onChange }: NoteFieldProps) {
   return (
-    <label className="grid gap-2">
+    <label className={LABEL}>
       {label}
       <textarea
         rows={3}
@@ -166,10 +168,10 @@ interface CheckFieldProps {
 
 export function CheckField({ checked, onChange, children }: CheckFieldProps) {
   return (
-    <label className="flex items-center gap-4 rounded-2xl border-2 border-gray-400 p-5">
+    <label className="t-body flex items-center gap-4 rounded-card border-4 border-line bg-card p-4 has-checked:border-primary has-checked:bg-primary-soft">
       <input
         type="checkbox"
-        className="size-8 shrink-0"
+        className="size-8 shrink-0 accent-primary-pressed"
         checked={checked}
         onChange={(event) => onChange(event.target.checked)}
       />
@@ -190,12 +192,12 @@ interface ChoiceFieldProps<T> {
 export function ChoiceField<T>({ label, value, options, onChange }: ChoiceFieldProps<T>) {
   return (
     <fieldset className="grid gap-2">
-      <legend className="mb-2">{label}</legend>
+      <legend className="t-body mb-2 font-bold">{label}</legend>
       <div className="grid grid-cols-2 gap-3">
         {options.map((option) => (
           <BigButton
             key={option.label}
-            tone={option.value === value ? 'primary' : 'plain'}
+            tone="plain"
             aria-pressed={option.value === value}
             onClick={() => onChange(option.value)}
           >

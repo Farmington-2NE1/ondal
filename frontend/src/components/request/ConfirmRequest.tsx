@@ -8,6 +8,7 @@ import type { RequestInput } from '../../types'
 import { BigButton } from '../BigButton'
 import { SelectField } from '../fields'
 import { ErrorText } from '../messages'
+import { Notice } from '../Notice'
 import { Screen } from '../Screen'
 import { draftToSpeech, type RequestDraft } from './draft'
 import { RequestCard } from './RequestCard'
@@ -59,12 +60,12 @@ export function ConfirmRequest({
   }
 
   return (
-    <Screen title="이렇게 부탁드릴까요?">
+    <Screen title="이렇게 부탁드릴까요?" role="elder">
       <RequestCard request={draft} />
       {warnings.map((warning) => (
-        <p key={warning} className="font-bold">
-          ⚠ {warning}
-        </p>
+        <Notice key={warning} warn>
+          {warning}
+        </Notice>
       ))}
       <SelectField
         label="얼마나 걸릴까요?"
@@ -76,7 +77,7 @@ export function ConfirmRequest({
         onChange={(value) => setDraft({ ...draft, duration_minutes: Number(value) })}
       />
       <ErrorText text={error} />
-      <BigButton className="min-h-24 text-3xl" disabled={pending} onClick={confirm}>
+      <BigButton className="min-h-[96px]" disabled={pending} onClick={confirm}>
         맞아요
       </BigButton>
       <BigButton tone="plain" disabled={pending} onClick={() => onEdit(draft)}>

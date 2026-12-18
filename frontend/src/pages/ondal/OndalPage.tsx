@@ -6,6 +6,7 @@ import { cancelText } from '../../components/care/shared'
 import { Toast } from '../../components/care/Toast'
 import { LogoutButton } from '../../components/LogoutButton'
 import { Loading, RetryMessage } from '../../components/messages'
+import { Notice } from '../../components/Notice'
 import { Screen } from '../../components/Screen'
 import { useLive } from '../../hooks/useLive'
 import { useStatusToast } from '../../hooks/useStatusToast'
@@ -46,9 +47,9 @@ export function OndalPage() {
   const open = [...ongoing, ...waiting, ...done].find((r) => r.id === openId)
 
   const offline = requests && error && (
-    <p role="status" className="break-keep p-3 text-center font-bold text-amber-800">
-      연결이 잠시 끊겼어요. 마지막으로 받은 내용이에요.
-    </p>
+    <div className="mx-auto w-full max-w-[420px] px-5 pt-3">
+      <Notice warn>연결이 잠시 끊겼어요. 마지막으로 받은 내용이에요.</Notice>
+    </div>
   )
 
   if (open) {
@@ -89,7 +90,10 @@ export function OndalPage() {
           {!requests &&
             (error ? <RetryMessage text={error.message} onRetry={refresh} /> : <Loading />)}
           {requests && openId && (
-            <div role="alert" className="grid gap-3 rounded-2xl border-2 border-amber-800 p-5">
+            <div
+              role="alert"
+              className="grid gap-3 rounded-card border-4 border-primary bg-primary-tint p-5 text-ink"
+            >
               <p className="break-keep font-bold">보시던 요청이 취소되었거나 지정이 풀렸어요.</p>
               <BigButton tone="plain" onClick={() => setOpenId(null)}>
                 확인했어요
@@ -103,7 +107,7 @@ export function OndalPage() {
             <RequestList title="나를 부른 요청" requests={waiting} onOpen={setOpenId} />
           )}
           {requests && waiting.length === 0 && (
-            <p className="break-keep py-10 text-center">
+            <p className="t-body break-keep py-10 text-center text-sub">
               새 요청이 아직 없어요. 어르신이 부르면 여기에 나타나요.
             </p>
           )}
@@ -117,13 +121,13 @@ export function OndalPage() {
           <LogoutButton />
         </Screen>
       )}
-      <nav className="sticky bottom-0 grid grid-cols-3 border-t-2 border-gray-300 bg-white">
+      <nav className="sticky bottom-0 mx-auto grid w-full max-w-[420px] grid-cols-3 gap-2 border-t-4 border-primary-pressed bg-primary p-2">
         {(Object.keys(TABS) as (keyof typeof TABS)[]).map((key) => (
           <button
             key={key}
             type="button"
             aria-current={tab === key ? 'page' : undefined}
-            className={`min-h-16 ${tab === key ? 'font-bold' : 'text-gray-700'}`}
+            className={`t-btn min-h-[56px] rounded-btn border-4 font-bold text-ink ${tab === key ? 'border-primary-pressed bg-white' : 'border-transparent bg-primary-tint'}`}
             onClick={() => setTab(key)}
           >
             {TABS[key]}

@@ -28,12 +28,12 @@ export function CopyLink({ label, done, getPath }: Props) {
     })
 
   return (
-    <div className="grid gap-2">
+    <div className="t-body grid gap-2">
       <BigButton tone="plain" disabled={pending} onClick={copy}>
         {label}
       </BigButton>
       {message && (
-        <p role="status" className="break-all">
+        <p role="status" className="break-all rounded-btn border-4 border-primary bg-primary-tint p-3 font-bold text-ink">
           {message}
         </p>
       )}
