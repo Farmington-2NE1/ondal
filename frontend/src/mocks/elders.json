@@ -1,0 +1,36 @@
+[
+  {
+    "id": "e01",
+    "name": "박순자",
+    "role": "elder",
+    "phone": "01000000001",
+    "address": "행운동 은행나무길 12",
+    "lat": 37.4815,
+    "lng": 126.9565,
+    "birthYear": 1948,
+    "emergency": null,
+    "registeredBy": null,
+    "consent": {
+      "at": "2026-12-01T09:00:00+09:00",
+      "notify": true
+    },
+    "joinHelperId": null
+  },
+  {
+    "id": "e02",
+    "name": "김영수",
+    "role": "elder",
+    "phone": "01000000002",
+    "address": "낙성대동 솔밭길 7",
+    "lat": 37.4775,
+    "lng": 126.9655,
+    "birthYear": 1945,
+    "emergency": null,
+    "registeredBy": null,
+    "consent": {
+      "at": "2026-12-01T09:00:00+09:00",
+      "notify": true
+    },
+    "joinHelperId": null
+  }
+]

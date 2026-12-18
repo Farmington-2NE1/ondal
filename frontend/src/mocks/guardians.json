@@ -1,0 +1,20 @@
+[
+  {
+    "id": "g01",
+    "name": "박지민",
+    "role": "guardian",
+    "phone": "01000000201",
+    "elderIds": [
+      "e01"
+    ]
+  },
+  {
+    "id": "g02",
+    "name": "김서윤",
+    "role": "guardian",
+    "phone": "01000000202",
+    "elderIds": [
+      "e02"
+    ]
+  }
+]

@@ -1,0 +1,43 @@
+[
+  {
+    "id": "r01",
+    "elderId": "e01",
+    "ondalId": "o01",
+    "requestedBy": "elder",
+    "category": "shopping",
+    "when": "12월 15일 오후 2시",
+    "where": "행운시장",
+    "atHome": false,
+    "needsCar": false,
+    "note": "시장에 같이 가 주세요",
+    "status": "done",
+    "version": 7,
+    "scheduledAt": "2026-12-15T14:00:00+09:00",
+    "condition": "normal",
+    "createdAt": "2026-12-15T10:00:00+09:00",
+    "assignedAt": "2026-12-15T10:01:00+09:00",
+    "etaAt": "2026-12-15T14:00:00+09:00",
+    "times": {
+      "waiting": "2026-12-15T10:00:00+09:00",
+      "accepted": "2026-12-15T10:03:00+09:00",
+      "moving": "2026-12-15T13:40:00+09:00",
+      "arrived": "2026-12-15T13:58:00+09:00",
+      "done": "2026-12-15T15:10:00+09:00"
+    },
+    "arrivedPlace": null,
+    "memo": "",
+    "declinedOndalIds": [],
+    "reviews": {
+      "elder": {
+        "stars": 5
+      },
+      "ondal": {
+        "stars": 5
+      }
+    },
+    "cancel": null,
+    "extraCategory": null,
+    "visit": null,
+    "draftTimes": null
+  }
+]

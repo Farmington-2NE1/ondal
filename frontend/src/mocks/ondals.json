@@ -1,0 +1,122 @@
+[
+  {
+    "id": "o01",
+    "name": "김하늘",
+    "role": "ondal",
+    "phone": "01000000101",
+    "intro": "어르신 걸음에 맞춰 천천히 걸어요.",
+    "skills": [
+      "hospital",
+      "office",
+      "companion"
+    ],
+    "hasCar": false,
+    "available": true,
+    "ondalIndex": 92,
+    "helpCount": 48,
+    "ratingAvg": 4.8,
+    "ratingCount": 40,
+    "lat": 37.4835,
+    "lng": 126.9585
+  },
+  {
+    "id": "o02",
+    "name": "이준호",
+    "role": "ondal",
+    "phone": "01000000102",
+    "intro": "차로 편하게 모실게요.",
+    "skills": [
+      "hospital",
+      "ride",
+      "shopping"
+    ],
+    "hasCar": true,
+    "available": true,
+    "ondalIndex": 88,
+    "helpCount": 61,
+    "ratingAvg": 4.7,
+    "ratingCount": 52,
+    "lat": 37.479,
+    "lng": 126.962
+  },
+  {
+    "id": "o03",
+    "name": "정다은",
+    "role": "ondal",
+    "phone": "01000000103",
+    "intro": "휴대폰은 저에게 물어보세요.",
+    "skills": [
+      "device",
+      "firstVisit",
+      "companion"
+    ],
+    "hasCar": false,
+    "available": true,
+    "ondalIndex": 85,
+    "helpCount": 23,
+    "ratingAvg": 4.9,
+    "ratingCount": 20,
+    "lat": 37.4822,
+    "lng": 126.953
+  },
+  {
+    "id": "o04",
+    "name": "최민수",
+    "role": "ondal",
+    "phone": "01000000104",
+    "intro": "전구 교체, 무거운 짐 모두 맡겨 주세요.",
+    "skills": [
+      "housework",
+      "shopping",
+      "ride"
+    ],
+    "hasCar": true,
+    "available": true,
+    "ondalIndex": 81,
+    "helpCount": 35,
+    "ratingAvg": 4.6,
+    "ratingCount": 31,
+    "lat": 37.476,
+    "lng": 126.956
+  },
+  {
+    "id": "o05",
+    "name": "한지우",
+    "role": "ondal",
+    "phone": "01000000105",
+    "intro": "이야기 나누는 걸 좋아해요.",
+    "skills": [
+      "companion",
+      "office",
+      "shopping",
+      "firstVisit"
+    ],
+    "hasCar": false,
+    "available": true,
+    "ondalIndex": 78,
+    "helpCount": 12,
+    "ratingAvg": 4.5,
+    "ratingCount": 10,
+    "lat": 37.485,
+    "lng": 126.961
+  },
+  {
+    "id": "o06",
+    "name": "오세영",
+    "role": "ondal",
+    "phone": "01000000106",
+    "intro": "장보기와 집안일을 도와드려요.",
+    "skills": [
+      "shopping",
+      "housework"
+    ],
+    "hasCar": false,
+    "available": false,
+    "ondalIndex": 90,
+    "helpCount": 70,
+    "ratingAvg": 4.8,
+    "ratingCount": 66,
+    "lat": 37.481,
+    "lng": 126.957
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "dong": "행운동",
+    "counts": {
+      "hospital": 9,
+      "shopping": 6,
+      "device": 5,
+      "companion": 3
+    }
+  },
+  {
+    "dong": "낙성대동",
+    "counts": {
+      "hospital": 6,
+      "office": 4,
+      "housework": 4,
+      "device": 2
+    }
+  },
+  {
+    "dong": "청룡동",
+    "counts": {
+      "hospital": 5,
+      "shopping": 3,
+      "ride": 1
+    }
+  },
+  {
+    "dong": "중앙동",
+    "counts": {
+      "companion": 5,
+      "hospital": 4,
+      "shopping": 3,
+      "device": 2
+    }
+  },
+  {
+    "dong": "인헌동",
+    "counts": {
+      "hospital": 3,
+      "ride": 2
+    }
+  }
+]
