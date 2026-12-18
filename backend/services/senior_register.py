@@ -8,16 +8,13 @@ from __future__ import annotations
 import json
 import sqlite3
 import uuid
-from datetime import timedelta
 
 from backend.envelope import ApiError
 from backend.models.db import db_time, transaction
 from backend.schemas.seniors import SeniorCreate
-from backend.services import clock
+from backend.services import clock, family
 from backend.services.dto import senior_dto
 from backend.services.permissions import Actor, forbidden
-
-CONNECTION_TTL = timedelta(hours=24)
 
 
 def _invalid(field: str, reason: str) -> ApiError:
@@ -58,12 +55,9 @@ def register(conn: sqlite3.Connection, actor: Actor, p: SeniorCreate) -> dict:
              loc.coordinate_source, emergency, center["id"], now_db))
         connection_status = None
         if p.emergency_contact is not None:
-            guardian = conn.execute("SELECT id FROM users WHERE phone=? AND role='guardian'",
-                                    (p.emergency_contact.phone,)).fetchone()
-            conn.execute("INSERT INTO family_connections(id,guardian_user_id,guardian_phone,senior_id,relation,status,"
-                         "expires_at,created_at) VALUES(?,?,?,?,?,'pending',?,?)",
-                         (str(uuid.uuid4()), guardian["id"] if guardian else None, p.emergency_contact.phone, senior_id,
-                          p.emergency_contact.relation, db_time(now + CONNECTION_TTL), now_db))
+            # 비상연락처는 가족 연결 pending으로만 만든다(자동 승인 없음). 가족 서비스와 같은 규칙을 쓴다.
+            family.create_pending(conn, senior_id, p.emergency_contact.phone, p.emergency_contact.relation,
+                                  now, now_db)
             connection_status = "pending"
     row = conn.execute("SELECT * FROM seniors WHERE id=?", (senior_id,)).fetchone()
     return {"senior": senior_dto(row), "connection_status": connection_status}

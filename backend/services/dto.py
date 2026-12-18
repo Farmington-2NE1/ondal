@@ -89,6 +89,15 @@ def ondal_profile_dto(conn: sqlite3.Connection, row) -> dict:
     return card
 
 
+def connection_dto(row, senior=None) -> dict:
+    """FamilyConnection. senior는 목록 조회에만 싣고, 승인 전 보호자에게는 가린 정보(SeniorSummary)를 준다."""
+    out = {"id": row["id"], "guardian_user_id": row["guardian_user_id"], "senior_id": row["senior_id"],
+           "relation": row["relation"], "status": row["status"], "expires_at": api_time(row["expires_at"])}
+    if senior is not None:
+        out["senior"] = senior
+    return out
+
+
 def times_for(conn: sqlite3.Connection, request_id: str) -> dict:
     marks = ",".join("?" * len(STATE_EVENTS))
     rows = conn.execute(f"SELECT event_type, server_at FROM event_logs WHERE request_id=? AND event_type IN ({marks})",

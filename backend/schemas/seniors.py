@@ -13,6 +13,14 @@ class EmergencyContactIn(BaseModel):
     relation: str = Field(min_length=1, max_length=30)
 
 
+class SeniorUpdate(BaseModel):
+    """SENIOR-UPDATE. phone·user_id·signup_path는 바꿀 수 없다(extra=forbid로 거절). 보낸 필드만 고친다."""
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    name: str | None = Field(default=None, min_length=1, max_length=50)
+    birth_year: StrictInt | None = Field(default=None, ge=1900, le=2100)
+    location: LocationIn | None = None
+
+
 class SeniorCreate(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     name: str = Field(min_length=1, max_length=50)

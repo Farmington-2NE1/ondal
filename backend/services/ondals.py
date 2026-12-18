@@ -59,11 +59,12 @@ def _minute(text: str) -> int | None:
     return None if mi > 59 or h > 24 or (h == 24 and mi) else h * 60 + mi
 
 
-def _validated_slots(p: AvailabilityBody) -> list[dict]:
-    if len(p.slots) > MAX_SLOTS:
+def validated_slots(slots) -> list[dict]:
+    """슬롯 형식·범위·겹침을 검증해 정규화한다(가입과 활동 조건 저장이 함께 쓴다)."""
+    if len(slots) > MAX_SLOTS:
         raise invalid_availability("too_many_slots")
     parsed: dict[int, list[tuple[int, int]]] = {}
-    for s in p.slots:
+    for s in slots:
         start, end = _minute(s.start_time), _minute(s.end_time)
         if not 0 <= s.weekday <= 6:
             raise invalid_availability("weekday_range")
@@ -77,10 +78,11 @@ def _validated_slots(p: AvailabilityBody) -> list[dict]:
         if any(items[i][0] < items[i - 1][1] for i in range(1, len(items))):
             raise invalid_availability("overlap", weekday=wd)
     return [{"weekday": s.weekday, "start_time": s.start_time, "end_time": s.end_time}
-            for s in sorted(p.slots, key=lambda s: (s.weekday, _minute(s.start_time)))]
+            for s in sorted(slots, key=lambda s: (s.weekday, _minute(s.start_time)))]
 
 
-def _validated_dongs(conn: sqlite3.Connection, codes: list[str]) -> list[str]:
+def validated_dongs(conn: sqlite3.Connection, codes: list[str]) -> list[str]:
+    """동 코드 목록 검증(중복·개수·존재)."""
     if not codes or len(set(codes)) != len(codes) or len(codes) > 20:
         raise invalid_availability("dong_codes")
     for code in codes:
@@ -116,8 +118,8 @@ def update_availability(conn: sqlite3.Connection, actor: Actor, ondal_id: str, p
         raise not_found()
     if ondal_profile_id(conn, actor) != ondal_id:
         raise forbidden()
-    slots = _validated_slots(p)
-    dongs = _validated_dongs(conn, p.dong_codes)
+    slots = validated_slots(p.slots)
+    dongs = validated_dongs(conn, p.dong_codes)
     availability_json = json.dumps(slots, ensure_ascii=False, separators=(",", ":"))
     with transaction(conn):
         conflicts = _conflicts(conn, ondal_id, availability_json, p)
